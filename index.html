@@ -884,6 +884,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   "계속된 진격 끝에 칠성 제3성 '무영검' 카구라와 칠성 제4성 '천쌍검' 에리시아에 막혀 더 이상의 진격이 불가능하다고 판단했고, 남은 군단을 이끌고 마족의 땅으로 후퇴했다."
  ]
 };
+  // ▼ 설명 창에서만 쓰는 별도 이미지 (카드는 원래 이미지 그대로)
+  const BIO_IMG = { "발레리아": "img/bio-valeria.jpg", "오펠리아": "img/bio-ophelia.jpg", "노아": "img/bio-noah.jpg" };
   const lb = document.getElementById("lb"), lbBox = lb.querySelector(".lb-box"), lbImg = document.getElementById("lbImg"), lbName = document.getElementById("lbName");
   const lbPos = document.getElementById("lbPos"), lbEpi = document.getElementById("lbEpi"), lbBio = document.getElementById("lbBio");
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name]) => { MEMBER[name] = {pos, epi}; }));
@@ -893,7 +895,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const openLb = (b) => {
     const name = b.dataset.name, m = MEMBER[name] || {}, bio = BIO[name];
     lbFrom = b;
-    lbImg.src = b.dataset.src; lbImg.alt = name;
+    lbImg.src = BIO_IMG[name] || b.dataset.src; lbImg.alt = name;
     lbName.innerHTML = nameHtml(name); lbPos.textContent = m.pos || ""; lbEpi.textContent = m.epi ? `‘${m.epi}’` : "";
     lbBio.innerHTML = bio ? bio.reduce((h, t, i, a) => {
       const li = t.startsWith("* ");
