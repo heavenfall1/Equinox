@@ -470,6 +470,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <main>
   <header class="profile"><img src="avatar.jpg" alt="이쿼녹스 프로필 이미지"><div><b>이쿼녹스</b><span>@Equinox_</span></div></header>
   <figure class="hero" style="margin-inline:0"><img src="banner.jpg" alt="붉은 머리와 은발의 두 인물, Equinox 로고"><span class="hero-shine" aria-hidden="true"></span><span class="hero-ring" aria-hidden="true"></span></figure>
+  <span id="tabsAnchor" aria-hidden="true"></span>
   <nav class="tabs" id="tabs" role="tablist" aria-label="사이트 메뉴">
     <button class="tab" role="tab" id="t-world" aria-controls="world" aria-selected="true" data-tab="world"><span class="tk">세계관</span></button>
     <button class="tab" role="tab" id="t-characters" aria-controls="characters" aria-selected="false" data-tab="characters" tabindex="-1"><span class="tk">등장인물</span></button>
@@ -949,7 +950,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     tabsEl.querySelectorAll(".tab").forEach(t => { const on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
     TABS.forEach(t => { document.getElementById(t).hidden = t !== id; });
     moveInd();
-    if(scroll){ const top = tabsEl.getBoundingClientRect().top + scrollY - 1; if(scrollY > top) scrollTo({top, behavior:"auto"}); }
+    if(scroll){ const top = document.getElementById("tabsAnchor").getBoundingClientRect().top + scrollY; if(Math.abs(scrollY - top) > 2) scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
   };
   tabsEl.addEventListener("click", e => { const t = e.target.closest(".tab"); if(!t) return; showTab(t.dataset.tab, true); history.replaceState(null, "", "#" + t.dataset.tab); });
   tabsEl.addEventListener("keydown", e => { if(!["ArrowLeft","ArrowRight"].includes(e.key)) return; const cur = TABS.indexOf(tabsEl.querySelector('[aria-selected="true"]').dataset.tab); const nx = TABS[(cur + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]; showTab(nx, true); history.replaceState(null, "", "#" + nx); tabsEl.querySelector(`[data-tab="${nx}"]`).focus(); });
