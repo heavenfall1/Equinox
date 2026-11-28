@@ -886,6 +886,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 };
   // ▼ 설명 창에서만 쓰는 별도 이미지 (카드는 원래 이미지 그대로)
   const BIO_IMG = {"발레리아": "img/bio-valeria.jpg", "오펠리아": "img/bio-ophelia.jpg", "노아": "img/bio-noah.jpg", "신시아": "img/bio-cynthia.jpg", "케이든": "img/bio-kaiden.jpg", "카구라": "img/bio-kagura.jpg", "에리시아": "img/bio-erisia.jpg", "피노르": "img/bio-finor.jpg", "실비아": "img/bio-silvia.jpg", "엘라니아": "img/bio-elania.jpg", "벨호른": "img/bio-belhorn.jpg", "비앙카": "img/bio-bianca.jpg", "아우룸": "img/bio-aurum.jpg", "타이탄": "img/bio-titan.jpg", "루밀라": "img/bio-lumilla.jpg", "칼리엘": "img/bio-kaliel.jpg", "에델": "img/bio-edel.jpg", "세라피나": "img/bio-serafina.jpg", "아르웬": "img/bio-arwen.jpg", "코델리아": "img/bio-cordelia.jpg", "오르페아": "img/bio-orphea.jpg", "벨리알": "img/bio-belial.jpg", "카르밀라": "img/bio-carmilla.jpg", "데니어": "img/bio-denier.jpg", "오르시아 드 플뢰르": "img/bio-orsia.jpg"};
+  // 페이지가 다 뜬 뒤 쉬는 시간에 설명 창 그림을 미리 받아 둬요
+  const preloadBio = () => Object.values(BIO_IMG).forEach((src, i) => setTimeout(() => { const im = new Image(); im.decoding = "async"; im.src = src; }, i * 120));
+  addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(preloadBio, {timeout: 4000}) : setTimeout(preloadBio, 2500)));
   const lb = document.getElementById("lb"), lbBox = lb.querySelector(".lb-box"), lbImg = document.getElementById("lbImg"), lbName = document.getElementById("lbName");
   const lbPos = document.getElementById("lbPos"), lbEpi = document.getElementById("lbEpi"), lbBio = document.getElementById("lbBio");
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name]) => { MEMBER[name] = {pos, epi}; }));
@@ -895,7 +898,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const openLb = (b) => {
     const name = b.dataset.name, m = MEMBER[name] || {}, bio = BIO[name];
     lbFrom = b;
-    lbImg.src = BIO_IMG[name] || b.dataset.src; lbImg.alt = name;
+    const big = BIO_IMG[name];
+    lbImg.src = b.dataset.src; lbImg.alt = name;
+    if(big){ const pre = new Image(); pre.onload = () => { if(lbName.textContent.replace(/\s/g,"") === name.replace(/\s/g,"")) lbImg.src = big; }; pre.src = big; }
     lbName.innerHTML = nameHtml(name); lbPos.textContent = m.pos || ""; lbEpi.textContent = m.epi ? `‘${m.epi}’` : "";
     lbBio.innerHTML = bio ? bio.reduce((h, t, i, a) => {
       const li = t.startsWith("* ");
