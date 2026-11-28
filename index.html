@@ -23,8 +23,11 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .profile img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--night);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--day)}
 .profile b{display:block;font-size:17px;line-height:1.2}
 .profile span{display:block;font-size:14px;color:var(--mute)}
-.hero{position:relative;margin:0 auto;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(208,40,58,.35)}
+.hero{position:relative;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid rgba(214,220,232,.55);box-shadow:0 0 0 1px rgba(10,9,14,.8),0 0 22px rgba(214,220,232,.22),0 30px 80px -30px rgba(208,40,58,.35)}
 .hero img{display:block;width:100%;aspect-ratio:1280/512;object-fit:cover}
+.hero-shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.28) 48%,rgba(240,244,255,.5) 50%,rgba(255,255,255,.28) 52%,transparent 58%);background-size:260% 100%;background-position:120% 0;mix-blend-mode:screen}
+.hero-ring{position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ga),rgba(214,220,232,.25),#f4f7ff 10%,#ffffff 13%,#b9c2d2 18%,rgba(214,220,232,.25) 32%,rgba(214,220,232,.25) 62%,#b9c2d2 72%,#ffffff 77%,#f4f7ff 80%,rgba(214,220,232,.25) 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(prefers-reduced-motion:no-preference){.hero-shine{animation:heroShine 5.5s ease-in-out 1s infinite}.hero-ring{animation:ringSpin 7s linear infinite}@keyframes heroShine{0%{background-position:120% 0}45%,100%{background-position:-20% 0}}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(7,6,10,.55))}
 .welcome{text-align:center;margin:28px 0 8px;font-size:clamp(17px,2.4vw,20px);line-height:1.6;color:#f3f1f7;text-wrap:balance;word-break:keep-all;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .welcome b{font-weight:700;color:#ffffff}.welcome .d{color:#ff6f7d}.welcome .n{color:#cfd8ff}
@@ -466,7 +469,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <div class="cover-space" aria-hidden="true"></div>
 <main>
   <header class="profile"><img src="avatar.jpg" alt="이쿼녹스 프로필 이미지"><div><b>이쿼녹스</b><span>@Equinox_</span></div></header>
-  <figure class="hero" style="margin-inline:0"><img src="banner.jpg" alt="붉은 머리와 은발의 두 인물, Equinox 로고"></figure>
+  <figure class="hero" style="margin-inline:0"><img src="banner.jpg" alt="붉은 머리와 은발의 두 인물, Equinox 로고"><span class="hero-shine" aria-hidden="true"></span><span class="hero-ring" aria-hidden="true"></span></figure>
   <nav class="tabs" id="tabs" role="tablist" aria-label="사이트 메뉴">
     <button class="tab" role="tab" id="t-world" aria-controls="world" aria-selected="true" data-tab="world"><span class="tk">세계관</span></button>
     <button class="tab" role="tab" id="t-characters" aria-controls="characters" aria-selected="false" data-tab="characters" tabindex="-1"><span class="tk">등장인물</span></button>
