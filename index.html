@@ -71,7 +71,13 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .lb[hidden]{display:none}
 .lb-box{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,520px);max-height:100%;overflow:auto;background:linear-gradient(180deg,#14121b,#0c0b10);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .lb-box.wide{width:min(100%,980px);grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.lb-pic{background:#000}
+.lb-pic{background:#000;position:relative;overflow:hidden}
+.lb-swap{position:absolute;inset:0;width:100%;height:100%;max-height:none !important;object-fit:cover;object-position:50% 20%;opacity:0;clip-path:inset(0 100% 0 0);pointer-events:none}
+.lb-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 40%,rgba(255,250,240,0) 44%,rgba(255,250,240,.85) 50%,rgba(255,250,240,0) 56%,transparent 60%);background-size:300% 100%;background-position:100% 0;mix-blend-mode:screen}
+.swapped .lb-swap{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.65,0,.25,1),opacity .2s ease}
+.swapped .lb-flash{animation:swapFlash .65s ease-out}
+@keyframes swapFlash{0%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:0% 0}}
+@media(prefers-reduced-motion:reduce){.swapped .lb-swap{transition:opacity .2s;clip-path:none}.swapped .lb-flash{animation:none}}
 .lb-pic img{display:block;width:100%;height:100%;max-height:82vh;object-fit:cover;object-position:50% 20%}
 .lb-txt{padding:clamp(20px,3vw,34px)}
 .lb-box:not(.wide) .lb-txt{text-align:center;padding:16px}
@@ -428,7 +434,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 </head>
 <body>
 <div class="bgmbar" id="bgmbar"><button class="bgm" id="bgm" type="button" aria-label="배경음악 켜기" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button><input class="vol" id="vol" type="range" min="0" max="100" step="1" value="50" aria-label="음악 소리 크기"><span class="volv" id="volv" aria-hidden="true">50</span></div>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbName"><div class="lb-box"><button class="lb-x" id="lbX" type="button" aria-label="닫기">×</button><div class="lb-pic"><img id="lbImg" alt=""></div><div class="lb-txt"><p class="lb-pos" id="lbPos"></p><h3 id="lbName"></h3><p class="lb-epi" id="lbEpi"></p><div class="lb-bio" id="lbBio"></div></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbName"><div class="lb-box"><button class="lb-x" id="lbX" type="button" aria-label="닫기">×</button><div class="lb-pic"><img id="lbImg" alt=""><img id="lbImg2" class="lb-swap" alt="" aria-hidden="true"><span class="lb-flash" aria-hidden="true"></span></div><div class="lb-txt"><p class="lb-pos" id="lbPos"></p><h3 id="lbName"></h3><p class="lb-epi" id="lbEpi"></p><div class="lb-bio" id="lbBio"></div></div></div></div>
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="비하인드 스토리">
   <div class="sv-box">
     <button class="lb-x sv-x" type="button" aria-label="닫기">×</button>
@@ -887,8 +893,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 설명 창에서만 쓰는 별도 이미지 (카드는 원래 이미지 그대로)
   const BIO_IMG = {"발레리아": "img/bio-valeria.jpg", "오펠리아": "img/bio-ophelia.jpg", "노아": "img/bio-noah.jpg", "신시아": "img/bio-cynthia.jpg", "케이든": "img/bio-kaiden.jpg", "카구라": "img/bio-kagura.jpg", "에리시아": "img/bio-erisia.jpg", "피노르": "img/bio-finor.jpg", "실비아": "img/bio-silvia.jpg", "엘라니아": "img/bio-elania.jpg", "벨호른": "img/bio-belhorn.jpg", "비앙카": "img/bio-bianca.jpg", "아우룸": "img/bio-aurum.jpg", "타이탄": "img/bio-titan.jpg", "루밀라": "img/bio-lumilla.jpg", "칼리엘": "img/bio-kaliel.jpg", "에델": "img/bio-edel.jpg", "세라피나": "img/bio-serafina.jpg", "아르웬": "img/bio-arwen.jpg", "코델리아": "img/bio-cordelia.jpg", "오르페아": "img/bio-orphea.jpg", "벨리알": "img/bio-belial.jpg", "카르밀라": "img/bio-carmilla.jpg", "데니어": "img/bio-denier.jpg", "오르시아 드 플뢰르": "img/bio-orsia.jpg"};
   // 페이지가 다 뜬 뒤 쉬는 시간에 설명 창 그림을 미리 받아 둬요
-  const preloadBio = () => Object.values(BIO_IMG).forEach((src, i) => setTimeout(() => { const im = new Image(); im.decoding = "async"; im.src = src; }, i * 120));
-  addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(preloadBio, {timeout: 4000}) : setTimeout(preloadBio, 2500)));
+  // 서명 화면이 나오는 동안 바로 받아 두고, 메모리에 붙잡아 둬서 누르는 순간 바로 떠요
+  const BIO_CACHE = {};
+  const warm = src => { if(BIO_CACHE[src]) return BIO_CACHE[src]; const im = new Image(); im.decoding = "async"; im.src = src; BIO_CACHE[src] = im; if(im.decode) im.decode().catch(() => {}); return im; };
+  Object.values(BIO_IMG).forEach(warm);
+  // 카드에 손가락·마우스가 닿는 순간에도 한 번 더 챙겨요
+  document.addEventListener("pointerover", e => { const b = e.target.closest && e.target.closest(".por, .rcard"); if(b && BIO_IMG[b.dataset.name]) warm(BIO_IMG[b.dataset.name]); }, {passive:true});
+  document.addEventListener("touchstart", e => { const b = e.target.closest && e.target.closest(".por, .rcard"); if(b && BIO_IMG[b.dataset.name]) warm(BIO_IMG[b.dataset.name]); }, {passive:true});
   const lb = document.getElementById("lb"), lbBox = lb.querySelector(".lb-box"), lbImg = document.getElementById("lbImg"), lbName = document.getElementById("lbName");
   const lbPos = document.getElementById("lbPos"), lbEpi = document.getElementById("lbEpi"), lbBio = document.getElementById("lbBio");
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name]) => { MEMBER[name] = {pos, epi}; }));
@@ -898,9 +909,16 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const openLb = (b) => {
     const name = b.dataset.name, m = MEMBER[name] || {}, bio = BIO[name];
     lbFrom = b;
-    const big = BIO_IMG[name];
+    // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
+    const big = BIO_IMG[name], im = big && warm(big), pic = lbBox.querySelector(".lb-pic"), lbImg2 = document.getElementById("lbImg2");
+    const token = (openLb.t = (openLb.t || 0) + 1);
     lbImg.src = b.dataset.src; lbImg.alt = name;
-    if(big){ const pre = new Image(); pre.onload = () => { if(lbName.textContent.replace(/\s/g,"") === name.replace(/\s/g,"")) lbImg.src = big; }; pre.src = big; }
+    pic.classList.remove("swapped"); lbImg2.removeAttribute("src");
+    if(big){
+      const go = () => { if(openLb.t !== token || lb.hidden) return; lbImg2.src = big; void pic.offsetWidth; pic.classList.add("swapped"); };
+      const ready = () => setTimeout(go, 280);
+      if(im.complete && im.naturalWidth) ready(); else im.addEventListener("load", ready, {once:true});
+    }
     lbName.innerHTML = nameHtml(name); lbPos.textContent = m.pos || ""; lbEpi.textContent = m.epi ? `‘${m.epi}’` : "";
     lbBio.innerHTML = bio ? bio.reduce((h, t, i, a) => {
       const li = t.startsWith("* ");
