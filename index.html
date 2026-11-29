@@ -338,6 +338,7 @@ img,canvas,.cover-bg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout
 .sin.sin-god{flex:0 0 calc(25% - 9px);min-width:170px;border:1px solid rgba(232,220,181,.55);background:radial-gradient(70% 55% at 50% 35%,rgba(232,220,181,.16),transparent 70%),#0f0d12;box-shadow:0 0 26px rgba(232,220,181,.15)}
 .sin.sin-god .sin-t{color:#e8dcb5}
 .sin.sin-god b{color:#f6ecd0;letter-spacing:.12em}
+.card h3.nm-god,.rcard .rname.nm-god{color:#f6ecd0 !important}
 .god-dark{color:#a79fb5 !important;font-style:normal;letter-spacing:.02em}
 .sins-desc .em{color:#e3d4f3;font-weight:700}
 .sin.sin-lead .lead-note{margin-top:6px;font-size:12.5px;color:#bba9d4;word-break:keep-all}
@@ -621,6 +622,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 {
   // ▼ 여기만 고치면 사이트 내용이 바뀝니다 (tier: 같은 숫자끼리 한 줄)
   // 인물: [자리, 이명, 이름]  — 이름이 "미공개"면 흐리게 표시
+  const GODCOL = new Set(["오펠리아", "신시아", "노아"]);
   const RANKS = [
     {id:"transcend", rows:[3], icon:"magic", name:"3대 초월마법사", han:"三大 超越 魔法師", tier:1, top:true, region:"대륙별 최강 마법사",
       lead:"각 대륙에서 명실상부하게 가장 강한 마법사 3명.",
@@ -673,7 +675,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   // 모든 칭호를 누르지 않아도 처음부터 펼쳐서 보여줘요
   ranksEl.innerHTML = RANKS.map(r => `<section class="detail" id="${r.id}"><svg class="ico big ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg><p class="region">${esc(r.region)}</p><h2>${esc(r.name)}</h2><p class="han">${esc(r.han)} · ${r.members.length ? "총 " + r.members.length + "인" : "인물 미공개"}</p><p class="lead">${esc(r.lead)}</p>${r.body ? `<div class="prose rank-prose">${r.body.map(t => t.startsWith("## ") ? `<h3 class="sub-h">${esc(t.slice(3))}</h3>` : `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img],i) => `<article class="card${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${img ? `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>` : ""}<p class="pos">${esc(pos)}</p><h3>${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi)}’</p>` : ""}</article>`)}</section>`).join("");
+      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img],i) => `<article class="card${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${img ? `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>` : ""}<p class="pos">${esc(pos)}</p><h3${GODCOL.has(name) ? ' class="nm-god"' : ""}>${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi)}’</p>` : ""}</article>`)}</section>`).join("");
 
   // ▼ 인물 설명: 이름을 키로 문단을 넣으면 카드에 '설명 보기'가 붙어요 ("> "로 시작하면 인용구)
   const BIO = {
@@ -1003,7 +1005,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     return layout.map(n => { const row = ms.slice(i, i + n).map(card).join(""); i += n; return `<div class="rgrid">${row}</div>`; }).join("");
   };
   const groups = RANKS.map(r => ({ r, ms: r.members.filter(([, , name, img]) => name !== "미공개" && img) })).filter(g => g.ms.length);
-  rosterEl.innerHTML = groups.map(({r, ms}) => `<section class="rgroup" data-g="${r.id}"><h3 class="rg-h"><svg class="ico ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg>${esc(r.name)} <small>${ms.length}인</small></h3><div class="rrows">${rrows(r, ms, ([pos, epi, name, img]) => `<button class="rcard" type="button" data-src="${esc(img)}" data-name="${esc(name)}"><span class="rimg"><img src="${esc(img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(pos)}</span><span class="rname">${nameHtml(name)}</span>${epi ? `<span class="repi">‘${esc(epi)}’</span>` : ""}</span></button>`)}</div></section>`).join("");
+  rosterEl.innerHTML = groups.map(({r, ms}) => `<section class="rgroup" data-g="${r.id}"><h3 class="rg-h"><svg class="ico ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg>${esc(r.name)} <small>${ms.length}인</small></h3><div class="rrows">${rrows(r, ms, ([pos, epi, name, img]) => `<button class="rcard" type="button" data-src="${esc(img)}" data-name="${esc(name)}"><span class="rimg"><img src="${esc(img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(pos)}</span><span class="rname${GODCOL.has(name) ? " nm-god" : ""}">${nameHtml(name)}</span>${epi ? `<span class="repi">‘${esc(epi)}’</span>` : ""}</span></button>`)}</div></section>`).join("");
   chipsEl.innerHTML = [`<button class="chip" type="button" data-g="all" aria-pressed="true">전체 <small>${groups.reduce((n, g) => n + g.ms.length, 0)}</small></button>`].concat(groups.map(({r}) => `<button class="chip" type="button" data-g="${r.id}" aria-pressed="false">${esc(r.name)}</button>`)).join("");
   chipsEl.addEventListener("click", e => { const c = e.target.closest(".chip"); if(!c) return; const g = c.dataset.g;
     chipsEl.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
