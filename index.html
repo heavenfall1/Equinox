@@ -1082,7 +1082,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     requestAnimationFrame(() => landDetail.scrollIntoView({behavior:"smooth", block:"nearest"}));
   });
 
-  const SIN_SOON = {"분노(憤怒)": {name:"마리아", epi:"최초의 딸", img:"img/up-maria.jpg"}};
+  const SIN_SOON = {"분노(憤怒)": {name:"마리아", epi:"최초의 딸", img:"img/up-maria.jpg"}, "나태(懶怠)": {name:"에스텔", epi:"자유로운 방랑 초월자", img:"img/up-estel.jpg"}};
   const SINS = ["교만(驕慢)","인색(吝嗇)","질투(嫉妬)","분노(憤怒)","음욕(淫慾)","탐식(貪食)","나태(懶怠)"];
   document.getElementById("sins").innerHTML = SINS.map(t => SIN_SOON[t] ? `<div class="sin sin-soon has-img"><img class="sin-img" src="${esc(SIN_SOON[t].img)}" alt="${esc(SIN_SOON[t].name)}" loading="lazy"><span class="sin-ov"><span class="sin-t">${esc(t)}의 집행관</span><b>${esc(SIN_SOON[t].name)}</b><span class="sin-epi">‘${esc(SIN_SOON[t].epi)}’</span><small class="soon-tag">공개 예정</small></span></div>` : `<div class="sin"><span class="sin-t">${esc(t)}의 집행관</span><b>미공개</b></div>`).join("");
 
