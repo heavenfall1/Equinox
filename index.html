@@ -1052,7 +1052,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
   const openLb = (b) => {
-    const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), bio = BIO[name];
+    const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), bio = b.dataset.sin ? SIN_BIO[b.dataset.sin] : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
     const big = b.dataset.big || BIO_IMG[name], im = big && warm(big), pic = lbBox.querySelector(".lb-pic"), lbImg2 = document.getElementById("lbImg2");
@@ -1174,12 +1174,14 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     "나태(懶怠)": {name:"노아", img:"img/sin-noah.jpg", big:"img/sin-noah-bio.jpg"}
   };
   const SINS = ["교만(驕慢)","인색(吝嗇)","질투(嫉妬)","분노(憤怒)","음욕(淫慾)","탐식(貪食)","나태(懶怠)"];
+  // ▼ 칠죄종 칸 전용 설명 (기존 캐릭터 설명과 별개) — 예: "인색(吝嗇)": ["문단1", "문단2"]
+  const SIN_BIO = {};
   const sinEpi = d => d.epi || (MEMBER[d.name] || {}).epi || "";
   document.getElementById("sins").innerHTML = SINS.map(t => { const d = SIN_SOON[t];
     if(!d) return `<button class="sin" type="button" data-pos="${esc(t)}의 집행관" aria-haspopup="dialog"><span class="sin-t">${esc(t)}의 집행관</span><b>미공개</b><span class="lead-more">설명 보기</span></button>`;
     const ep = sinEpi(d), nm = `<b${GODCOL.has(d.name) ? ' class="nm-god"' : ""}>${esc(d.name)}</b>`, epH = ep ? `<span class="sin-epi">‘${esc(ep).replace(/\n/g, "<br>")}’</span>` : "", tag = d.soon ? `<small class="soon-tag">공개 예정</small>` : "";
     const src = d.img || (MEMBER[d.name] || {}).img || "";
-    const attrs = `type="button" data-src="${esc(src)}" data-name="${esc(d.name)}" data-pos="${esc(t)}의 집행관" data-epi="${esc(ep)}"${d.big ? ` data-big="${esc(d.big)}"` : ""}${d.soon ? ' data-soon="1"' : ""} aria-haspopup="dialog"`;
+    const attrs = `type="button" data-src="${esc(src)}" data-name="${esc(d.name)}" data-pos="${esc(t)}의 집행관" data-sin="${esc(t)}" data-epi="${esc(ep)}"${d.big ? ` data-big="${esc(d.big)}"` : ""}${d.soon ? ' data-soon="1"' : ""} aria-haspopup="dialog"`;
     return d.img ? `<button class="sin sin-soon has-img" ${attrs}><span class="sin-pic"><img class="sin-img" src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"></span><span class="sin-ov"><span class="sin-t">${esc(t)}의 집행관</span>${nm}${epH}${tag}</span></button>`
       : `<button class="sin sin-named" ${attrs}><span class="sin-t">${esc(t)}의 집행관</span>${nm}${epH}${tag}<span class="lead-more">설명 보기</span></button>`;
   }).join("");
