@@ -1512,7 +1512,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const PARTS = {
       world: () => [["#proTitle","프롤로그"],["#worldTitle","세계관"],["#world .world-sub","대륙"],["#ranksTitle","정점의 존재들"],
         ...[...document.querySelectorAll("#ranks .detail")].map(d => [d, d.querySelector("h2")?.textContent || "", 1]),
-        ["#world .realm-box:not(.final-box) .realm-head","심연"]],
+        ["#world .realm-box:not(.final-box) .realm-head","세계의 이면"]],
       characters: () => [...document.querySelectorAll("#characters .rgroup")].map(g => [g, g.querySelector(".rg-h")?.childNodes[1]?.textContent?.trim() || g.querySelector(".rg-h").textContent.trim()]),
       behind: () => [["#upTitle","업로드 예정"],["#behind h2.world-h:not(#upTitle)","비하인드 스토리"]],
       plots: () => [["#plotsTitle","플롯"]]
