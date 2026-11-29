@@ -126,6 +126,8 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .lore blockquote{margin:30px auto;text-align:center;font-size:clamp(14px,4vw,24px);line-height:1.5;padding:22px 0;border-block:1px solid var(--line);white-space:nowrap}
 .lore-fig{margin:0 auto 30px;max-width:560px}
 .lore-fig img{display:block;width:100%;aspect-ratio:826/1207;object-fit:cover;border-radius:6px;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(80,200,220,.35)}
+.map-fig{max-width:980px}
+.map-fig img{aspect-ratio:3/2;box-shadow:0 20px 50px -20px rgba(80,160,230,.4)}
 .lore-fig figcaption{margin-top:10px;text-align:center;font-size:13px;color:var(--mute);word-break:keep-all}
 .lore blockquote small{display:block;white-space:normal;margin-top:8px;font-size:13px;color:var(--mute)}
 .prose{max-width:62ch;margin:0 auto;font-size:17px;line-height:1.9;text-align:left;word-break:keep-all;overflow-wrap:break-word}.prose p{margin:0 0 1.1em}.prose p:last-child{margin:0}
@@ -617,6 +619,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div id="lore"></div>
     <div class="divider" aria-hidden="true"></div>
     <h3 class="world-sub">대륙</h3>
+    <figure class="lore-fig map-fig"><img src="img/world-map.jpg" alt="대륙 전경" loading="lazy"><figcaption>대륙 전경</figcaption></figure>
     <div class="lands" id="lands"></div>
     <section class="land-detail" id="landDetail" hidden aria-live="polite"></section>
   </section>
