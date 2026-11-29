@@ -1068,7 +1068,16 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     lbImg.src = b.dataset.src; lbImg.alt = name;
     pic.classList.remove("swapped"); lbImg2.removeAttribute("src");
     if(big){
-      const go = () => { if(openLb.t !== token || lb.hidden) return; lbImg2.src = big; void pic.offsetWidth; pic.classList.add("swapped"); };
+      // 두 이미지를 일정 간격으로 번갈아 '샥' 전환 (창을 닫거나 다른 카드를 열면 멈춤)
+      const imgs = [b.dataset.src, big]; let cur = 0;
+      const step = () => {
+        if(openLb.t !== token || lb.hidden) return;
+        const next = 1 - cur;
+        lbImg.src = imgs[cur]; pic.classList.remove("swapped"); lbImg2.src = imgs[next];
+        void pic.offsetWidth; pic.classList.add("swapped"); cur = next;
+        setTimeout(step, 3600);
+      };
+      const go = step;
       const ready = () => setTimeout(go, 280);
       if(im.complete && im.naturalWidth) ready(); else im.addEventListener("load", ready, {once:true});
     }
