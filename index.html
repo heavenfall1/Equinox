@@ -522,10 +522,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .snav-m.past::before{background:#d6b978;border-color:#d6b978}
 .snav-m.cur::before{width:10px;height:10px;background:#f6ecd0;border-color:#fff;box-shadow:0 0 10px rgba(246,236,208,.85)}
 .snav-m span{position:absolute;right:20px;top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(10,9,14,.85);border:1px solid rgba(232,220,181,.35);color:#e8dcb5;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.snav-m.cur span,.snav-m:hover span,.snav-m:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.snav-m:hover span,.snav-m:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.snav-tip{position:absolute;right:16px;top:0;transform:translateY(-50%);white-space:nowrap;padding:4px 11px;border-radius:999px;background:rgba(10,9,14,.88);border:1px solid rgba(246,236,208,.55);color:#f6ecd0;font-size:12.5px;pointer-events:none;box-shadow:0 0 12px rgba(246,236,208,.18)}
+.snav-tip::after{content:"";position:absolute;right:-12px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#f6ecd0;box-shadow:0 0 10px rgba(246,236,208,.9)}
+.snav:has(.snav-m:hover) .snav-tip{opacity:.25}
 .snav-m:hover span{z-index:2}
-.snav-pct{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:10.5px;color:rgba(232,220,181,.7);letter-spacing:.04em}
-@media(max-width:600px){.snav{right:6px;top:20vh;height:48vh}.snav-m span{font-size:11px;padding:3px 8px;right:16px}.snav-m:not(.cur) span{display:none}.snav:not(.moving) .snav-m.cur span{opacity:0;transform:translate(6px,-50%)}.snav:not(.moving){opacity:.55}.snav:not(.on){opacity:0}}
+@media(max-width:600px){.snav{right:6px;top:20vh;height:48vh}.snav-m span{font-size:11px;padding:3px 8px;right:16px}.snav-m span{display:none}.snav-tip{font-size:11px;padding:3px 9px;right:12px;transition:opacity .3s}.snav-tip::after{right:-9px}.snav:not(.moving) .snav-tip{opacity:0}.snav:not(.moving){opacity:.55}.snav:not(.on){opacity:0}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1506,7 +1508,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 우측 스크롤 위치 표시: 탭마다 파트 목록
   (() => {
     const nav = document.getElementById("snav"), fill = document.getElementById("snavFill"), marks = document.getElementById("snavMarks");
-    const pct = document.createElement("span"); pct.className = "snav-pct"; nav.appendChild(pct);
+    const tip = document.createElement("span"); tip.className = "snav-tip"; nav.appendChild(tip);
     const PARTS = {
       world: () => [["#proTitle","프롤로그"],["#worldTitle","세계관"],["#world .world-sub","대륙"],["#ranksTitle","정점의 존재들"],
         ...[...document.querySelectorAll("#ranks .detail")].map(d => [d, d.querySelector("h2")?.textContent || "", 1]),
@@ -1530,11 +1532,12 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     const update = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / max));
-      fill.style.height = (p * 100) + "%"; pct.textContent = Math.round(p * 100) + "%";
+      fill.style.height = (p * 100) + "%"; tip.style.top = (p * 100) + "%";
       const anchor = document.getElementById("tabsAnchor");
       nav.classList.toggle("on", !!anchor && scrollY > docTop(anchor) - innerHeight * .6);
       let ci = -1; items.forEach((x, i) => { if(docTop(x.el) - innerHeight * .4 <= scrollY) ci = i; });
       items.forEach((x, i) => { x.b.classList.toggle("cur", i === ci); x.b.classList.toggle("past", i < ci); });
+      const lab = ci >= 0 ? items[ci].label : (items[0] ? items[0].label : ""); if(tip.textContent !== lab) tip.textContent = lab; tip.hidden = !lab;
     };
     let raf = 0, mv; addEventListener("scroll", () => { nav.classList.add("moving"); clearTimeout(mv); mv = setTimeout(() => nav.classList.remove("moving"), 1400); if(!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, {passive: true});
     addEventListener("resize", layout);
