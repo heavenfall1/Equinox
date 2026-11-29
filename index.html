@@ -1168,10 +1168,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 칠죄종 자리: img가 있으면 카드에 이미지, big은 눌렀을 때 바뀌는 이미지, soon은 '공개 예정'
   const SIN_SOON = {
     "인색(吝嗇)": {name:"신시아", img:"img/sin-cynthia.jpg", big:"img/sin-cynthia-bio.jpg"},
-    "질투(嫉妬)": {name:"오펠리아"},
+    "질투(嫉妬)": {name:"오펠리아", img:"img/sin-ophelia.jpg", big:"img/sin-ophelia-bio.jpg"},
     "분노(憤怒)": {name:"마리아", epi:"최초의 딸", img:"img/up-maria.jpg", soon:true},
     "음욕(淫慾)": {name:"에스텔", epi:"자유로운 방랑 초월자", img:"img/up-estel.jpg", soon:true},
-    "나태(懶怠)": {name:"노아"}
+    "나태(懶怠)": {name:"노아", img:"img/sin-noah.jpg", big:"img/sin-noah-bio.jpg"}
   };
   const SINS = ["교만(驕慢)","인색(吝嗇)","질투(嫉妬)","분노(憤怒)","음욕(淫慾)","탐식(貪食)","나태(懶怠)"];
   const sinEpi = d => d.epi || (MEMBER[d.name] || {}).epi || "";
