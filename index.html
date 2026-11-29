@@ -444,6 +444,14 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .card.c-soon{border-style:dashed;border-color:rgba(232,220,181,.4)}
 .sin.sin-soon{border-color:rgba(232,220,181,.4);border-style:dashed}
 .sin.sin-soon b{color:var(--ink);opacity:1}
+.sin.sin-soon.has-img{position:relative;overflow:hidden;justify-content:flex-end;padding:0;border-style:solid;border-color:rgba(232,220,181,.45)}
+.sin-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.sin-ov{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:46px 8px 14px;background:linear-gradient(to top,rgba(8,7,12,.96) 45%,rgba(8,7,12,.7) 75%,transparent)}
+.sin-ov .sin-t{margin-bottom:2px;font-size:13px}
+.sin-ov b{font-size:19px}
+.sin-epi{font-size:12.5px;color:#cfc4b0}
+.sin-ov .soon-tag{margin-top:6px}
+.por-soon{cursor:default}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -657,7 +665,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       body:["사대 군단장(四大 軍團長)은 과거 마왕 바로 아래에 군림했던 마왕군 최고 간부들이자, 마족의 땅을 실질적으로 통치하는 네 명의 절대강자들이다. 이들은 마족의 땅과 네르가스 대륙이 맞닿아 있는 국경을 총 4개의 구역으로 나누어 각각 하나의 구역을 지배한다. 각 군단장은 자신만의 군세와 영지를 보유하고 있으며, 침공과 방어, 군단 운영에 대한 모든 권한을 가진다.", "마왕이 사라진 이후에도 사대 군단장은 각자의 구역을 통치하며 질서를 유지하고 있다. 이들은 서로 협력하면서도, 필요하다면 언제든 대립할 수 있는 미묘한 균형을 이루고 있다."],
       members:[["제1군단장","혈제(血帝)","오르페아","img/orphea.jpg"],["제2군단장","심연의 환영(深淵의 幻影)","벨리알","img/belial.jpg"],["제3군단장","혈룡(血龍)","카르밀라","img/carmilla.jpg"],["제4군단장","몽마여왕(夢魔女王)","데니어","img/denier.jpg"]]},
     {id:"former-transcend", rows:[3], icon:"hourglass", name:"전 초월 마법사", han:"前 超越 魔法師", tier:3, region:"지난 시대의 정점",
-      lead:"한때 초월 마법사의 자리에 올랐던 이들.", members:[["전 초월 마법사","","오르시아 드 플뢰르","img/orsia.jpg"],["전 초월 마법사","","에스텔","","soon"],["전 초월 마법사","","미공개"]]}
+      lead:"한때 초월 마법사의 자리에 올랐던 이들.", members:[["전 초월 마법사","","오르시아 드 플뢰르","img/orsia.jpg"],["전 초월 마법사","자유로운 방랑 초월자","에스텔","img/up-estel.jpg","soon"],["전 초월 마법사","","미공개"]]}
   ];
   const ICONS = {
     magic:'<circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 4.2l6.8 11.7H5.2z M12 19.8L5.2 8.1h13.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#d0283a"/>',
@@ -683,7 +691,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   // 모든 칭호를 누르지 않아도 처음부터 펼쳐서 보여줘요
   ranksEl.innerHTML = RANKS.map(r => `<section class="detail" id="${r.id}"><svg class="ico big ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg><p class="region">${esc(r.region)}</p><h2>${esc(r.name)}</h2><p class="han">${esc(r.han)} · ${r.members.length ? "총 " + r.members.length + "인" : "인물 미공개"}</p><p class="lead">${esc(r.lead)}</p>${r.body ? `<div class="prose rank-prose">${r.body.map(t => t.startsWith("## ") ? `<h3 class="sub-h">${esc(t.slice(3))}</h3>` : `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img,flag],i) => `<article class="card${flag === "soon" ? " c-soon" : ""}${GODCOL.has(name) ? " c-silver" : ""}${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${img ? `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>` : ""}<p class="pos">${esc(pos)}</p><h3${GODCOL.has(name) ? ' class="nm-god"' : ""}>${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi)}’</p>` : ""}${flag === "soon" ? `<p class="soon-tag">공개 예정</p>` : ""}</article>`)}</section>`).join("");
+      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img,flag],i) => `<article class="card${flag === "soon" ? " c-soon" : ""}${GODCOL.has(name) ? " c-silver" : ""}${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${img ? (flag === "soon" ? `<span class="por por-soon"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></span>` : `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>`) : ""}<p class="pos">${esc(pos)}</p><h3${GODCOL.has(name) ? ' class="nm-god"' : ""}>${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi)}’</p>` : ""}${flag === "soon" ? `<p class="soon-tag">공개 예정</p>` : ""}</article>`)}</section>`).join("");
 
   // ▼ 인물 설명: 이름을 키로 문단을 넣으면 카드에 '설명 보기'가 붙어요 ("> "로 시작하면 인용구)
   const BIO = {
@@ -1012,7 +1020,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     let i = 0;
     return layout.map(n => { const row = ms.slice(i, i + n).map(card).join(""); i += n; return `<div class="rgrid">${row}</div>`; }).join("");
   };
-  const groups = RANKS.map(r => ({ r, ms: r.members.filter(([, , name, img]) => name !== "미공개" && img) })).filter(g => g.ms.length);
+  const groups = RANKS.map(r => ({ r, ms: r.members.filter(([, , name, img, flag]) => name !== "미공개" && img && flag !== "soon") })).filter(g => g.ms.length);
   rosterEl.innerHTML = groups.map(({r, ms}) => `<section class="rgroup" data-g="${r.id}"><h3 class="rg-h"><svg class="ico ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg>${esc(r.name)} <small>${ms.length}인</small></h3><div class="rrows">${rrows(r, ms, ([pos, epi, name, img]) => `<button class="rcard${GODCOL.has(name) ? " c-silver" : ""}" type="button" data-src="${esc(img)}" data-name="${esc(name)}"><span class="rimg"><img src="${esc(img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(pos)}</span><span class="rname${GODCOL.has(name) ? " nm-god" : ""}">${nameHtml(name)}</span>${epi ? `<span class="repi">‘${esc(epi)}’</span>` : ""}</span></button>`)}</div></section>`).join("");
   chipsEl.innerHTML = [`<button class="chip" type="button" data-g="all" aria-pressed="true">전체 <small>${groups.reduce((n, g) => n + g.ms.length, 0)}</small></button>`].concat(groups.map(({r}) => `<button class="chip" type="button" data-g="${r.id}" aria-pressed="false">${esc(r.name)}</button>`)).join("");
   chipsEl.addEventListener("click", e => { const c = e.target.closest(".chip"); if(!c) return; const g = c.dataset.g;
@@ -1074,9 +1082,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     requestAnimationFrame(() => landDetail.scrollIntoView({behavior:"smooth", block:"nearest"}));
   });
 
-  const SIN_SOON = {"분노(憤怒)": "마리아"};
+  const SIN_SOON = {"분노(憤怒)": {name:"마리아", epi:"최초의 딸", img:"img/up-maria.jpg"}};
   const SINS = ["교만(驕慢)","인색(吝嗇)","질투(嫉妬)","분노(憤怒)","음욕(淫慾)","탐식(貪食)","나태(懶怠)"];
-  document.getElementById("sins").innerHTML = SINS.map(t => SIN_SOON[t] ? `<div class="sin sin-soon"><span class="sin-t">${esc(t)}의 집행관</span><b>${esc(SIN_SOON[t])}</b><small class="soon-tag">공개 예정</small></div>` : `<div class="sin"><span class="sin-t">${esc(t)}의 집행관</span><b>미공개</b></div>`).join("");
+  document.getElementById("sins").innerHTML = SINS.map(t => SIN_SOON[t] ? `<div class="sin sin-soon has-img"><img class="sin-img" src="${esc(SIN_SOON[t].img)}" alt="${esc(SIN_SOON[t].name)}" loading="lazy"><span class="sin-ov"><span class="sin-t">${esc(t)}의 집행관</span><b>${esc(SIN_SOON[t].name)}</b><span class="sin-epi">‘${esc(SIN_SOON[t].epi)}’</span><small class="soon-tag">공개 예정</small></span></div>` : `<div class="sin"><span class="sin-t">${esc(t)}의 집행관</span><b>미공개</b></div>`).join("");
 
   const cover = document.getElementById("cover"), coverImg = cover.querySelector(".cover-img");
   const sig = document.getElementById("sig");
