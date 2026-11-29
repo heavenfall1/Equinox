@@ -695,7 +695,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {id:"former-transcend", rows:[3], icon:"hourglass", name:"전 초월 마법사", han:"前 超越 魔法師", tier:3, region:"지난 시대의 정점",
       lead:"한때 초월 마법사의 자리에 올랐던 이들.", members:[["전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"],["전 초월 마법사","자유로운 방랑 초월자","에스텔","img/up-estel.jpg","soon"],["전 초월 마법사","","미공개"]]},
     {id:"nameless", rows:[3], icon:"mask", noCount:true, name:"이름을 남기지 않은 강자", han:"無名 强者", tier:3, region:"기록되지 않은 정점",
-      lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 강자","","미공개"],["이름을 남기지 않은 강자","","미공개"],["이름을 남기지 않은 강자","","미공개"]]}
+      lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 맹인 검사","잔영(殘影)의 맹검","아이리스","img/iris.jpg"],["이름을 남기지 않은 강자","","미공개"],["이름을 남기지 않은 강자","","미공개"]]}
   ];
   const ICONS = {
     magic:'<circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 4.2l6.8 11.7H5.2z M12 19.8L5.2 8.1h13.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#d0283a"/>',
@@ -934,6 +934,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   "* 아우룸은 네르가스 대륙 중부와 남부의 경계에 거대한 요새 황금성을 세워 자신만의 세력을 구축했다.",
   "* 황금성은 대륙 최고의 강자와 상인, 용병들이 모여드는 곳으로, 힘과 부를 원하는 자들의 성지이자 네르가스 대륙을 대표하는 세력 중 하나로 자리 잡았다."
  ],
+ "아이리스": [
+  "> 내가 검을 뽑았을 때 네가 본 것은 내 실체가 아니라, 이미 지나간 잔영일 뿐이다.",
+  "아르카디아 출신인 아이리스는 어린 시절 시력을 잃었지만, 오랜 수련 끝에 10클래스(X등급)을 초월한 검사로 성장했다.",
+  "이후 네르가스 북부를 떠돌며 간헐적으로 침공하는 마족들을 처리했고, 때로는 변덕스럽게 마음에 드는 사람을 제자로 받아 검술을 가르치기도 했다.",
+  "그녀는 자신의 강함을 알리거나 칭호를 얻는 데 관심이 없었으며, 그저 자유롭게 떠돌며 자신만의 삶을 살아왔다.",
+  "## 마족대침공",
+  "마족대침공이 발발했을 당시, 아이리스는 네르가스 대륙 북부에 머물고 있었다.",
+  "과거부터 북부에 출몰하는 마족들을 처리해 왔던 그녀에게 대침공은 그리 낯선 일이 아니었다.",
+  "당시 그녀의 활약을 목격한 극소수의 생존자들은 아이리스를 두고 인간의 경지를 넘어선 검사라고 증언했다.",
+  "하지만 아이리스 본인은 전쟁의 승패나 명예에 관심이 없었으며, 침공이 끝난 뒤에도 아무런 공적을 주장하지 않았다.",
+  "그녀가 마족대침공에서 얼마나 많은 마족을 쓰러뜨렸는지, 어떤 강대한 마족과 맞붙었는지는 지금도 정확히 알려져 있지 않다.",
+  "아이리스는 세상을 구한 영웅으로 기록되기보다, 전쟁 속에 조용히 모습을 드러냈다가 사라진 이름 없는 초월자로 남았다."
+ ],
  "오르시아 드 플뢰르": [
   "루미엘 대륙에는 과거 대륙 전체에 이름을 떨친 3대 초월 마법사가 존재했다. 그중 한 명인 오르시아는 보호와 빛 마법의 최고 권위자이자, 방어 마법만으로 적을 제압할 정도의 압도적인 힘을 지닌 살아있는 전설이었다.",
   "그러나 세월이 흐르며 오르시아는 점차 노쇠해졌고, 모든 명예와 직책을 내려놓은 채 마법계에서 은퇴했다.",
@@ -985,7 +998,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
  ]
 };
   // ▼ 설명 창에서만 쓰는 별도 이미지 (카드는 원래 이미지 그대로)
-  const BIO_IMG = {"발레리아": "img/bio-valeria.jpg", "오펠리아": "img/bio-ophelia.jpg?v=2", "노아": "img/bio-noah.jpg?v=2", "신시아": "img/bio-cynthia.jpg", "케이든": "img/bio-kaiden.jpg", "카구라": "img/bio-kagura.jpg", "에리시아": "img/bio-erisia.jpg", "피노르": "img/bio-finor.jpg", "실비아": "img/bio-silvia.jpg", "엘라니아": "img/bio-elania.jpg", "벨호른": "img/bio-belhorn.jpg", "비앙카": "img/bio-bianca.jpg", "아우룸": "img/bio-aurum.jpg", "타이탄": "img/bio-titan.jpg", "루밀라": "img/bio-lumilla.jpg", "칼리엘": "img/bio-kaliel.jpg", "에델": "img/bio-edel.jpg", "세라피나": "img/bio-serafina.jpg", "아르웬": "img/bio-arwen.jpg", "코델리아": "img/bio-cordelia.jpg", "오르페아": "img/bio-orphea.jpg", "벨리알": "img/bio-belial.jpg", "카르밀라": "img/bio-carmilla.jpg?v=2", "데니어": "img/bio-denier.jpg", "오르시아 드 플뢰르": "img/bio-orsia.jpg"};
+  const BIO_IMG = {"발레리아": "img/bio-valeria.jpg", "오펠리아": "img/bio-ophelia.jpg?v=2", "노아": "img/bio-noah.jpg?v=2", "신시아": "img/bio-cynthia.jpg", "케이든": "img/bio-kaiden.jpg", "카구라": "img/bio-kagura.jpg", "에리시아": "img/bio-erisia.jpg", "피노르": "img/bio-finor.jpg", "실비아": "img/bio-silvia.jpg", "엘라니아": "img/bio-elania.jpg", "벨호른": "img/bio-belhorn.jpg", "비앙카": "img/bio-bianca.jpg", "아우룸": "img/bio-aurum.jpg", "타이탄": "img/bio-titan.jpg", "루밀라": "img/bio-lumilla.jpg", "칼리엘": "img/bio-kaliel.jpg", "에델": "img/bio-edel.jpg", "세라피나": "img/bio-serafina.jpg", "아르웬": "img/bio-arwen.jpg", "코델리아": "img/bio-cordelia.jpg", "오르페아": "img/bio-orphea.jpg", "벨리알": "img/bio-belial.jpg", "카르밀라": "img/bio-carmilla.jpg?v=2", "데니어": "img/bio-denier.jpg", "오르시아 드 플뢰르": "img/bio-orsia.jpg", "아이리스": "img/bio-iris.jpg"};
   // 페이지가 다 뜬 뒤 쉬는 시간에 설명 창 그림을 미리 받아 둬요
   // 서명 화면이 나오는 동안 바로 받아 두고, 메모리에 붙잡아 둬서 누르는 순간 바로 떠요
   const BIO_CACHE = {};
