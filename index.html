@@ -495,6 +495,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .sins .sin{border:1px solid rgba(214,220,232,.75) !important;box-shadow:0 0 0 1px rgba(214,220,232,.18),0 0 22px rgba(214,220,232,.16)}
 .sins button.sin::before{background:conic-gradient(from var(--ga),rgba(214,220,232,.15),#e6ebf3 12%,#ffffff 16%,#b9c2d0 22%,rgba(214,220,232,.15) 40%,rgba(214,220,232,.15) 60%,#b9c2d0 72%,#ffffff 78%,#e6ebf3 84%,rgba(214,220,232,.15)) !important}
 .sins button.sin:hover,.sins button.sin:focus-visible,.sins button.sin:active{box-shadow:0 0 0 1px rgba(214,220,232,.4),0 0 26px rgba(214,220,232,.3) !important}
+.story-truth.story-gold{border-block-color:rgba(232,200,130,.55);color:#f6e7b8;text-shadow:0 0 18px rgba(232,190,100,.4)}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -542,6 +543,17 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p>전쟁이 격화되자 에델은 자신의 모든 마력을 쏟아부어 모든 대륙에 존재하는 엘프 마을에 초대규모 보호 마법을 전개했다.</p>
         <p>덕분에 수많은 엘프들이 목숨을 건질 수 있었고, 특히 아르카디아 대륙의 엘프의 땅은 정체를 알 수 없는 강력한 결계에 의해 며칠 동안 버틸 수 있었다. 엘라니아가 최전선에서 고군분투하는 동안 뒤를 받쳐준 그 결계의 힘 덕분에, 엘프의 땅은 무너지지 않고 끝까지 버텨낼 수 있었다.</p>
       </div>
+    </article>
+    <article class="story" data-sid="kagura" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-kagura-cover.jpg" alt="태평한 표정의 아이리스와 사과를 든 카구라" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">그 스승의 그 제자</h3>
+      <div class="story-body">
+        <p>칠성 제3성 카구라와 '잔영의 맹검' 아이리스는 사제 지간이다.</p>
+        <p>과거 아이리스가 카구라를 발견하여 제자로 거두어 키웠고, 카구라는 단기간에 스승의 검술을 습득해 칠성의 자리에 올랐다. 두 사람은 성향마저 닮아 있는데, 아이리스가 심각한 길치에 태평한 성격을 지닌 것처럼 카구라 역시 스승을 따라 매우 나태하고 게으르며 귀찮은 일을 무엇보다 싫어한다.</p>
+        <p>하지만 수련 시절 아이리스에게 호되게 혼나고 장난 섞인 괴롭힘을 자주 당했던 탓에, 카구라는 지금도 스승을 무서워한다. 사실 카구라가 아이리스의 곁을 떠나 칠성이 된 진짜 이유 역시, 스승의 장난식 괴롭힘이 점점 심해지자 이를 견디지 못하고 가출한 끝에 칠성의 자리에 오르게 된 것이다.</p>
+      </div>
+      <p class="story-truth story-gold"><span class="ph">그 시절 카구라와 아이리스를</span> <span class="ph">지켜보던 사람들은</span> <span class="ph">"그 스승에 그 제자다."라는</span> <span class="ph">말을 자주 하곤 했다.</span></p>
     </article>
   </div>
 </div>
@@ -669,6 +681,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       <button class="scard" type="button" data-story="edel" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-edel-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">은혜 갚은 제자</span><span class="scard-more">이야기 보기</span></span>
+      </button>
+      <button class="scard" type="button" data-story="kagura" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-kagura-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">그 스승의 그 제자</span><span class="scard-more">이야기 보기</span></span>
       </button>
       <div class="scard scard-soon" aria-label="준비중인 스토리"><span class="soon-star" aria-hidden="true"></span><b>준비중</b><small>다음 이야기</small></div>
     </div>
