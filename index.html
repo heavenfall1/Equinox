@@ -435,6 +435,7 @@ button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-sha
 @media(prefers-reduced-motion:no-preference){.final-soon p{animation:hintPulse 3.2s ease-in-out infinite}}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .profile>div:not(.foot-links){flex:none;white-space:nowrap}
+.story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
 .foot-link:hover{background:rgba(214,185,120,.16);border-color:rgba(214,185,120,.8);transform:translateY(-1px)}
@@ -454,7 +455,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="비하인드 스토리">
   <div class="sv-box">
     <button class="lb-x sv-x" type="button" aria-label="닫기">×</button>
-    <article class="story">
+    <article class="story" data-sid="kallix">
       <figure class="story-fig story-fig1"><img src="img/behind-kallix-cover.jpg" alt="환월성 거리와 거대한 마수에 맞선 검사 칼릭스" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
       <h3 class="story-title">‘파천(破天)’ 칼릭스</h3>
@@ -469,6 +470,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn">그리고 그는 끝내 가족의 곁으로 돌아오지 않았다.</p>
       </div>
       <p class="story-truth"><span class="ph">현재 그는,</span> <span class="ph">제5군주 루밀라가 지배하는</span> <span class="ph">환월성에 갇혀 있다.</span></p>
+    </article>
+    <article class="story" data-sid="edel" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-edel-cover.jpg" alt="보호 마법진을 펼친 에델과 활을 겨눈 엘라니아" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">은혜 갚은 제자</h3>
+      <div class="story-body">
+        <p>과거 마족 대침공 당시, 마족군은 인간 국가들뿐만 아니라 아르카디아 대륙 곳곳을 공격했고, 숨겨져 있던 엘프의 땅 역시 용마족 군세와 괴수들의 표적이 되었다.</p>
+        <p>당시 칠성 제7성 「천궁」 엘라니아 실베른은 홀로 최전선에 서서 엘프의 땅을 지키며 압도적인 궁술과 마법으로 수많은 용마족과 괴수들에 맞섰다.</p>
+        <p>그녀가 홀로 그 거대한 군세를 버텨내며 상대할 수 있었던 이면에는 에델 발렌타인의 존재가 있었다. 에델은 전선에 직접 나서는 대신 후방에서 수많은 생명을 지키는 역할을 택했으며, 이는 스승 오르시아가 늘 강조했던 <span class="story-q">"강한 힘은 사람을 살리기 위해 존재한다."</span>라는 가르침을 끝까지 지키기 위함이었다.</p>
+        <p>전쟁이 격화되자 에델은 자신의 모든 마력을 쏟아부어 모든 대륙에 존재하는 엘프 마을에 초대규모 보호 마법을 전개했다.</p>
+        <p>덕분에 수많은 엘프들이 목숨을 건질 수 있었고, 특히 아르카디아 대륙의 엘프의 땅은 정체를 알 수 없는 강력한 결계에 의해 며칠 동안 버틸 수 있었다. 엘라니아가 최전선에서 고군분투하는 동안 뒤를 받쳐준 그 결계의 힘 덕분에, 엘프의 땅은 무너지지 않고 끝까지 버텨낼 수 있었다.</p>
+      </div>
     </article>
   </div>
 </div>
@@ -592,6 +605,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       <button class="scard" type="button" data-story="kallix" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-kallix-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">‘파천(破天)’ 칼릭스</span><span class="scard-more">이야기 보기</span></span>
+      </button>
+      <button class="scard" type="button" data-story="edel" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-edel-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">은혜 갚은 제자</span><span class="scard-more">이야기 보기</span></span>
       </button>
       <div class="scard scard-soon" aria-label="준비중인 스토리"><span class="soon-star" aria-hidden="true"></span><b>준비중</b><small>다음 이야기</small></div>
     </div>
@@ -1263,7 +1280,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
     const close = () => { if(sv.hidden) return; sv.hidden = true; document.documentElement.classList.remove("locked-lb"); if(from) from.focus({preventScroll:true}); };
-    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
+    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
     sv.addEventListener("click", e => { if(e.target === sv || e.target.closest(".sv-x")) close(); });
     addEventListener("keydown", e => { if(e.key === "Escape") close(); }); }
 
