@@ -582,7 +582,12 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   </div>
 
   <div class="pane" id="behind" role="tabpanel" aria-labelledby="t-behind" hidden>
-    <h2 class="world-h pane-h">비하인드</h2>
+    <section class="upcoming" aria-labelledby="upTitle">
+      <h2 class="world-h pane-h" id="upTitle">업로드 예정</h2>
+      <div class="up-list" id="upList"></div>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <h2 class="world-h">비하인드</h2>
     <div class="stories">
       <button class="scard" type="button" data-story="kallix" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-kallix-cover.jpg" alt="" loading="lazy"></span>
@@ -590,11 +595,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </button>
       <div class="scard scard-soon" aria-label="준비중인 스토리"><span class="soon-star" aria-hidden="true"></span><b>준비중</b><small>다음 이야기</small></div>
     </div>
-    <div class="divider" aria-hidden="true"></div>
-    <section class="upcoming" aria-labelledby="upTitle">
-      <h2 class="world-h" id="upTitle">업로드 예정</h2>
-      <div class="up-list" id="upList"></div>
-    </section>
   </div>
 
   <footer><span class="sig">Equinox</span>낮과 밤의 균형</footer>
