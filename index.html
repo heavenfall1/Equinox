@@ -686,6 +686,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after{animation:rbSpin 6s linear infinite}}
 @keyframes rbSpin{to{--rb:360deg}}
 .sins .sin,#leadCard{position:relative}
+/* 설명창 테두리 */
+.lb-box.fr-silver{border:1px solid rgba(214,220,232,.75) !important;box-shadow:0 0 0 1px rgba(214,220,232,.18),0 0 34px rgba(214,220,232,.2),0 30px 80px rgba(0,0,0,.7) !important}
+.lb-box.fr-gold{border:1px solid rgba(232,200,130,.8) !important;box-shadow:0 0 0 1px rgba(232,200,130,.2),0 0 34px rgba(232,200,130,.25),0 30px 80px rgba(0,0,0,.7) !important}
+.lb-box.fr-rainbow{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5) border-box !important;box-shadow:0 0 26px rgba(190,170,255,.28),0 0 44px rgba(120,220,255,.16),0 30px 80px rgba(0,0,0,.7) !important}
+@media(prefers-reduced-motion:no-preference){.lb-box.fr-rainbow{animation:rbSpin 6s linear infinite}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1272,7 +1277,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins]") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
   const openLb = (b) => {
+    setFrame(b);
     const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sinB = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, bio = b.dataset.sin ? null : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
@@ -1311,7 +1318,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const LEAD_BIO = ["칠죄종의 총수는 일곱 집행관과 결을 달리하는 별도의 존재다.", "인간이 아닌 신을 심판하는 집행관으로, 루타비스에게 선택받은 자가 아니라 루타비스와 협력하는 자로 전해진다.", "그 정체와 모습은 아직 누구에게도 드러난 바 없다."];
   const SEAL_TXT = `<p class="lead-faint">아직 공개되지 않은 인물입니다.</p>`;
   const openText = (from, pos, name, epi, html) => {
-    lbFrom = from;
+    lbFrom = from; setFrame(from);
     lbImg.removeAttribute("src"); lbImg.alt = "";
     lbPos.textContent = pos; lbName.textContent = name; lbEpi.textContent = epi;
     lbBio.innerHTML = html;
