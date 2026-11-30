@@ -640,15 +640,17 @@ html.locked-fn{overflow:hidden}
 .final-box .fin-sub{font-size:clamp(16px,2.8vw,19px) !important;letter-spacing:.3em;padding-left:.3em;color:rgba(160,225,215,.88) !important;text-shadow:0 0 14px rgba(40,170,150,.5)}
 .fn-k{font-size:clamp(16px,3vw,20px) !important;color:rgba(160,225,215,.88) !important}
 /* 심연으로 빨려 들어가기 */
-.suck{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),transparent 0,transparent var(--r,140vmax),#000 calc(var(--r,140vmax) + 2px))}
+.suck{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--ox,50%) var(--oy,50%),transparent 0,transparent var(--r,140vmax),#000 calc(var(--r,140vmax) + 38vmax))}
 @property --r{syntax:"<length>";inherits:false;initial-value:140vmax}
-html.sucking .suck{opacity:1;animation:suckClose .9s cubic-bezier(.6,0,.9,.4) forwards}
-@keyframes suckClose{0%{--r:140vmax}100%{--r:0px}}
-main > .zoomin{transition:transform .9s cubic-bezier(.6,0,.9,.3),filter .9s ease-in}
-html.sucking main > .zoomin{transform:scale(4);filter:blur(3px) brightness(.35)}
+html.sucking .suck{opacity:1;animation:suckClose 1.9s cubic-bezier(.45,0,.75,1) forwards}
+@keyframes suckClose{0%{--r:120vmax}100%{--r:-40vmax}}
 html.sucking #tabs{z-index:160}
 html.sucking .fe-orb{animation:none !important;box-shadow:0 0 80px 30px rgba(30,160,140,.55),inset 0 0 30px #000 !important}
-html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity .4s}
+html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity 1.2s}
+/* 심연 내부: 완전한 검정 */
+.finale .fn-vortex,.finale .fn-roots,.finale .fn-tunnel,.finale .fn-motes,.finale .fn-vig{display:none !important}
+.finale .fn-black{transition:opacity 1.8s ease .2s !important}
+.finale{transition:none !important;opacity:1 !important}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1734,7 +1736,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       const orb = fe.querySelector(".fe-orb").getBoundingClientRect(), ox = orb.left + orb.width / 2, oy = orb.top + orb.height / 2;
       document.documentElement.classList.add("locked-fn");
       if(!still){
-        const zs = [...mainEl.children].filter(el => el.id !== "tabs" && el.offsetParent !== null); zs.forEach(el => { const r = el.getBoundingClientRect(); el.style.transformOrigin = `${ox - r.left}px ${oy - r.top}px`; el.classList.add("zoomin"); });
+        
         suck.style.setProperty("--ox", ox + "px"); suck.style.setProperty("--oy", oy + "px");
         document.documentElement.classList.add("sucking");
       }
@@ -1742,7 +1744,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         fn.hidden = false; void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go"));
         setTimeout(() => { document.documentElement.classList.remove("sucking"); mainEl.querySelectorAll(":scope > .zoomin").forEach(el => { el.classList.remove("zoomin"); el.style.transformOrigin = ""; }); }, 700);
         setTimeout(() => fx.focus({preventScroll:true}), 2000);
-      }, still ? 0 : 900);
+      }, still ? 0 : 1900);
     };
     const close = () => { fn.classList.remove("go"); setTimeout(() => { fn.hidden = true; }, 450); document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
     fe.addEventListener("click", open); fx.addEventListener("click", close);
