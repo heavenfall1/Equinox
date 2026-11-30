@@ -531,30 +531,42 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 @media(max-width:600px){.snav{right:6px;top:20vh;height:48vh}.snav-m span{font-size:11px;padding:3px 8px;right:16px}.snav-m span{display:none}.snav-tip{font-size:11px;padding:3px 9px;right:12px;transition:opacity .3s}.snav-tip::after{right:-9px}.snav:not(.moving) .snav-tip{opacity:0}.snav:not(.moving){opacity:.55}.snav:not(.on){opacity:0}}
 .rcard .rpos{word-break:keep-all}
 /* 최종장 입장 */
-.final-enter{appearance:none;border:0;background:none;font:inherit;color:inherit;width:100%;cursor:pointer;border-radius:10px;transition:background .4s}
-.final-enter:hover{background:radial-gradient(ellipse at center,rgba(246,236,208,.07),transparent 70%)}
-.fe-hint{font-size:13px;letter-spacing:.18em;color:rgba(232,220,181,.7);border:1px solid rgba(232,220,181,.35);border-radius:999px;padding:6px 16px;transition:all .3s}
-.final-enter:hover .fe-hint,.final-enter:focus-visible .fe-hint{color:#f6ecd0;border-color:rgba(246,236,208,.8);box-shadow:0 0 16px rgba(246,236,208,.25)}
-.finale{position:fixed;inset:0;z-index:200;background:#030205;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.abyss-dark{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 60%,#020a0b 0%,#010304 55%,#000 100%)}
+.abyss{position:relative;height:150vh;margin:0 calc(-1 * max(5vw,16px))}
+.roots{position:absolute;left:50%;top:0;width:min(560px,100%);height:100%;transform:translateX(-50%);overflow:visible}
+.roots path{fill:none;stroke:rgba(110,220,205,.55);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(90,220,200,.6));vector-effect:non-scaling-stroke}
+.ab-w{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:clamp(15px,2.4vw,18px);letter-spacing:.28em;color:rgba(170,230,220,.75);text-shadow:0 0 14px rgba(90,220,200,.45);opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease}
+.ab-w.in{opacity:1;transform:none}
+.final-box{border-color:rgba(110,220,205,.28) !important;background:rgba(2,6,7,.75) !important;box-shadow:0 0 60px -10px rgba(60,200,180,.25),inset 0 0 50px rgba(0,0,0,.6) !important}
+.final-box .realm-kicker{color:rgba(150,225,215,.75)}
+.final-enter{appearance:none;border:0;background:none;font:inherit;color:inherit;width:100%;cursor:pointer;border-radius:10px;gap:22px !important}
+.fe-orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#000 0 38%,rgba(60,200,180,.35) 55%,transparent 72%);box-shadow:0 0 30px rgba(60,200,180,.35),inset 0 0 18px #000;border:1px solid rgba(110,220,205,.45)}
+@media(prefers-reduced-motion:no-preference){.fe-orb{animation:orbPulse 3.4s ease-in-out infinite}}
+@keyframes orbPulse{50%{box-shadow:0 0 46px rgba(60,200,180,.55),inset 0 0 22px #000;transform:scale(1.06)}}
+.fe-hint{font-size:13.5px;letter-spacing:.24em;padding:7px 18px 7px calc(18px + .24em);color:rgba(170,230,220,.8);border:1px solid rgba(110,220,205,.35);border-radius:999px;transition:all .3s}
+.final-enter:hover .fe-hint,.final-enter:focus-visible .fe-hint{color:#d8fbf5;border-color:rgba(150,240,225,.8);box-shadow:0 0 18px rgba(60,200,180,.35)}
+.finale{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity .6s ease}
 .finale[hidden]{display:none}
-.fn-door{pointer-events:none;position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#0b0910,#16131d 70%,#1d1925);z-index:3;transition:transform 1.6s cubic-bezier(.7,0,.2,1) .55s}
-.fn-door::after{content:"";position:absolute;inset:8% 10%;border:1px solid rgba(232,220,181,.18)}
-.fn-l{left:0}.fn-r{right:0;transform:scaleX(-1)}
-.fn-seam{pointer-events:none;position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;z-index:4;background:#fff8e6;box-shadow:0 0 18px 6px rgba(246,236,208,.75),0 0 70px 20px rgba(246,236,208,.35);transform:scaleY(0);transition:transform .55s ease-out,opacity .9s ease 1.3s}
-.finale.go .fn-seam{transform:scaleY(1);opacity:0}
-.finale.go .fn-l{transform:translateX(-101%)}
-.finale.go .fn-r{transform:scaleX(-1) translateX(-101%)}
-.fn-in{position:relative;z-index:1;text-align:center;padding:24px;opacity:0;transform:scale(.96);transition:opacity 1.4s ease 1.5s,transform 1.8s ease 1.5s;background:radial-gradient(ellipse at center,rgba(246,236,208,.12),transparent 65%)}
-.finale.go .fn-in{opacity:1;transform:none}
-.fn-k{margin:0 0 10px;font-size:13px;letter-spacing:.3em;color:#c7a96a}
-.fn-t{margin:0;font-family:"Gowun Batang",serif;font-size:clamp(40px,9vw,72px);letter-spacing:.3em;padding-left:.3em;color:#f6ecd0;text-shadow:0 0 30px rgba(246,236,208,.45)}
-.fn-line{display:block;width:140px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,rgba(232,220,181,.7),transparent)}
-.fn-s{margin:0 0 20px;color:#cfc8d8;line-height:1.9;font-size:15px}
-.fn-cs{margin:0 0 34px;font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:.32em;padding-left:.32em;color:#f6ecd0;font-size:clamp(18px,3.4vw,24px)}
-.fn-x{appearance:none;font:inherit;font-size:13px;letter-spacing:.14em;color:#e8dcb5;background:rgba(10,9,14,.6);border:1px solid rgba(232,220,181,.4);border-radius:999px;padding:9px 22px;cursor:pointer}
-.fn-x:hover{border-color:#f6ecd0;color:#f6ecd0}
+.finale.go{opacity:1}
+.fn-tunnel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.fn-tunnel i{position:absolute;width:40vmax;height:40vmax;border-radius:50%;border:1px solid rgba(110,220,205,.5);box-shadow:0 0 30px rgba(60,200,180,.25),inset 0 0 30px rgba(60,200,180,.18);opacity:0}
+.finale.go .fn-tunnel i{animation:tunnel 3.6s cubic-bezier(.4,0,.8,.6) infinite}
+.fn-tunnel i:nth-child(2){animation-delay:.6s !important}.fn-tunnel i:nth-child(3){animation-delay:1.2s !important}.fn-tunnel i:nth-child(4){animation-delay:1.8s !important}.fn-tunnel i:nth-child(5){animation-delay:2.4s !important}.fn-tunnel i:nth-child(6){animation-delay:3s !important}
+@keyframes tunnel{0%{transform:scale(.05);opacity:0}20%{opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.fn-motes{position:absolute;inset:0;pointer-events:none}
+.fn-motes b{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#9ff0e2;box-shadow:0 0 8px #6fe0cf;opacity:.7;animation:mote linear infinite}
+@keyframes mote{to{transform:translateY(-110vh);opacity:0}}
+.fn-in{position:relative;z-index:1;text-align:center;padding:24px;opacity:0;transform:scale(1.08);filter:blur(6px);transition:opacity 1.6s ease 1.4s,transform 2s ease 1.4s,filter 1.6s ease 1.4s}
+.finale.go .fn-in{opacity:1;transform:none;filter:none}
+.fn-k{margin:0 0 10px;font-size:13px;letter-spacing:.3em;color:rgba(150,225,215,.8)}
+.fn-t{margin:0;font-family:"Gowun Batang",serif;font-size:clamp(40px,9vw,72px);letter-spacing:.3em;padding-left:.3em;color:#e9fbf7;text-shadow:0 0 30px rgba(90,220,200,.55)}
+.fn-line{display:block;width:140px;height:1px;margin:24px auto;background:linear-gradient(90deg,transparent,rgba(110,220,205,.8),transparent)}
+.fn-cs{margin:0 0 38px;font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:.32em;padding-left:.32em;color:#f6ecd0;font-size:clamp(20px,3.8vw,28px);text-shadow:0 0 22px rgba(246,236,208,.4)}
+.fn-x{appearance:none;font:inherit;font-size:13px;letter-spacing:.14em;color:#bfeee6;background:rgba(0,0,0,.5);border:1px solid rgba(110,220,205,.4);border-radius:999px;padding:9px 22px;cursor:pointer}
+.fn-x:hover{border-color:#bff5ec;color:#e9fbf7}
 html.locked-fn{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.fn-door,.fn-seam,.fn-in{transition:opacity .3s !important}}
+@media(prefers-reduced-motion:reduce){.finale.go .fn-tunnel i,.fn-motes b{animation:none}.fn-in{transition:opacity .4s}}
+@media(max-width:600px){.abyss{height:130vh}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -619,13 +631,12 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <p class="tapnote" id="tapnote">화면을 터치하면 노래가 시작됩니다</p>
 <nav class="snav" id="snav" aria-label="현재 위치"><div class="snav-track"><div class="snav-fill" id="snavFill"></div></div><div class="snav-marks" id="snavMarks"></div></nav>
 <div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="최종장">
-  <div class="fn-door fn-l" aria-hidden="true"></div><div class="fn-door fn-r" aria-hidden="true"></div>
-  <div class="fn-seam" aria-hidden="true"></div>
+  <div class="fn-tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fn-motes" aria-hidden="true"></div>
   <div class="fn-in">
     <p class="fn-k">세계의 이면으로</p>
     <h2 class="fn-t">최종장</h2>
     <span class="fn-line" aria-hidden="true"></span>
-    <p class="fn-s">아직 이 문 너머의 이야기는<br>열리지 않았습니다.</p>
     <p class="fn-cs">COMING SOON</p>
     <button class="fn-x" id="finaleX" type="button">돌아가기</button>
   </div>
@@ -645,6 +656,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   </div>
 </div>
 <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<div class="abyss-dark" id="abyssDark" aria-hidden="true"></div>
 <div class="cover-space" aria-hidden="true"></div>
 <main>
   <header class="profile"><img src="avatar.jpg" alt="이쿼녹스 프로필 이미지"><div><b>이쿼녹스</b><span>@Equinox_</span></div><div class="foot-links"><a class="foot-link" href="https://discord.gg/5CjFEuFegU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>아카이브 서버</span></a><div class="foot-id">Discord : <b>__heavenfall_</b></div></div></header>
@@ -713,13 +725,28 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   </section>
   </div>
 
-  <div class="realm-break" aria-hidden="true"></div>
+  <div class="abyss" id="abyss" aria-hidden="true">
+    <svg class="roots" viewBox="0 0 400 1000" preserveAspectRatio="none">
+      <path pathLength="1" d="M200 0 C200 160 196 300 200 460 S205 800 200 1000"/>
+      <path pathLength="1" d="M200 60 C150 170 120 260 128 380 S160 640 186 1000"/>
+      <path pathLength="1" d="M200 60 C250 170 280 260 272 380 S240 640 214 1000"/>
+      <path pathLength="1" d="M200 180 C110 260 60 360 74 500 S150 820 192 1000"/>
+      <path pathLength="1" d="M200 180 C290 260 340 360 326 500 S250 820 208 1000"/>
+      <path pathLength="1" d="M128 380 C90 430 40 470 14 560"/>
+      <path pathLength="1" d="M272 380 C310 430 360 470 386 560"/>
+      <path pathLength="1" d="M74 500 C60 600 80 700 120 760"/>
+      <path pathLength="1" d="M326 500 C340 600 320 700 280 760"/>
+    </svg>
+    <p class="ab-w" style="top:16%">더 깊이,</p>
+    <p class="ab-w" style="top:42%">빛이 닿지 않는 곳으로.</p>
+    <p class="ab-w" style="top:70%">세계수의 뿌리, 그 아래로.</p>
+  </div>
   <div class="realm-box final-box">
     <header class="realm-head">
       <p class="realm-kicker">세계의 이면으로</p>
       <h2 class="realm-title">최종장</h2>
     </header>
-    <button class="final-soon final-enter" id="finalEnter" type="button" aria-haspopup="dialog"><span class="soon-star" aria-hidden="true"></span><p>COMING SOON</p><span class="fe-hint">문을 열고 입장하기</span></button>
+    <button class="final-soon final-enter" id="finalEnter" type="button" aria-haspopup="dialog"><span class="fe-orb" aria-hidden="true"></span><span class="fe-hint">심연으로 내려가기</span></button>
   </div>
 
   </div>
@@ -1601,12 +1628,25 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setTimeout(build, 300);
   })();
 
-  // ▼ 최종장 입장 연출
+  // ▼ 최종장: 내려갈수록 어두워지는 심연 + 입장 연출
   (() => {
-    const fe = document.getElementById("finalEnter"), fn = document.getElementById("finale"), fx = document.getElementById("finaleX");
+    const ab = document.getElementById("abyss"), dk = document.getElementById("abyssDark"), paths = ab ? [...ab.querySelectorAll(".roots path")] : [], ws = ab ? [...ab.querySelectorAll(".ab-w")] : [];
+    const tick = () => {
+      if(!ab || ab.offsetParent === null){ dk.style.opacity = 0; return; }
+      const r = ab.getBoundingClientRect(), h = r.height + innerHeight * .5;
+      const p = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / h));
+      dk.style.opacity = (Math.pow(p, 1.3) * .96).toFixed(3);
+      paths.forEach((el, i) => { el.style.strokeDashoffset = Math.max(0, 1 - Math.min(1, p * 1.25 - i * .03)).toFixed(3); });
+      ws.forEach(w => { const t = w.getBoundingClientRect().top; w.classList.toggle("in", t < innerHeight * .78 && t > -40); });
+    };
+    let raf = 0; addEventListener("scroll", () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, {passive: true});
+    addEventListener("resize", tick); document.addEventListener("tabchange", () => setTimeout(tick, 80)); setTimeout(tick, 200);
+
+    const fe = document.getElementById("finalEnter"), fn = document.getElementById("finale"), fx = document.getElementById("finaleX"), motes = fn.querySelector(".fn-motes");
     if(!fe || !fn) return;
-    const open = () => { fn.hidden = false; document.documentElement.classList.add("locked-fn"); void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go")); setTimeout(() => fx.focus({preventScroll:true}), 1800); };
-    const close = () => { fn.classList.remove("go"); fn.hidden = true; document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
+    motes.innerHTML = Array.from({length: 26}, () => `<b style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(5 + Math.random()*7).toFixed(1)}s;animation-delay:${(-Math.random()*8).toFixed(1)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></b>`).join("");
+    const open = () => { fn.hidden = false; document.documentElement.classList.add("locked-fn"); void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go")); setTimeout(() => fx.focus({preventScroll:true}), 2000); };
+    const close = () => { fn.classList.remove("go"); setTimeout(() => { fn.hidden = true; }, 450); document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
     fe.addEventListener("click", open); fx.addEventListener("click", close);
     addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden) close(); });
   })();
