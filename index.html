@@ -657,6 +657,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .ne-line{display:block;width:1px;height:clamp(90px,14vw,140px);background:linear-gradient(to bottom,transparent,rgba(232,220,181,.6))}
 .ne-line.ne-b{background:linear-gradient(to bottom,rgba(150,225,215,.55),transparent)}
 .ne-t{margin:18px 0;font-family:"Pinyon Script","Gowun Batang",cursive;font-size:clamp(26px,4.6vw,36px);line-height:1;color:#f1e7cc;letter-spacing:.04em;text-shadow:0 0 18px rgba(232,220,181,.35)}
+.final-box .fin-title{font-size:clamp(26px,6vw,44px) !important;letter-spacing:.22em !important;padding-left:.22em !important;word-break:keep-all}
+.fn-t{font-size:clamp(28px,7vw,56px) !important;letter-spacing:.22em !important;padding-left:.22em !important;word-break:keep-all}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -720,7 +722,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 </div>
 <p class="tapnote" id="tapnote">화면을 터치하면 노래가 시작됩니다</p>
 <nav class="snav" id="snav" aria-label="현재 위치"><div class="snav-track"><div class="snav-fill" id="snavFill"></div></div><div class="snav-marks" id="snavMarks"></div></nav>
-<div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="최종장">
+<div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="세계의 이면으로">
   <div class="fn-vortex" aria-hidden="true"></div>
   <div class="fn-vig" aria-hidden="true"></div>
   <div class="fn-black" aria-hidden="true"></div>
@@ -728,8 +730,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   <div class="fn-tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="fn-motes" aria-hidden="true"></div>
   <div class="fn-in">
-    <h2 class="fn-t">최종장</h2>
-    <p class="fn-k">세계의 이면으로</p>
+    <h2 class="fn-t">세계의 이면으로</h2>
     <span class="fn-line" aria-hidden="true"></span>
     <p class="fn-cs">COMING SOON</p>
     <button class="fn-x" id="finaleX" type="button">돌아가기</button>
@@ -832,8 +833,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <span class="fb-edge" aria-hidden="true"></span>
     <svg class="fb-vines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C8 6 10 14 6 24 S4 40 10 52"/><path d="M0 0 C6 4 16 6 26 4 S44 2 52 6"/><path d="M100 0 C92 6 90 14 94 24 S96 40 90 52"/><path d="M100 0 C94 4 84 6 74 4 S56 2 48 6"/><path d="M0 100 C8 94 10 86 6 76 S4 60 10 48"/><path d="M100 100 C92 94 90 86 94 76 S96 60 90 48"/><path d="M0 100 C10 96 22 98 32 95"/><path d="M100 100 C90 96 78 98 68 95"/></svg>
     <header class="realm-head">
-      <h2 class="realm-title">최종장</h2>
-      <p class="realm-kicker fin-sub">세계의 이면으로</p>
+      <h2 class="realm-title fin-title">세계의 이면으로</h2>
     </header>
     <button class="final-soon final-enter" id="finalEnter" type="button" aria-haspopup="dialog"><span class="fe-orb" aria-hidden="true"><i></i></span><span class="fe-hint">심연으로 내려가기</span></button>
   </div>
