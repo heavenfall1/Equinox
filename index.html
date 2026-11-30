@@ -529,6 +529,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .snav:has(.snav-m:hover) .snav-tip{opacity:.25}
 .snav-m:hover span{z-index:2}
 @media(max-width:600px){.snav{right:6px;top:20vh;height:48vh}.snav-m span{font-size:11px;padding:3px 8px;right:16px}.snav-m span{display:none}.snav-tip{font-size:11px;padding:3px 9px;right:12px;transition:opacity .3s}.snav-tip::after{right:-9px}.snav:not(.moving) .snav-tip{opacity:0}.snav:not(.moving){opacity:.55}.snav:not(.on){opacity:0}}
+.rcard .rpos{word-break:keep-all}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -774,6 +775,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     cross:'<path d="M10.6 2h2.8v5.6H19v2.8h-5.6V22h-2.8V10.4H5V7.6h5.6z" fill="currentColor"/>',
     moon:'<path d="M15.5 2.8A9.5 9.5 0 1 0 21.2 16 7.6 7.6 0 0 1 15.5 2.8z" fill="currentColor"/>',
     crown:'<path d="M3.5 17.5 2.6 8.2l5.2 4.1L12 5.2l4.2 7.1 5.2-4.1-.9 9.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 20.2h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="4.2" r="1.1" fill="currentColor"/><circle cx="2.4" cy="7.2" r="1" fill="currentColor"/><circle cx="21.6" cy="7.2" r="1" fill="currentColor"/>',
+    sevenstar:'<path d="M12.00 2.90 L13.82 8.62 L19.43 6.48 L16.09 11.47 L21.26 14.51 L15.28 15.02 L16.12 20.96 L12.00 16.60 L7.88 20.96 L8.72 15.02 L2.74 14.51 L7.91 11.47 L4.57 6.48 L10.18 8.62Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12.4" r="1.6" fill="currentColor"/>',
     mask:'<path d="M3.5 6.2c2.6-1.2 5.4-1.8 8.5-1.8s5.9.6 8.5 1.8c.2 5.6-1.4 9.9-4.6 12.6-1.3 1.1-2.6 1.6-3.9 1.6s-2.6-.5-3.9-1.6C4.9 16.1 3.3 11.8 3.5 6.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.6 10.4c1-.9 2.2-.9 3.2 0-1 1.1-2.2 1.1-3.2 0ZM14.2 10.4c1-.9 2.2-.9 3.2 0-1 1.1-2.2 1.1-3.2 0Z" fill="currentColor"/><path d="M9.6 15.6c1.6.7 3.2.7 4.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
     invcross:'<path d="M10.6 22h2.8v-5.6H19v-2.8h-5.6V2h-2.8v11.6H5v2.8h5.6z" fill="currentColor"/>'
   };
@@ -1235,6 +1237,17 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     return d.img ? `<button class="sin sin-soon has-img" ${attrs}><span class="sin-pic"><img class="sin-img" src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"></span><span class="sin-ov"><span class="sin-t">${esc(t)}의 집행관</span>${nm}${epH}${tag}</span></button>`
       : `<button class="sin sin-named" ${attrs}><span class="sin-t">${esc(t)}의 집행관</span>${nm}${epH}${tag}<span class="lead-more">설명 보기</span></button>`;
   }).reduce((h, c, k) => { h += c; let acc = 0; for(const n of SIN_ROWS){ acc += n; if(k === acc - 1 && k < SINS.length - 1) h += '<span class="sin-br" aria-hidden="true"></span>'; } return h; }, "");
+  // ▼ 등장인물 탭에 칠죄종 그룹 (칠죄종 칸 카드 그대로 사용)
+  (() => {
+    const ms = SINS.map(t => [t, SIN_SOON[t]]).filter(([, d]) => d && d.img);
+    if(!ms.length) return;
+    const card = ([t, d]) => { const ep = sinEpi(d); return `<button class="rcard c-silver" type="button" data-src="${esc(d.img)}" data-name="${esc(d.name)}" data-pos="${esc(t)}의 집행관" data-sin="${esc(t)}" data-epi="${esc(ep)}"${d.big ? ` data-big="${esc(d.big)}"` : ""}${d.soon ? ' data-soon="1"' : ""}><span class="rimg"><img src="${esc(d.img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(t)}의 집행관</span><span class="rname${GODCOL.has(d.name) ? " nm-god" : ""}">${nameHtml(d.name)}</span>${ep ? `<span class="repi">‘${esc(ep)}’</span>` : ""}${d.soon ? `<small class="soon-tag">공개 예정</small>` : ""}</span></button>`; };
+    const rows = ms.length === 5 ? [2, 3] : [ms.length];
+    let k = 0; const body = rows.map(n => { const h = ms.slice(k, k + n).map(card).join(""); k += n; return `<div class="rgrid">${h}</div>`; }).join("");
+    rosterEl.insertAdjacentHTML("beforeend", `<section class="rgroup" data-g="sins"><h3 class="rg-h"><svg class="ico ico-sevenstar" viewBox="0 0 24 24" aria-hidden="true">${ICONS.sevenstar}</svg>칠죄종 <small>${ms.length}인</small></h3><div class="rrows">${body}</div></section>`);
+    chipsEl.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-g="sins" aria-pressed="false">칠죄종</button>`);
+    const all = chipsEl.querySelector('.chip[data-g="all"] small'); if(all) all.textContent = rosterEl.querySelectorAll(".rcard").length;
+  })();
   document.getElementById("sins").addEventListener("click", e => { const b = e.target.closest("button.sin"); if(!b) return; if(b.dataset.src) openLb(b); else openText(b, b.dataset.pos, b.dataset.name || "미공개", b.dataset.epi ? `‘${b.dataset.epi}’` : "", b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
 
   const cover = document.getElementById("cover"), coverImg = cover.querySelector(".cover-img");
