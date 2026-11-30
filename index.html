@@ -660,7 +660,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .final-box .fin-title{font-size:clamp(26px,6vw,44px) !important;letter-spacing:.22em !important;padding-left:.22em !important;word-break:keep-all}
 .fn-t{font-size:clamp(28px,7vw,56px) !important;letter-spacing:.22em !important;padding-left:.22em !important;word-break:keep-all}
 .fn-ne{margin:0 0 16px;font-family:"Pinyon Script","Gowun Batang",cursive;font-size:clamp(26px,5vw,40px);line-height:1;color:rgba(200,235,228,.85);letter-spacing:.04em;text-shadow:0 0 18px rgba(60,190,170,.45)}
-.intro-top{padding:clamp(56px,10vw,96px) 0 clamp(40px,7vw,64px)}
+.intro-top{padding:max(38vh,220px) 0 clamp(56px,9vw,90px)}
 .intro-top .welcome{margin-top:0}
 .sins .sin.has-img .sin-ov{justify-content:flex-start !important;padding-top:16px !important}
 .sins .sin:not(.has-img),.sin-lead-wrap .sin.sin-lead,.sin-lead-wrap .sin.sin-god{justify-content:flex-start !important;padding-top:clamp(22px,4vw,34px) !important}
@@ -1622,7 +1622,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const sibIndex = el => { const p = el.parentElement; if(!p) return 0; const kids = [...p.children].filter(k => k.matches(SEL)); return Math.max(0, kids.indexOf(el)); };
     els.forEach(el => { el.classList.add("rv"); const grid = el.matches(".card, .rcard, .plot, .land, .sin"); if(grid) el.style.setProperty("--rd", Math.min(sibIndex(el), 5) * 0.08 + "s"); });
     if("IntersectionObserver" in window){
-      const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px", threshold: 0.08});
+      const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -18% 0px", threshold: 0.12});
       els.forEach(el => io.observe(el));
     } else els.forEach(el => el.classList.add("in"));
   }
