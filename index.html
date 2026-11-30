@@ -681,11 +681,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .cards .card.c-soon{border-style:solid !important}
 /* 칠죄종: 무지개빛 테두리 */
 @property --rb{syntax:"<angle>";inherits:false;initial-value:0deg}
-.sins .sin,.rgroup[data-g=sins] .rcard{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
-.sins .sin::after,.rgroup[data-g=sins] .rcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
-@media(prefers-reduced-motion:no-preference){.sins .sin::after,.rgroup[data-g=sins] .rcard::after{animation:rbSpin 6s linear infinite}}
+.sins .sin,#leadCard,.rgroup[data-g=sins] .rcard{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
+.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after{animation:rbSpin 6s linear infinite}}
 @keyframes rbSpin{to{--rb:360deg}}
-.sins .sin{position:relative}
+.sins .sin,#leadCard{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
