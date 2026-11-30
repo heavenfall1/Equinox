@@ -440,9 +440,10 @@ button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-sha
 .sv .story-fig1,.sv .story-fig2{max-width:420px;margin-left:auto;margin-right:auto}
 .sv .story-title{font-size:clamp(22px,3.4vw,28px)}
 .sv .story-body p{font-size:15.5px}
-.tab[data-tab=behind]{flex-basis:200px}
+.tab,.tab[data-tab=behind]{flex:0 1 auto !important;padding-left:12px;padding-right:12px}
+.tabs{gap:clamp(6px,5vw,56px) !important}
 .tab .ph{display:inline-block;white-space:nowrap}
-@media(max-width:600px){.tab[data-tab=behind] .tk{font-size:12.5px;white-space:normal;line-height:1.25}.tab[data-tab=behind]{flex-basis:96px}}
+@media(max-width:600px){.tab[data-tab=behind] .tk{font-size:12.5px;white-space:normal;line-height:1.25}.tab{padding-left:4px;padding-right:4px;flex-shrink:0 !important}.tab .tk{white-space:nowrap}.tab[data-tab=behind] .tk{white-space:nowrap;width:auto}.tab[data-tab=behind] .tk .ph{display:block}.tab[data-tab=behind]{margin:0 -6px}.tabs{gap:clamp(8px,5vw,26px) !important}}
 .lb-bio .lead-faint{margin-top:2em;color:rgba(214,220,232,.34) !important;font-size:14.5px;letter-spacing:.04em;text-shadow:0 0 10px rgba(214,220,232,.12)}
 .final-box{margin-bottom:20px}
 .final-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(34px,6vw,52px) 0}
@@ -677,7 +678,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   <div class="realm-break" aria-hidden="true"></div>
   <div class="realm-box final-box">
     <header class="realm-head">
-      <p class="realm-kicker">모든 이야기의 끝</p>
+      <p class="realm-kicker">세계의 이면</p>
       <h2 class="realm-title">최종장</h2>
     </header>
     <div class="final-soon"><span class="soon-star" aria-hidden="true"></span><p>COMING SOON</p></div>
