@@ -597,7 +597,7 @@ html.locked-fn{overflow:hidden}
 .fn-tunnel i{border-color:rgba(40,130,120,.35) !important;box-shadow:0 0 40px rgba(0,0,0,.9),inset 0 0 40px rgba(20,90,80,.2) !important}
 .finale.go .fn-tunnel i{animation-duration:6s !important}
 .fn-motes b{background:#3a9c90 !important;box-shadow:0 0 6px #1f6b62 !important;opacity:.45 !important}
-.fn-in{z-index:3 !important;transition:opacity 2.4s ease 1.8s,transform 3s ease 1.8s,filter 2.4s ease 1.8s !important}
+.fn-in{z-index:3 !important;transition:opacity 1.2s ease .5s,transform 1.4s ease .5s,filter 1.2s ease .5s !important}
 .fn-t{color:#cfe9e4 !important;text-shadow:0 0 24px rgba(30,140,125,.55),0 0 60px rgba(0,0,0,1) !important}
 
 @keyframes flick{0%,100%{opacity:1}41%{opacity:.35}42%{opacity:1}44%{opacity:.5}45%{opacity:1}}
@@ -649,7 +649,7 @@ html.sucking .fe-orb{animation:none !important;box-shadow:0 0 80px 30px rgba(30,
 html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity 1.2s}
 /* 심연 내부: 완전한 검정 */
 .finale .fn-vortex,.finale .fn-roots,.finale .fn-tunnel,.finale .fn-motes,.finale .fn-vig{display:none !important}
-.finale .fn-black{transition:opacity 1.8s ease .2s !important}
+.finale .fn-black{transition:opacity .8s ease .1s !important}
 .finale{transition:none !important;opacity:1 !important}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
@@ -1743,7 +1743,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       setTimeout(() => {
         fn.hidden = false; void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go"));
         setTimeout(() => { document.documentElement.classList.remove("sucking"); mainEl.querySelectorAll(":scope > .zoomin").forEach(el => { el.classList.remove("zoomin"); el.style.transformOrigin = ""; }); }, 700);
-        setTimeout(() => fx.focus({preventScroll:true}), 2000);
+        setTimeout(() => fx.focus({preventScroll:true}), 1200);
       }, still ? 0 : 1900);
     };
     const close = () => { fn.classList.remove("go"); setTimeout(() => { fn.hidden = true; }, 450); document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
