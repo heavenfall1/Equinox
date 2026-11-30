@@ -1007,6 +1007,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   "* 아우룸은 네르가스 대륙 중부와 남부의 경계에 거대한 요새 황금성을 세워 자신만의 세력을 구축했다.",
   "* 황금성은 대륙 최고의 강자와 상인, 용병들이 모여드는 곳으로, 힘과 부를 원하는 자들의 성지이자 네르가스 대륙을 대표하는 세력 중 하나로 자리 잡았다."
  ],
+ "이브": [
+  "이브는 아카데미의 문턱조차 밟지 않고 오직 홀로 4대 원소를 꿰뚫어 10클래스(X등급)을 넘어선 초월 마법사다. 필멸자의 한계를 아득히 초월한 그 재능을 본 신이 직접 그녀를 선택하려 했으나, 이브는 신의 사도가 되는 것을 단호히 거부하였다."
+ ],
  "아이리스": [
   "> 내가 검을 뽑았을 때 네가 본 것은 내 실체가 아니라, 이미 지나간 잔영일 뿐이다.",
   "아르카디아 출신인 아이리스는 어린 시절 시력을 잃었지만, 오랜 수련 끝에 10클래스(X등급)을 초월한 검사로 성장했다.",
@@ -1120,7 +1123,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
   };
-  ranksEl.addEventListener("click", e => { const b = e.target.closest(".por"); if(b) return openLb(b); const s = e.target.closest(".seal-more"); if(s) openText(s, s.dataset.pos, s.dataset.name || "미공개", s.dataset.epi ? `‘${s.dataset.epi}’` : "", s.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
+  ranksEl.addEventListener("click", e => { const b = e.target.closest(".por"); if(b) return openLb(b); const s = e.target.closest(".seal-more"); if(s) openText(s, s.dataset.pos, s.dataset.name || "미공개", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
   const LEAD_BIO = ["칠죄종의 총수는 일곱 집행관과 결을 달리하는 별도의 존재다.", "인간이 아닌 신을 심판하는 집행관으로, 루타비스에게 선택받은 자가 아니라 루타비스와 협력하는 자로 전해진다.", "그 정체와 모습은 아직 누구에게도 드러난 바 없다."];
   const SEAL_TXT = `<p class="lead-faint">아직 공개되지 않은 인물입니다.</p>`;
