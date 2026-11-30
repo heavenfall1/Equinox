@@ -642,7 +642,9 @@ html.locked-fn{overflow:hidden}
 @property --r{syntax:"<length>";inherits:false;initial-value:140vmax}
 html.sucking .suck{opacity:1;animation:suckClose .9s cubic-bezier(.6,0,.9,.4) forwards}
 @keyframes suckClose{0%{--r:140vmax}100%{--r:0px}}
-html.sucking main{transition:transform .9s cubic-bezier(.6,0,.9,.3),filter .9s ease-in;transform:scale(4);filter:blur(3px) brightness(.35)}
+main > .zoomin{transition:transform .9s cubic-bezier(.6,0,.9,.3),filter .9s ease-in}
+html.sucking main > .zoomin{transform:scale(4);filter:blur(3px) brightness(.35)}
+html.sucking #tabs{z-index:160}
 html.sucking .fe-orb{animation:none !important;box-shadow:0 0 80px 30px rgba(30,160,140,.55),inset 0 0 30px #000 !important}
 html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity .4s}
 .story-q{color:#f3dfa6;font-weight:600}
@@ -1729,13 +1731,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       const orb = fe.querySelector(".fe-orb").getBoundingClientRect(), ox = orb.left + orb.width / 2, oy = orb.top + orb.height / 2;
       document.documentElement.classList.add("locked-fn");
       if(!still){
-        const mr = mainEl.getBoundingClientRect(); mainEl.style.transformOrigin = `${ox - mr.left}px ${oy - mr.top}px`;
+        const zs = [...mainEl.children].filter(el => el.id !== "tabs" && el.offsetParent !== null); zs.forEach(el => { const r = el.getBoundingClientRect(); el.style.transformOrigin = `${ox - r.left}px ${oy - r.top}px`; el.classList.add("zoomin"); });
         suck.style.setProperty("--ox", ox + "px"); suck.style.setProperty("--oy", oy + "px");
         document.documentElement.classList.add("sucking");
       }
       setTimeout(() => {
         fn.hidden = false; void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go"));
-        setTimeout(() => { document.documentElement.classList.remove("sucking"); mainEl.style.transformOrigin = ""; }, 700);
+        setTimeout(() => { document.documentElement.classList.remove("sucking"); mainEl.querySelectorAll(":scope > .zoomin").forEach(el => { el.classList.remove("zoomin"); el.style.transformOrigin = ""; }); }, 700);
         setTimeout(() => fx.focus({preventScroll:true}), 2000);
       }, still ? 0 : 900);
     };
