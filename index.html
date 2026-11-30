@@ -675,6 +675,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .sins .sin.sin-noimg{padding:0 !important}
 .sins .sin.sin-noimg .sin-ov .lead-more{display:none}
 #former-transcend .card h3.nm-wide{letter-spacing:.32em;padding-left:.32em}
+/* 모든 캐릭터 카드 은색 테두리 */
+.cards .card,.rcard{border:1px solid rgba(214,220,232,.75) !important;box-shadow:0 0 0 1px rgba(214,220,232,.18),0 0 22px rgba(214,220,232,.16)}
+.cards .card::before,.rcard::before{background:conic-gradient(from var(--ga),rgba(214,220,232,.15),#e6ebf3 12%,#ffffff 16%,#b9c2d0 22%,rgba(214,220,232,.15) 40%,rgba(214,220,232,.15) 60%,#b9c2d0 72%,#ffffff 78%,#e6ebf3 84%,rgba(214,220,232,.15)) !important}
+.cards .card.c-soon{border-style:solid !important}
+/* 칠죄종: 무지개빛 테두리 */
+@property --rb{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sins .sin,.rgroup[data-g=sins] .rcard{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
+.sins .sin::after,.rgroup[data-g=sins] .rcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){.sins .sin::after,.rgroup[data-g=sins] .rcard::after{animation:rbSpin 6s linear infinite}}
+@keyframes rbSpin{to{--rb:360deg}}
+.sins .sin{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
