@@ -597,7 +597,7 @@ html.locked-fn{overflow:hidden}
 .fn-motes b{background:#3a9c90 !important;box-shadow:0 0 6px #1f6b62 !important;opacity:.45 !important}
 .fn-in{z-index:3 !important;transition:opacity 2.4s ease 1.8s,transform 3s ease 1.8s,filter 2.4s ease 1.8s !important}
 .fn-t{color:#cfe9e4 !important;text-shadow:0 0 24px rgba(30,140,125,.55),0 0 60px rgba(0,0,0,1) !important}
-@media(prefers-reduced-motion:no-preference){.finale.go .fn-t{animation:flick 7s steps(1) 4s infinite}}
+
 @keyframes flick{0%,100%{opacity:1}41%{opacity:.35}42%{opacity:1}44%{opacity:.5}45%{opacity:1}}
 .fn-k{color:rgba(110,190,180,.7) !important;margin:14px 0 0 !important}
 .fn-cs{color:#bcd6d1 !important;text-shadow:0 0 18px rgba(30,140,125,.5) !important}
@@ -624,7 +624,7 @@ html.locked-fn{overflow:hidden}
 .finale.go .fn-black{opacity:0}
 .fn-vortex{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(20,90,80,0) 0deg,rgba(30,130,115,.16) 6deg,rgba(20,90,80,0) 14deg);-webkit-mask:radial-gradient(circle,transparent 0 3%,#000 12%,#000 40%,transparent 62%);mask:radial-gradient(circle,transparent 0 3%,#000 12%,#000 40%,transparent 62%);opacity:0;transition:opacity 3s ease 1.2s}
 .finale.go .fn-vortex{opacity:1}
-@media(prefers-reduced-motion:no-preference){.finale.go .fn-vortex{animation:spinV 40s linear infinite reverse}.finale.go .fn-in{animation:drift 9s ease-in-out 3s infinite}}
+@media(prefers-reduced-motion:no-preference){.finale.go .fn-vortex{animation:spinV 40s linear infinite reverse}}
 @keyframes drift{50%{transform:translateY(6px) scale(.99)}}
 .fn-vig{background:radial-gradient(ellipse at center,rgba(8,30,28,.25) 0%,rgba(0,0,0,.7) 30%,#000 68%) !important}
 .fn-roots path{stroke:rgba(25,95,85,.6) !important;stroke-width:.5 !important}
@@ -1660,7 +1660,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const PARTS = {
       world: () => [["#proTitle","프롤로그"],["#worldTitle","세계관"],["#world .world-sub","대륙"],["#ranksTitle","정점의 존재들"],
         ...[...document.querySelectorAll("#ranks .detail")].map(d => [d, d.querySelector("h2")?.textContent || "", 1]),
-        ["#world .realm-box:not(.final-box) .realm-head","세계의 이면"]],
+        ["#world .realm-box:not(.final-box) .realm-head","창조신 루타비스"],["#sinsTitle","칠죄종"],["#abyss","세계의 이면으로"]],
       characters: () => [...document.querySelectorAll("#characters .rgroup")].map(g => [g, g.querySelector(".rg-h")?.childNodes[1]?.textContent?.trim() || g.querySelector(".rg-h").textContent.trim()]),
       behind: () => [["#upTitle","업로드 예정"],["#behind h2.world-h:not(#upTitle)","비하인드 스토리"]],
       plots: () => [["#plotsTitle","플롯"]]
