@@ -651,6 +651,8 @@ html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity 1.2s}
 .finale .fn-vortex,.finale .fn-roots,.finale .fn-tunnel,.finale .fn-motes,.finale .fn-vig{display:none !important}
 .finale .fn-black{transition:opacity .8s ease .1s !important}
 .finale{transition:none !important;opacity:1 !important}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1519,8 +1521,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   }).join("");
 
   // 이미지 우클릭·드래그 저장 방지
-  addEventListener("contextmenu", e => { if(e.target.closest("img, canvas, .pimg, .por, .pic, .hero, .cover")) e.preventDefault(); });
-  addEventListener("dragstart", e => { if(e.target.closest("img, canvas")) e.preventDefault(); });
+  addEventListener("contextmenu", e => e.preventDefault());
+  ["selectstart", "copy", "cut"].forEach(t => addEventListener(t, e => { if(!e.target.closest || !e.target.closest("input, textarea")) e.preventDefault(); }));
+  addEventListener("keydown", e => { if((e.ctrlKey || e.metaKey) && ["c","x","a","s","u","p"].includes(e.key.toLowerCase())) e.preventDefault(); });
+  addEventListener("dragstart", e => e.preventDefault());
 
   // 새로고침하면 항상 맨 위에서 다시 시작
   try { history.scrollRestoration = "manual"; } catch(e){}
