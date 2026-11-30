@@ -530,6 +530,31 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 .snav-m:hover span{z-index:2}
 @media(max-width:600px){.snav{right:6px;top:20vh;height:48vh}.snav-m span{font-size:11px;padding:3px 8px;right:16px}.snav-m span{display:none}.snav-tip{font-size:11px;padding:3px 9px;right:12px;transition:opacity .3s}.snav-tip::after{right:-9px}.snav:not(.moving) .snav-tip{opacity:0}.snav:not(.moving){opacity:.55}.snav:not(.on){opacity:0}}
 .rcard .rpos{word-break:keep-all}
+/* 최종장 입장 */
+.final-enter{appearance:none;border:0;background:none;font:inherit;color:inherit;width:100%;cursor:pointer;border-radius:10px;transition:background .4s}
+.final-enter:hover{background:radial-gradient(ellipse at center,rgba(246,236,208,.07),transparent 70%)}
+.fe-hint{font-size:13px;letter-spacing:.18em;color:rgba(232,220,181,.7);border:1px solid rgba(232,220,181,.35);border-radius:999px;padding:6px 16px;transition:all .3s}
+.final-enter:hover .fe-hint,.final-enter:focus-visible .fe-hint{color:#f6ecd0;border-color:rgba(246,236,208,.8);box-shadow:0 0 16px rgba(246,236,208,.25)}
+.finale{position:fixed;inset:0;z-index:200;background:#030205;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.finale[hidden]{display:none}
+.fn-door{pointer-events:none;position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#0b0910,#16131d 70%,#1d1925);z-index:3;transition:transform 1.6s cubic-bezier(.7,0,.2,1) .55s}
+.fn-door::after{content:"";position:absolute;inset:8% 10%;border:1px solid rgba(232,220,181,.18)}
+.fn-l{left:0}.fn-r{right:0;transform:scaleX(-1)}
+.fn-seam{pointer-events:none;position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;z-index:4;background:#fff8e6;box-shadow:0 0 18px 6px rgba(246,236,208,.75),0 0 70px 20px rgba(246,236,208,.35);transform:scaleY(0);transition:transform .55s ease-out,opacity .9s ease 1.3s}
+.finale.go .fn-seam{transform:scaleY(1);opacity:0}
+.finale.go .fn-l{transform:translateX(-101%)}
+.finale.go .fn-r{transform:scaleX(-1) translateX(-101%)}
+.fn-in{position:relative;z-index:1;text-align:center;padding:24px;opacity:0;transform:scale(.96);transition:opacity 1.4s ease 1.5s,transform 1.8s ease 1.5s;background:radial-gradient(ellipse at center,rgba(246,236,208,.12),transparent 65%)}
+.finale.go .fn-in{opacity:1;transform:none}
+.fn-k{margin:0 0 10px;font-size:13px;letter-spacing:.3em;color:#c7a96a}
+.fn-t{margin:0;font-family:"Gowun Batang",serif;font-size:clamp(40px,9vw,72px);letter-spacing:.3em;padding-left:.3em;color:#f6ecd0;text-shadow:0 0 30px rgba(246,236,208,.45)}
+.fn-line{display:block;width:140px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,rgba(232,220,181,.7),transparent)}
+.fn-s{margin:0 0 20px;color:#cfc8d8;line-height:1.9;font-size:15px}
+.fn-cs{margin:0 0 34px;font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:.32em;padding-left:.32em;color:#f6ecd0;font-size:clamp(18px,3.4vw,24px)}
+.fn-x{appearance:none;font:inherit;font-size:13px;letter-spacing:.14em;color:#e8dcb5;background:rgba(10,9,14,.6);border:1px solid rgba(232,220,181,.4);border-radius:999px;padding:9px 22px;cursor:pointer}
+.fn-x:hover{border-color:#f6ecd0;color:#f6ecd0}
+html.locked-fn{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.fn-door,.fn-seam,.fn-in{transition:opacity .3s !important}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -593,6 +618,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 </div>
 <p class="tapnote" id="tapnote">화면을 터치하면 노래가 시작됩니다</p>
 <nav class="snav" id="snav" aria-label="현재 위치"><div class="snav-track"><div class="snav-fill" id="snavFill"></div></div><div class="snav-marks" id="snavMarks"></div></nav>
+<div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="최종장">
+  <div class="fn-door fn-l" aria-hidden="true"></div><div class="fn-door fn-r" aria-hidden="true"></div>
+  <div class="fn-seam" aria-hidden="true"></div>
+  <div class="fn-in">
+    <p class="fn-k">세계의 이면으로</p>
+    <h2 class="fn-t">최종장</h2>
+    <span class="fn-line" aria-hidden="true"></span>
+    <p class="fn-s">아직 이 문 너머의 이야기는<br>열리지 않았습니다.</p>
+    <p class="fn-cs">COMING SOON</p>
+    <button class="fn-x" id="finaleX" type="button">돌아가기</button>
+  </div>
+</div>
 <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <div class="signin" id="sig" role="button" tabindex="0" aria-label="화면을 터치하면 입장합니다"><div class="sig-w"><canvas id="sigCv"></canvas></div><p class="sig-hint">화면을 터치하세요</p></div>
 <div class="cover" id="cover" aria-hidden="true">
@@ -682,7 +719,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       <p class="realm-kicker">세계의 이면으로</p>
       <h2 class="realm-title">최종장</h2>
     </header>
-    <div class="final-soon"><span class="soon-star" aria-hidden="true"></span><p>COMING SOON</p></div>
+    <button class="final-soon final-enter" id="finalEnter" type="button" aria-haspopup="dialog"><span class="soon-star" aria-hidden="true"></span><p>COMING SOON</p><span class="fe-hint">문을 열고 입장하기</span></button>
   </div>
 
   </div>
@@ -1562,6 +1599,16 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.addEventListener("tabchange", () => setTimeout(build, 60));
     if("ResizeObserver" in window){ let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(layout, 150); }).observe(document.body); }
     setTimeout(build, 300);
+  })();
+
+  // ▼ 최종장 입장 연출
+  (() => {
+    const fe = document.getElementById("finalEnter"), fn = document.getElementById("finale"), fx = document.getElementById("finaleX");
+    if(!fe || !fn) return;
+    const open = () => { fn.hidden = false; document.documentElement.classList.add("locked-fn"); void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go")); setTimeout(() => fx.focus({preventScroll:true}), 1800); };
+    const close = () => { fn.classList.remove("go"); fn.hidden = true; document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
+    fe.addEventListener("click", open); fx.addEventListener("click", close);
+    addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden) close(); });
   })();
 </script>
 </body>
