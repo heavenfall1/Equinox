@@ -729,7 +729,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .fn-gal .fn-feat img{height:auto}
 .lb-box.pic-wide .lb-pic img{object-fit:contain !important;object-position:50% 50% !important}
 .lb-box.pic-wide .lb-pic{background:radial-gradient(ellipse at center,#16141c,#050407 75%)}
-@media(max-width:760px){.lb-box.pic-wide .lb-pic img{height:auto !important;max-height:56vh}}
+
+@media(max-width:760px){.lb-box .lb-pic{height:min(56vh,520px)}.lb-box .lb-pic img{height:100% !important;max-height:none !important}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1346,10 +1347,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
   const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins]") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
-  const fitPic = () => { const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
+  let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
-    setFrame(b); lbBox.classList.remove("pic-wide");
+    setFrame(b); lbBox.classList.remove("pic-wide"); fitDone = false;
     const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
