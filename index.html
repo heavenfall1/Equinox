@@ -806,7 +806,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   <nav class="tabs" id="tabs" role="tablist" aria-label="사이트 메뉴">
     <button class="tab" role="tab" id="t-world" aria-controls="world" aria-selected="true" data-tab="world"><span class="tk">세계관</span></button>
     <button class="tab" role="tab" id="t-characters" aria-controls="characters" aria-selected="false" data-tab="characters" tabindex="-1"><span class="tk">등장인물</span></button>
-    <button class="tab" role="tab" id="t-behind" aria-controls="behind" aria-selected="false" data-tab="behind" tabindex="-1"><span class="tk"><span class="ph">비하인드 &amp;</span> <span class="ph">업로드 예정</span></span></button>
+    <button class="tab" role="tab" id="t-behind" aria-controls="behind" aria-selected="false" data-tab="behind" tabindex="-1"><span class="tk"><span class="ph">비하인드 &amp;</span> <span class="ph">공개 예정</span></span></button>
     <button class="tab" role="tab" id="t-plots" aria-controls="plots" aria-selected="false" data-tab="plots" tabindex="-1"><span class="tk">플롯</span></button>
     <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
   </nav>
@@ -898,7 +898,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   <div class="pane" id="behind" role="tabpanel" aria-labelledby="t-behind" hidden>
     <section class="upcoming" aria-labelledby="upTitle">
-      <h2 class="world-h pane-h" id="upTitle">업로드 예정</h2>
+      <h2 class="world-h pane-h" id="upTitle">공개 예정</h2>
       <div class="up-list" id="upList"></div>
     </section>
     <div class="divider" aria-hidden="true"></div>
@@ -1656,14 +1656,14 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     } else els.forEach(el => el.classList.add("in"));
   }
 
-  // ▼ 업로드 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
+  // ▼ 공개 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
   const UPCOMING = [
     {name:"에스텔", role:"전 초월 마법사", desc:"자유로운 방랑 초월자", img:"img/up-estel.jpg"},
     {name:"마리아", role:"칠죄종의 집행관", desc:"최초의 딸", img:"img/up-maria.jpg"}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">업로드 예정</span></span>` : ""}<span class="up-t"><span class="up-when">${esc(u.role)}</span><h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
-    : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>업로드 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
+    ? UPCOMING.map(u => `<article class="up-card">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span></span>` : ""}<span class="up-t"><span class="up-when">${esc(u.role)}</span><h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
 
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
@@ -1734,7 +1734,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         ...[...document.querySelectorAll("#ranks .detail")].map(d => [d, d.querySelector("h2")?.textContent || "", 1]),
         ["#world .realm-box:not(.final-box) .realm-head","창조신 루타비스"],["#sinsTitle","칠죄종"],["#abyss","세계의 이면으로"]],
       characters: () => [...document.querySelectorAll("#characters .rgroup")].map(g => [g, g.querySelector(".rg-h")?.childNodes[1]?.textContent?.trim() || g.querySelector(".rg-h").textContent.trim()]),
-      behind: () => [["#upTitle","업로드 예정"],["#behind h2.world-h:not(#upTitle)","비하인드 스토리"]],
+      behind: () => [["#upTitle","공개 예정"],["#behind h2.world-h:not(#upTitle)","비하인드 스토리"]],
       plots: () => [["#plotsTitle","플롯"]]
     };
     let items = [];
