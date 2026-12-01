@@ -1317,7 +1317,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       h += t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2)).replace(/\n/g, "<br>")}”</blockquote>` : t.startsWith("## ") ? `<h4>${esc(t.slice(3))}</h4>` : li ? `<li>${esc(t.slice(2)).replace(/\n/g, "<br>")}</li>` : `<p>${esc(t).replace(/\n/g, "<br>")}</p>`;
       if(li && !(a[i+1] || "").startsWith("* ")) h += "</ul>";
       return h;
-    }, "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
+    }, "") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
     lbBox.classList.toggle("wide", !!(bio || sinB)); lbBox.classList.remove("noimg");
     lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
