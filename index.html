@@ -696,6 +696,14 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
 .fn-img{display:block;margin:0 auto 22px;height:min(46vh,440px);width:auto;max-width:86vw;object-fit:cover;-webkit-mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);filter:contrast(1.05) brightness(.92)}
 .finale .fn-in{max-height:100vh;overflow:auto;padding-top:20px;padding-bottom:20px}
+.up-card{cursor:pointer;transition:transform .3s,box-shadow .3s}
+.up-card:hover{transform:translateY(-3px);box-shadow:0 0 22px rgba(214,220,232,.2)}
+.up-img{position:relative}
+.up-img::after{content:"설명 보기";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(232,220,181,.4);color:#e8dcb5;font-size:12px}
+@media(max-width:600px){.up-img::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}}
+.up-list{display:flex !important;flex-wrap:wrap;justify-content:center;max-width:900px !important}
+.up-list .up-card{flex:0 1 calc((100% - 28px) / 3)}
+@media(max-width:600px){.up-list{gap:10px !important}.up-list .up-card{flex-basis:calc((100% - 10px) / 2)}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1659,11 +1667,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 공개 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
   const UPCOMING = [
     {name:"에스텔", role:"전 초월 마법사", desc:"자유로운 방랑 초월자", img:"img/up-estel.jpg"},
-    {name:"마리아", role:"칠죄종의 집행관", desc:"최초의 딸", img:"img/up-maria.jpg"}
+    {name:"마리아", role:"칠죄종의 집행관", desc:"최초의 딸", img:"img/up-maria.jpg"},
+    {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/eve.jpg"}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span></span>` : ""}<span class="up-t"><span class="up-when">${esc(u.role)}</span><h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    ? UPCOMING.map(u => `<article class="up-card" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span></span>` : ""}<span class="up-t"><span class="up-when">${esc(u.role)}</span><h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
     : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
+  { const ul = document.getElementById("upList"); const go = e => { const c = e.target.closest(".up-card[data-name]"); if(c) openLb(c); }; ul.addEventListener("click", go); ul.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); } }); }
 
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
