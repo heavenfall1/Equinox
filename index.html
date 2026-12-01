@@ -1855,7 +1855,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         document.documentElement.classList.add("sucking");
       }
       setTimeout(() => {
-        fn.hidden = false; void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go"));
+        fn.hidden = false; fn.scrollTop = 0; fn.querySelectorAll(".fn-in").forEach(el => { el.scrollTop = 0; }); void fn.offsetWidth; requestAnimationFrame(() => fn.classList.add("go"));
         setTimeout(() => { document.documentElement.classList.remove("sucking"); mainEl.querySelectorAll(":scope > .zoomin").forEach(el => { el.classList.remove("zoomin"); el.style.transformOrigin = ""; }); }, 700);
         setTimeout(() => fx.focus({preventScroll:true}), 1200);
       }, still ? 0 : 1900);
