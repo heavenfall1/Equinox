@@ -727,6 +727,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .fn-gal.fn-gal-top{display:block;width:min(560px,88vw);margin-bottom:14px}
 .fn-gal .fn-feat{aspect-ratio:auto}
 .fn-gal .fn-feat img{height:auto}
+.lb-box.pic-wide .lb-pic img{object-fit:contain !important;object-position:50% 50% !important}
+.lb-box.pic-wide .lb-pic{background:radial-gradient(ellipse at center,#16141c,#050407 75%)}
+@media(max-width:760px){.lb-box.pic-wide .lb-pic img{height:auto !important;max-height:56vh}}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -994,7 +997,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       body:["사대 군단장(四大 軍團長)은 과거 마왕 바로 아래에 군림했던 마왕군 최고 간부들이자, 마족의 땅을 실질적으로 통치하는 네 명의 절대강자들이다. 이들은 마족의 땅과 네르가스 대륙이 맞닿아 있는 국경을 총 4개의 구역으로 나누어 각각 하나의 구역을 지배한다. 각 군단장은 자신만의 군세와 영지를 보유하고 있으며, 침공과 방어, 군단 운영에 대한 모든 권한을 가진다.", "마왕이 사라진 이후에도 사대 군단장은 각자의 구역을 통치하며 질서를 유지하고 있다. 이들은 서로 협력하면서도, 필요하다면 언제든 대립할 수 있는 미묘한 균형을 이루고 있다."],
       members:[["제1군단장","혈제(血帝)","오르페아","img/orphea.jpg"],["제2군단장","심연의 환영(深淵의 幻影)","벨리알","img/belial.jpg"],["제3군단장","혈룡(血龍)","카르밀라","img/carmilla.jpg"],["제4군단장","몽마여왕(夢魔女王)","데니어","img/denier.jpg"]]},
     {id:"former-transcend", rows:[3], icon:"hourglass", noCount:true, name:"전 초월 마법사", han:"前 超越 魔法師", tier:3, region:"지난 시대의 정점",
-      lead:"한때 초월 마법사의 자리에 올랐던 이들.", members:[["아르카디아\n전 초월 마법사","자유로운 방랑 초월자","에스텔","img/up-estel.jpg","soon"],["네르가스\n전 초월 마법사","신의 선택을 거부한 자","이브","img/eve.jpg","soon"],["루미엘\n전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"]]},
+      lead:"한때 초월 마법사의 자리에 올랐던 이들.", members:[["아르카디아\n전 초월 마법사","자유로운 방랑 초월자","에스텔","img/up-estel.jpg","soon"],["네르가스\n전 초월 마법사","신의 선택을 거부한 자","이브","img/eve.jpg?v=2","soon"],["루미엘\n전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"]]},
     {id:"nameless", rows:[3], icon:"mask", noCount:true, name:"이름을 남기지 않은 강자", han:"無名 强者", tier:3, region:"기록되지 않은 정점",
       lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 맹인 검사","잔영(殘影)의 맹검","아이리스","img/iris.jpg"],["하나의 이름, 대를 잇는 숙명","최초의 딸","마리아","img/up-maria.jpg","soon"],["이름을 남기지 않은 강자","","미공개"]]}
   ];
@@ -1343,8 +1346,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
   const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins]") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
+  const fitPic = () => { const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
+  lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
-    setFrame(b);
+    setFrame(b); lbBox.classList.remove("pic-wide");
     const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
@@ -1716,7 +1721,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"에스텔", role:"전 초월 마법사 /\n칠죄종의 집행관", desc:"자유로운 방랑 초월자", img:"img/up-estel.jpg"},
     {name:"마리아", role:"칠죄종의 집행관", desc:"최초의 딸", img:"img/up-maria.jpg"},
-    {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/eve.jpg"}
+    {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/eve.jpg?v=2"}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span></span>` : ""}<span class="up-t"><span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span><h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
