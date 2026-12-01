@@ -1315,7 +1315,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins]") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
   const openLb = (b) => {
     setFrame(b);
-    const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sinB = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, bio = b.dataset.sin ? null : BIO[name];
+    const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
     const big = b.dataset.big || BIO_IMG[name], im = big && warm(big), pic = lbBox.querySelector(".lb-pic"), lbImg2 = document.getElementById("lbImg2");
@@ -1452,6 +1452,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 칠죄종 칸 전용 설명 (기존 캐릭터 설명과 별개) — 예: "인색(吝嗇)": ["문단1", "문단2"]
   // 줄 단위로 적고, **굵게**, "# " 큰 명령문, "---" 구분선, 그 아래 세 줄은 [작은 / 중간 / 큰] 칭호
   const SIN_BIO = {
+    "오만(傲慢)": ["> 주제도 모르고 깝치지 마라. 죽고 싶냐?", "세실리아는 ‘오만의 대죄’를 관장하는 존재다. 인간이란 본래 이기적이고 악한 본성을 지녔다는 성악설을 굳게 믿으며, 죄 앞에서는 어떠한 자비도 베풀지 않는 무관용주의자다. 그 오만한 자부심과 냉정한 심판은 타협의 여지조차 남기지 않는다."],
     "인색(吝嗇)": {lines:["제 아무리 신이라 한들,", "세상은 고요한 빗소리에 잠겨 갈 뿐.", "빗소리에서 재앙을 부르는 태풍이 될 때,", "비로서 그녀의 진정한 모습이 들어난다.", "모든 만물을 통제 하는 그 압도적인 모습에", "시종들은 그저 고개를 숙인다.", "그 태풍은 암흑을 삼키는 소리.", "모든 악을 멸살하고 세상을 삼키는 그 태풍을", "**건드릴 생각은 하지 말지어다**.", "인색의 대죄를 심판하는 신의 집행자에게", "# 경외하라"], titles:["인색(吝嗇)의 집행관", "가장 빛나는 별", "신시아"]},
     "시기(猜忌)": {lines:["들어라, 귀를 기울여라.", "흘러나오는 백색의 소음에 귀를 열고 몸을 맡겨라.", "허나, 그 소음은", "한낱 미물들이 즐길 수 없는 신의 노래.", "성역에서의 유흥에서 모두가 영면을 이룬다.", "**행하라, 고하라, 조아려라**.", "시기의 대죄를 심판하는 신의 집행자의 등장을.", "**들어라, 증오하라**.", "삶의 끝자락에서 들리는 지옥의 곡소리를", "# 괄목하라"], titles:["시기(猜忌)의 집행관", "백색의 마에스트로", "오펠리아"]}
   };
@@ -1476,7 +1477,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     chipsEl.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-g="sins" aria-pressed="false">칠죄종</button>`);
     const all = chipsEl.querySelector('.chip[data-g="all"] small'); if(all) all.textContent = rosterEl.querySelectorAll(".rcard").length;
   })();
-  document.getElementById("sins").addEventListener("click", e => { const b = e.target.closest("button.sin"); if(!b) return; if(b.dataset.src) openLb(b); else openText(b, b.dataset.pos, b.dataset.name || "미공개", b.dataset.epi ? `‘${b.dataset.epi}’` : "", b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
+  document.getElementById("sins").addEventListener("click", e => { const b = e.target.closest("button.sin"); if(!b) return; if(b.dataset.src) openLb(b); else openText(b, b.dataset.pos, b.dataset.name || "미공개", b.dataset.epi ? `‘${b.dataset.epi}’` : "", Array.isArray(SIN_BIO[b.dataset.sin]) ? SIN_BIO[b.dataset.sin].map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
 
   const cover = document.getElementById("cover"), coverImg = cover.querySelector(".cover-img");
   const sig = document.getElementById("sig");
