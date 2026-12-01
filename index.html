@@ -704,6 +704,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .up-list{display:flex !important;flex-wrap:wrap;justify-content:center;max-width:900px !important}
 .up-list .up-card{flex:0 1 calc((100% - 28px) / 3)}
 @media(max-width:600px){.up-list{gap:10px !important}.up-list .up-card{flex-basis:calc((100% - 10px) / 2)}}
+.bio-em{color:#f3dfa6;font-weight:700;text-shadow:0 0 12px rgba(243,223,166,.35)}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1210,7 +1211,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   "* 황금성은 대륙 최고의 강자와 상인, 용병들이 모여드는 곳으로, 힘과 부를 원하는 자들의 성지이자 네르가스 대륙을 대표하는 세력 중 하나로 자리 잡았다."
  ],
  "에스텔": [
-  "> 안녕? 너도 놀러왔어?"
+  "> 안녕? 너도 놀러왔어?",
+  "에스텔은 다른 세계관에서 넘어온 이계의 존재다. 장난과 유희를 즐기며, 문득 흥미가 동할 때면 **기상천외한 무언가를 빚어내곤 한다.** 심심함을 견디지 못하던 찰나 루타비스의 부름에 이끌려 놀러 왔고, 그 길로 칠죄종의 일원이 되어 세상의 얽매임 없이 떠도는 방랑 초월자가 되었다."
  ],
  "마리아": [
   "> 내 이름? 메...\n「마리아」",
@@ -1329,7 +1331,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     lbBio.innerHTML = sinB ? sinPoem(sinB) : bio ? bio.reduce((h, t, i, a) => {
       const li = t.startsWith("* ");
       if(li && !(a[i-1] || "").startsWith("* ")) h += "<ul>";
-      h += t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2)).replace(/\n/g, "<br>")}”</blockquote>` : t.startsWith("## ") ? `<h4>${esc(t.slice(3))}</h4>` : li ? `<li>${esc(t.slice(2)).replace(/\n/g, "<br>")}</li>` : `<p>${esc(t).replace(/\n/g, "<br>")}</p>`;
+      h += t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2)).replace(/\n/g, "<br>")}”</blockquote>` : t.startsWith("## ") ? `<h4>${esc(t.slice(3))}</h4>` : li ? `<li>${esc(t.slice(2)).replace(/\n/g, "<br>")}</li>` : `<p>${esc(t).replace(/\n/g, "<br>").replace(/\*\*(.+?)\*\*/g, '<b class="bio-em">$1</b>')}</p>`;
       if(li && !(a[i+1] || "").startsWith("* ")) h += "</ul>";
       return h;
     }, "") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
