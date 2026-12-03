@@ -1907,8 +1907,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     let yt = null, ytReady = false, ytWant = false, bgmWas = false, ytFade = 0;
     const ytVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.5); // 배경음악 대비 50%
     const ytRamp = (to, ms, after) => { if(!yt || !ytReady) return; cancelAnimationFrame(ytFade); const from = yt.getVolume ? yt.getVolume() : 0, t0 = performance.now();
-      const step = t => { const k = Math.min(1, (t - t0) / ms); try { yt.setVolume(Math.round(from + (to - from) * k)); } catch(_){} if(k < 1) ytFade = requestAnimationFrame(step); else if(after) after(); }; ytFade = requestAnimationFrame(step); };
-    let ytTimer = 0; const ytStart = () => { if(!yt || !ytReady) return; clearTimeout(ytTimer); ytTimer = setTimeout(() => { if(!ytWant) return; try { yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} ytRamp(ytVol(), 3500); }, bgmWas ? 1600 : 200); };
+      const step = t => { const k0 = Math.min(1, (t - t0) / ms), k = to > from ? k0 * k0 * k0 : k0; try { yt.setVolume(Math.round(from + (to - from) * k)); } catch(_){} if(k0 >= 1) { if(after) after(); return; } ytFade = requestAnimationFrame(step); }; ytFade = requestAnimationFrame(step); };
+    let ytTimer = 0; const ytStart = () => { if(!yt || !ytReady) return; clearTimeout(ytTimer); ytTimer = setTimeout(() => { if(!ytWant) return; try { yt.mute(); yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} setTimeout(() => { if(!ytWant) return; try { yt.setVolume(0); yt.unMute(); } catch(_){} ytRamp(ytVol(), 7000); }, 350); }, bgmWas ? 2000 : 300); };
     const loadYT = () => {
       if(window.YT && window.YT.Player) return makeYT();
       const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); makeYT(); };
@@ -1916,7 +1916,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     const makeYT = () => { if(yt) return; try {
       yt = new YT.Player("ytAbyss", { width: 200, height: 120, videoId: YT_ID, playerVars: { start: YT_START, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
-        events: { onReady: () => { ytReady = true; try { yt.setVolume(0); } catch(_){} if(ytWant) ytStart(); },
+        events: { onReady: () => { ytReady = true; try { yt.mute(); yt.setVolume(0); } catch(_){} if(ytWant) ytStart(); },
                   onStateChange: e => { if(e.data === 0){ try { yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} } } } });
     } catch(_){} };
     setTimeout(loadYT, 1500);
