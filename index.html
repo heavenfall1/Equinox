@@ -1908,7 +1908,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const ytVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.5); // 배경음악 대비 50%
     const ytRamp = (to, ms, after) => { if(!yt || !ytReady) return; cancelAnimationFrame(ytFade); const from = yt.getVolume ? yt.getVolume() : 0, t0 = performance.now();
       const step = t => { const k0 = Math.min(1, (t - t0) / ms), k = to > from ? k0 * k0 * k0 : k0; try { yt.setVolume(Math.round(from + (to - from) * k)); } catch(_){} if(k0 >= 1) { if(after) after(); return; } ytFade = requestAnimationFrame(step); }; ytFade = requestAnimationFrame(step); };
-    let ytTimer = 0; const ytStart = () => { if(!yt || !ytReady) return; clearTimeout(ytTimer); ytTimer = setTimeout(() => { if(!ytWant) return; try { yt.mute(); yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} setTimeout(() => { if(!ytWant) return; try { yt.setVolume(0); yt.unMute(); } catch(_){} ytRamp(ytVol(), 7000); }, 350); }, bgmWas ? 2000 : 300); };
+    let ytLoop = false, ytPoll = 0;
+    const ytLoopFade = () => { ytLoop = true; ytRamp(0, 4500, () => { if(!ytWant){ ytLoop = false; return; } try { yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} setTimeout(() => { ytLoop = false; if(ytWant) ytRamp(ytVol(), 7000); }, 500); }); };
+    const ytWatch = () => { if(ytPoll) return; ytPoll = setInterval(() => { if(!ytWant || !yt || !ytReady || ytLoop) return; try { const d = yt.getDuration(), c = yt.getCurrentTime(); if(d > 0 && c > YT_START + 10 && d - c < 5) ytLoopFade(); } catch(_){} }, 250); };
+    let ytTimer = 0; const ytStart = () => { if(!yt || !ytReady) return; ytLoop = false; clearTimeout(ytTimer); ytTimer = setTimeout(() => { if(!ytWant) return; try { yt.mute(); yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} setTimeout(() => { if(!ytWant) return; try { yt.setVolume(0); yt.unMute(); } catch(_){} ytRamp(ytVol(), 7000); }, 350); }, bgmWas ? 2000 : 300); };
     const loadYT = () => {
       if(window.YT && window.YT.Player) return makeYT();
       const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); makeYT(); };
@@ -1916,13 +1919,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     const makeYT = () => { if(yt) return; try {
       yt = new YT.Player("ytAbyss", { width: 200, height: 120, videoId: YT_ID, playerVars: { start: YT_START, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
-        events: { onReady: () => { ytReady = true; try { yt.mute(); yt.setVolume(0); } catch(_){} if(ytWant) ytStart(); },
-                  onStateChange: e => { if(e.data === 0){ try { yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} } } } });
+        events: { onReady: () => { ytReady = true; try { yt.mute(); yt.setVolume(0); } catch(_){} ytWatch(); if(ytWant) ytStart(); },
+                  onStateChange: e => { if(e.data === 0 && !ytLoop){ try { yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} if(ytWant) ytRamp(ytVol(), 7000); } } } });
     } catch(_){} };
     setTimeout(loadYT, 1500);
-    if(window.EQM) window.EQM.onVol = v => { if(ytWant && yt && ytReady) try { yt.setVolume(ytVol()); } catch(_){} };
+    if(window.EQM) window.EQM.onVol = v => { if(ytWant && yt && ytReady && !ytLoop) try { yt.setVolume(ytVol()); } catch(_){} };
     const musicIn = () => { if(window.EQM && window.EQM.off()) return; ytWant = true; bgmWas = window.EQM ? window.EQM.fadeOut(2600) : false; if(ytReady) ytStart(); else loadYT(); };
-    const musicOut = () => { if(!ytWant) return; ytWant = false; clearTimeout(ytTimer); ytRamp(0, 1600, () => { try { yt.pauseVideo(); } catch(_){} }); if(bgmWas && window.EQM) setTimeout(() => window.EQM.fadeIn(2600), 900); };
+    const musicOut = () => { if(!ytWant) return; ytWant = false; ytLoop = false; clearTimeout(ytTimer); ytRamp(0, 1600, () => { try { yt.pauseVideo(); } catch(_){} }); if(bgmWas && window.EQM) setTimeout(() => window.EQM.fadeIn(2600), 900); };
     fe.addEventListener("click", musicIn); fx.addEventListener("click", musicOut);
     addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden && document.getElementById("fz").hidden) musicOut(); });
     fe.addEventListener("click", open); fx.addEventListener("click", close);
