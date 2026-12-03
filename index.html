@@ -739,6 +739,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .up-img-empty{background:radial-gradient(ellipse at 50% 40%,#0d0c12,#000 70%)}
 .up-img-empty::before{content:"";position:absolute;left:50%;top:46%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(232,220,181,.14);box-shadow:inset 0 0 18px rgba(0,0,0,.9)}
 .lb-box.noimg .lb-txt{padding-top:58px !important}
+/* 번외 표시 — 플롯/공개 예정 항목에 extra:1 */
+.extra-badge{position:absolute;right:8px;top:8px;z-index:2;padding:3px 11px;border-radius:999px;background:rgba(40,12,16,.82);border:1px solid rgba(232,120,130,.6);color:#ffd2d6;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(4px)}
+.pimg{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
 .foot-links{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-left:clamp(6px,2vw,18px)}
 .foot-link{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(214,185,120,.45);border-radius:999px;color:#f1e4c3;text-decoration:none;font-size:13px;letter-spacing:.04em;background:rgba(214,185,120,.06);transition:background .25s,border-color .25s,transform .25s}
@@ -1648,7 +1651,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ];
   const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9l-.8 3.4 3.9-2.1c.8.2 1.6.2 2.4.2 5 0 9-3.3 9-7.4S17 3.5 12 3.5z" fill="currentColor"/></svg>';
   document.getElementById("plotGrid").innerHTML = PLOTS.map(pl => {
-    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy"></div>
+    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}</div>
       <div class="pbody"><h3>${esc(pl.title)}</h3><p class="pdesc">${esc(pl.desc)}</p><p class="tags">${pl.tags.map(t => "#" + esc(t)).join(" ")}</p></div>`;
     return pl.url ? `<a class="plot" href="${esc(pl.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="plot">${inner}</article>`;
   }).join("");
@@ -1742,10 +1745,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"에스텔", role:"전 초월 마법사 /\n칠죄종의 집행관", desc:"자유로운 방랑 초월자", img:"img/up-estel.jpg"},
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/eve.jpg?v=2"},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg", plot:1},
-    {name:"나를 따르는 3명의 모험가", role:"", desc:"", img:""}
+    {name:"나를 따르는 3명의 모험가", role:"", desc:"", img:"", extra:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span></span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span></span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
     : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
   { const ul = document.getElementById("upList"); const go = e => { const c = e.target.closest(".up-card[data-name]"); if(!c) return; if(c.dataset.src) openLb(c); else openText(c, c.dataset.pos, c.dataset.name, c.dataset.epi ? `‘${c.dataset.epi}’` : "", (BIO[c.dataset.name] || []).map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + `<p class="lead-faint">곧 공개될 예정입니다.</p>`); }; ul.addEventListener("click", go); ul.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); } }); }
 
