@@ -1905,7 +1905,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     // ▼ 세계의 이면 전용 음악 (YouTube, 4:40부터, 나갈 때까지 반복)
     const YT_ID = "rUs0iQZHDkM", YT_START = 280;
     let yt = null, ytReady = false, ytWant = false, bgmWas = false, ytFade = 0;
-    const ytVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.5); // 배경음악 대비 50%
+    const ytVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.3); // 배경음악 대비 30% (기존 50%의 60%)
     const ytRamp = (to, ms, after) => { if(!yt || !ytReady) return; cancelAnimationFrame(ytFade); const from = yt.getVolume ? yt.getVolume() : 0, t0 = performance.now();
       const step = t => { const k0 = Math.min(1, (t - t0) / ms), k = to > from ? k0 * k0 * k0 : k0; try { yt.setVolume(Math.round(from + (to - from) * k)); } catch(_){} if(k0 >= 1) { if(after) after(); return; } ytFade = requestAnimationFrame(step); }; ytFade = requestAnimationFrame(step); };
     let ytLoop = false, ytPoll = 0;
