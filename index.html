@@ -1903,7 +1903,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     const close = () => { fn.classList.remove("go"); setTimeout(() => { fn.hidden = true; }, 450); document.documentElement.classList.remove("locked-fn"); fe.focus({preventScroll:true}); };
     // ▼ 세계의 이면 전용 음악 (YouTube, 4:40부터, 나갈 때까지 반복)
-    const YT_ID = "rUs0iQZHDkM", YT_START = 280;
+    const YT_ID = "XvnqRhT3I1c", YT_START = 0;
     let yt = null, ytReady = false, ytWant = false, bgmWas = false, ytFade = 0;
     const ytVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.3); // 배경음악 대비 30% (기존 50%의 60%)
     const ytRamp = (to, ms, after) => { if(!yt || !ytReady) return; cancelAnimationFrame(ytFade); const from = yt.getVolume ? yt.getVolume() : 0, t0 = performance.now();
