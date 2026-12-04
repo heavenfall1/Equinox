@@ -699,13 +699,14 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
 
 /* 칠죄종 총수 카드: 이미지 */
-#leadCard.has-img{padding:0 !important;justify-content:flex-start !important;overflow:hidden}
-#leadCard .sin-pic{position:relative;display:block;width:100%;flex:none;overflow:hidden}
-#leadCard .sin-img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .5s}
-#leadCard:hover .sin-img{transform:scale(1.05)}
+#leadCard.has-img,#godCard.has-img{padding:0 !important;justify-content:flex-start !important;overflow:hidden}
+#leadCard .sin-pic,#godCard .sin-pic{position:relative;display:block;width:100%;flex:none;overflow:hidden}
+#leadCard .sin-img,#godCard .sin-img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .5s}
+#leadCard:hover .sin-img,#godCard:hover .sin-img{transform:scale(1.05)}
+#godCard .sin-pic::after{content:"설명 보기";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(80,230,150,.45);color:#d6ffe8;font-size:12px}
 #leadCard .sin-pic::after{content:"설명 보기";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(255,90,100,.45);color:#ffd6d9;font-size:12px}
-#leadCard .sin-ov{flex:1;justify-content:flex-start;padding:16px 8px 14px !important;background:none}
-@media(max-width:600px){#leadCard .sin-pic::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}#leadCard .sin-ov{padding-top:10px !important}}
+#leadCard .sin-ov,#godCard .sin-ov{flex:1;justify-content:flex-start;padding:16px 8px 14px !important;background:none}
+@media(max-width:600px){#leadCard .sin-pic::after,#godCard .sin-pic::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}#leadCard .sin-ov,#godCard .sin-ov{padding-top:10px !important}}
 /* 루타비스 = 초록 빛, 칠죄종 총수 = 붉은 빛 */
 #godCard{position:relative;border-color:transparent !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
 #godCard::after{background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) !important;filter:saturate(1.15) brightness(1.1) !important}
@@ -931,7 +932,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h3 id="godTitle" class="world-h">창조신 루타비스</h3>
     <p class="sub">유일무이한 창조자이자 절대신</p>
     <div class="sins-desc"><p><span class="ph">루타비스는 신들 중 하나로,</span><br><span class="ph">이 세계와 만물, 그리고 법칙을</span> <span class="ph">무(無)에서 창조해 낸 절대신이다.</span></p><p class="god-dark"><span class="ph">창조의 권능을 지닌 존재이지만,</span> <span class="ph">어째서 이 세계를 만들었는지,</span><br><span class="ph">자신의 영역에서 무엇을 하는지는</span> <span class="ph">아무도 모른다.</span></p></div>
-    <div class="sin-lead-wrap"><button class="sin sin-god" id="godCard" type="button" aria-haspopup="dialog"><span class="sin-t">세계의 창조자</span><b>루타비스</b><span class="lead-more god-more">설명 보기</span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-god has-img" id="godCard" type="button" aria-haspopup="dialog" data-src="img/god.jpg" data-big="img/god-bio.jpg" data-name="루타비스" data-pos="세계의 창조자" data-epi="유일무이한 창조자이자 절대신"><span class="sin-pic"><img class="sin-img" src="img/god.jpg" alt="루타비스" loading="lazy"></span><span class="sin-ov"><span class="sin-t">세계의 창조자</span><b>루타비스</b></span></button></div>
   </section>
 
   <section class="sins-sec" aria-labelledby="sinsTitle">
@@ -1455,8 +1456,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["루타비스는 신계에 존재하던", "신들 중 한 명으로,", "신계에서 어떤 존재였는지는", "아무에게도 알려져 있지 않다."]];
-  document.getElementById("godCard").addEventListener("click", e => openText(e.currentTarget, "세계의 창조자", "루타비스", "‘유일무이한 창조자이자 절대신’",
-    GOD_BIO.map(ps => `<p>${ps.map(x => `<span class="ph">${esc(x)}</span>`).join(" ")}</p>`).join("")));
+  document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
+    GOD_BIO.map(ps => `<p>${ps.map(x => `<span class="ph">${esc(x)}</span>`).join(" ")}</p>`).join(""); });
 
   // ▼ 등장인물 탭: 정점의 존재들에 나온 인물을 소속별로 한눈에
   const rosterEl = document.getElementById("roster"), chipsEl = document.getElementById("rosterChips");
