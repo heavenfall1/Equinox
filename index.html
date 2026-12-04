@@ -684,8 +684,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* 칠죄종: 무지개빛 테두리 */
 @property --rb{syntax:"<angle>";inherits:false;initial-value:0deg}
 .sins .sin,#leadCard,.rgroup[data-g=sins] .rcard,.card.c-sin,.rcard.c-sin{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
-.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
-@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{animation:rbSpin 6s linear infinite}}
+.sins .sin::after,#leadCard::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{animation:rbSpin 6s linear infinite}}
 @keyframes rbSpin{to{--rb:360deg}}
 .sins .sin,#leadCard{position:relative}
 /* 설명창 테두리 */
@@ -697,6 +697,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .rgroup[data-g=sins] .rcard{border-width:0 !important}
 .card.c-sin,.rcard.c-sin{border-width:0 !important}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
+/* 루타비스 = 초록 빛, 칠죄종 총수 = 붉은 빛 */
+#godCard{position:relative;border-color:transparent !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
+#godCard::after{background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) !important;filter:saturate(1.15) brightness(1.1) !important}
+button.sin.sin-god:hover,button.sin.sin-god:focus-visible,button.sin.sin-god:active{box-shadow:0 0 26px rgba(80,230,150,.42),0 0 50px rgba(40,200,120,.22) !important}
+#leadCard{box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18) !important}
+#leadCard::after{background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12) !important;filter:saturate(1.15) brightness(1.08) !important}
+button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:active{box-shadow:0 0 26px rgba(255,60,70,.45),0 0 50px rgba(200,20,40,.24) !important}
+.lb-box.fr-green{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) border-box !important;box-shadow:0 0 26px rgba(80,230,150,.3),0 0 44px rgba(40,200,120,.16),0 30px 80px rgba(0,0,0,.7) !important}
+.lb-box.fr-red{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12) border-box !important;box-shadow:0 0 26px rgba(255,60,70,.32),0 0 44px rgba(200,20,40,.18),0 30px 80px rgba(0,0,0,.7) !important}
+@media(prefers-reduced-motion:no-preference){.lb-box.fr-green,.lb-box.fr-red{animation:rbSpin 6s linear infinite}}
+
 .fn-img{display:block;margin:0 auto 22px;height:min(46vh,440px);width:auto;max-width:86vw;object-fit:cover;-webkit-mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);filter:contrast(1.05) brightness(.92)}
 .finale .fn-in{max-height:100vh;overflow:auto;padding-top:20px;padding-bottom:20px}
 .up-card{cursor:pointer;transition:transform .3s,box-shadow .3s}
@@ -1378,7 +1389,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
-  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "green" : el.closest("#leadCard") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
