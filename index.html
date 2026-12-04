@@ -683,9 +683,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .cards .card.c-soon{border-style:solid !important}
 /* 칠죄종: 무지개빛 테두리 */
 @property --rb{syntax:"<angle>";inherits:false;initial-value:0deg}
-.sins .sin,#leadCard,.rgroup[data-g=sins] .rcard{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
-.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
-@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after{animation:rbSpin 6s linear infinite}}
+.sins .sin,#leadCard,.rgroup[data-g=sins] .rcard,.card.c-sin,.rcard.c-sin{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
+.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{animation:rbSpin 6s linear infinite}}
 @keyframes rbSpin{to{--rb:360deg}}
 .sins .sin,#leadCard{position:relative}
 /* 설명창 테두리 */
@@ -695,6 +695,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:no-preference){.lb-box.fr-rainbow{animation:rbSpin 6s linear infinite}}
 @media(prefers-reduced-motion:no-preference){.sin.rv,#leadCard.rv,#godCard.rv{transition:opacity .9s ease var(--rd,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .3s,box-shadow .3s !important}}
 .rgroup[data-g=sins] .rcard{border-width:0 !important}
+.card.c-sin::after{inset:-2px}
+.rcard.c-sin{border-width:0 !important}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
 .fn-img{display:block;margin:0 auto 22px;height:min(46vh,440px);width:auto;max-width:86vw;object-fit:cover;-webkit-mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 52% 52% at 50% 45%,#000 30%,transparent 100%);filter:contrast(1.05) brightness(.92)}
 .finale .fn-in{max-height:100vh;overflow:auto;padding-top:20px;padding-bottom:20px}
@@ -990,6 +992,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // 인물: [자리, 이명, 이름]  — 이름이 "미공개"면 흐리게 표시
   const GODCOL = new Set(["오펠리아", "신시아", "노아"]);
   const SILVER = new Set(["에스텔"]);
+  // 칠죄종 소속: 다른 칸에서도 무지개 테두리
+  const SINNER = new Set(["신시아", "오펠리아", "마리아", "에스텔", "오라클", "세실리아", "노아"]);
   const RANKS = [
     {id:"transcend", rows:[3], icon:"crown", name:"3대 초월마법사", han:"三大 超越 魔法師", tier:1, top:true, region:"대륙별 최강 마법사",
       lead:"각 대륙에서 명실상부하게 가장 강한 마법사 3명.",
@@ -1047,7 +1051,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   // 모든 칭호를 누르지 않아도 처음부터 펼쳐서 보여줘요
   ranksEl.innerHTML = RANKS.map(r => `<section class="detail" id="${r.id}"><svg class="ico big ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg><p class="region">${esc(r.region)}</p><h2>${esc(r.name)}</h2><p class="han">${esc(r.han)}${r.noCount ? "" : ` · ${r.members.length ? "총 " + r.members.length + "인" : "인물 미공개"}`}</p><p class="lead">${esc(r.lead).replace(/\n/g, "<br>")}</p>${r.body ? `<div class="prose rank-prose">${r.body.map(t => t.startsWith("## ") ? `<h3 class="sub-h">${esc(t.slice(3))}</h3>` : `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img,flag],i) => `<article class="card${flag === "soon" ? " c-soon" : ""}${GODCOL.has(name) || SILVER.has(name) ? " c-silver" : ""}${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${!img ? `<button class="por por-empty" type="button" data-pos="${esc(pos)}"${name !== "미공개" ? ` data-name="${esc(name)}" data-epi="${esc(epi)}"${flag === "soon" ? ' data-soon="1"' : ""}` : ""} aria-label="${esc(name)} 설명 보기"></button>` : ""}${img ? (flag === "soon" ? `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" data-pos="${esc(pos)}" data-epi="${esc(epi)}" data-soon="1" aria-label="${esc(name)} 설명 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>` : `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>`) : ""}<p class="pos">${esc(pos).replace(/\n/g, "<br>")}</p><h3 class="${GODCOL.has(name) ? "nm-god" : ""}${name.length <= 3 ? " nm-wide" : ""}">${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi).replace(/\n/g, "<br>")}’</p>` : ""}${flag === "soon" ? `<p class="soon-tag">공개 예정</p>` : ""}</article>`)}</section>`).join("");
+      ${r.members.length ? "" : `<p class="empty">아직 공개된 인물이 없습니다.</p>`}${rowsHtml(r, ([pos,epi,name,img,flag],i) => `<article class="card${flag === "soon" ? " c-soon" : ""}${SINNER.has(name) ? " c-sin" : ""}${GODCOL.has(name) || SILVER.has(name) ? " c-silver" : ""}${name === "미공개" ? " sealed" : ""}${img ? " has-img" : ""}">${!img ? `<button class="por por-empty" type="button" data-pos="${esc(pos)}"${name !== "미공개" ? ` data-name="${esc(name)}" data-epi="${esc(epi)}"${flag === "soon" ? ' data-soon="1"' : ""}` : ""} aria-label="${esc(name)} 설명 보기"></button>` : ""}${img ? (flag === "soon" ? `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" data-pos="${esc(pos)}" data-epi="${esc(epi)}" data-soon="1" aria-label="${esc(name)} 설명 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>` : `<button class="por" type="button" data-src="${esc(img)}" data-name="${esc(name)}" aria-label="${esc(name)} 이미지 크게 보기"><img src="${esc(img)}" alt="${esc(name)}" loading="lazy"></button>`) : ""}<p class="pos">${esc(pos).replace(/\n/g, "<br>")}</p><h3 class="${GODCOL.has(name) ? "nm-god" : ""}${name.length <= 3 ? " nm-wide" : ""}">${nameHtml(name)}</h3>${epi ? `<p class="title">‘${esc(epi).replace(/\n/g, "<br>")}’</p>` : ""}${flag === "soon" ? `<p class="soon-tag">공개 예정</p>` : ""}</article>`)}</section>`).join("");
 
   // ▼ 인물 설명: 이름을 키로 문단을 넣으면 카드에 '설명 보기'가 붙어요 ("> "로 시작하면 인용구)
   const BIO = {
@@ -1375,7 +1379,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
-  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins]") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "gold" : el.closest("#sins, #leadCard, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
@@ -1441,7 +1445,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     return layout.map(n => { const row = ms.slice(i, i + n).map(card).join(""); i += n; return `<div class="rgrid">${row}</div>`; }).join("");
   };
   const groups = RANKS.map(r => ({ r, ms: r.members.filter(([, , name, img, flag]) => name !== "미공개" && img && flag !== "soon") })).filter(g => g.ms.length);
-  rosterEl.innerHTML = groups.map(({r, ms}) => `<section class="rgroup" data-g="${r.id}"><h3 class="rg-h"><svg class="ico ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg>${esc(r.name)} <small>${ms.length}인</small></h3><div class="rrows">${rrows(r, ms, ([pos, epi, name, img]) => `<button class="rcard${GODCOL.has(name) ? " c-silver" : ""}" type="button" data-src="${esc(img)}" data-name="${esc(name)}"><span class="rimg"><img src="${esc(img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(pos).replace(/\n/g, " ")}</span><span class="rname${GODCOL.has(name) ? " nm-god" : ""}">${nameHtml(name)}</span>${epi ? `<span class="repi">‘${esc(epi).replace(/\n/g, "<br>")}’</span>` : ""}</span></button>`)}</div></section>`).join("");
+  rosterEl.innerHTML = groups.map(({r, ms}) => `<section class="rgroup" data-g="${r.id}"><h3 class="rg-h"><svg class="ico ico-${r.icon}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[r.icon] || ""}</svg>${esc(r.name)} <small>${ms.length}인</small></h3><div class="rrows">${rrows(r, ms, ([pos, epi, name, img]) => `<button class="rcard${GODCOL.has(name) ? " c-silver" : ""}${SINNER.has(name) ? " c-sin" : ""}" type="button" data-src="${esc(img)}" data-name="${esc(name)}"><span class="rimg"><img src="${esc(img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(pos).replace(/\n/g, " ")}</span><span class="rname${GODCOL.has(name) ? " nm-god" : ""}">${nameHtml(name)}</span>${epi ? `<span class="repi">‘${esc(epi).replace(/\n/g, "<br>")}’</span>` : ""}</span></button>`)}</div></section>`).join("");
   chipsEl.innerHTML = [`<button class="chip" type="button" data-g="all" aria-pressed="true">전체 <small>${groups.reduce((n, g) => n + g.ms.length, 0)}</small></button>`].concat(groups.map(({r}) => `<button class="chip" type="button" data-g="${r.id}" aria-pressed="false">${esc(r.name)}</button>`)).join("");
   chipsEl.addEventListener("click", e => { const c = e.target.closest(".chip"); if(!c) return; const g = c.dataset.g;
     chipsEl.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
