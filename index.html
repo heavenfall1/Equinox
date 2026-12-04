@@ -1445,7 +1445,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   document.getElementById("leadCard").addEventListener("click", e => openText(e.currentTarget, "칠죄종의 총수", "미공개", "‘칠죄종(七罪宗)의 집행관’",
     LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`));
   // ▼ 루타비스 설명
-  const GOD_BIO = [["루타비스는 신계에 존재하는", "신들 중 한 명으로,", "신계에서 어떤 존재인지는", "아무에게도 알려져 있지 않다."]];
+  const GOD_BIO = [["루타비스는 신계에 존재하던", "신들 중 한 명으로,", "신계에서 어떤 존재였는지는", "아무에게도 알려져 있지 않다."]];
   document.getElementById("godCard").addEventListener("click", e => openText(e.currentTarget, "세계의 창조자", "루타비스", "‘유일무이한 창조자이자 절대신’",
     GOD_BIO.map(ps => `<p>${ps.map(x => `<span class="ph">${esc(x)}</span>`).join(" ")}</p>`).join("")));
 
