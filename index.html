@@ -697,6 +697,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .rgroup[data-g=sins] .rcard{border-width:0 !important}
 .card.c-sin,.rcard.c-sin{border-width:0 !important}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
+
+/* 칠죄종 총수 카드: 이미지 */
+#leadCard.has-img{padding:0 !important;justify-content:flex-start !important;overflow:hidden}
+#leadCard .sin-pic{position:relative;display:block;width:100%;flex:none;overflow:hidden}
+#leadCard .sin-img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .5s}
+#leadCard:hover .sin-img{transform:scale(1.05)}
+#leadCard .sin-pic::after{content:"설명 보기";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(255,90,100,.45);color:#ffd6d9;font-size:12px}
+#leadCard .sin-ov{flex:1;justify-content:flex-start;padding:16px 8px 14px !important;background:none}
+@media(max-width:600px){#leadCard .sin-pic::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}#leadCard .sin-ov{padding-top:10px !important}}
 /* 루타비스 = 초록 빛, 칠죄종 총수 = 붉은 빛 */
 #godCard{position:relative;border-color:transparent !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
 #godCard::after{background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) !important;filter:saturate(1.15) brightness(1.1) !important}
@@ -930,7 +939,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h2 id="sinsTitle" class="world-h">칠죄종<span class="han-h">七罪宗</span></h2>
     <p class="sub">루타비스가 선택한 7명의 집행관</p>
     <div class="sins-desc"><p>칠죄종(七罪宗)은 루타비스의 선택을 받아 탄생한 7명의 심판관이자 집행관이다. 이들은 세상에서 7가지 근원적 죄악을 저지른 자들을 색출하고, 그 죄의 무게를 심판하여 직접 형벌을 집행한다.</p><p>그러나 이들은 단순히 죄를 벌하는 자들이 아니다. 역설적으로 자신이 맡은 죄악의 권능을 다루거나, 그 본질을 꿰뚫어 보는 능력을 지니고 있다.</p><p>일곱 집행관은 각자 자신의 죄악만을 심판하며, 다른 죄악에는 관여하지 않는다.</p></div>
-    <div class="sin-lead-wrap"><button class="sin sin-lead" id="leadCard" type="button" aria-haspopup="dialog"><span class="sin-t">칠죄종의 총수</span><b>미공개</b><small class="lead-note">칠죄종(七罪宗)의 집행관</small><span class="lead-more">설명 보기</span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg" data-name="미공개" data-pos="칠죄종의 총수" data-epi="칠죄종(七罪宗)의 집행관"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="칠죄종의 총수" loading="lazy"></span><span class="sin-ov"><span class="sin-t">칠죄종의 총수</span><b>미공개</b><small class="lead-note">칠죄종(七罪宗)의 집행관</small></span></button></div>
     <div class="sins" id="sins"></div>
   </section>
   </div>
@@ -1442,8 +1451,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
   };
-  document.getElementById("leadCard").addEventListener("click", e => openText(e.currentTarget, "칠죄종의 총수", "미공개", "‘칠죄종(七罪宗)의 집행관’",
-    LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`));
+  document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
+    LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["루타비스는 신계에 존재하던", "신들 중 한 명으로,", "신계에서 어떤 존재였는지는", "아무에게도 알려져 있지 않다."]];
   document.getElementById("godCard").addEventListener("click", e => openText(e.currentTarget, "세계의 창조자", "루타비스", "‘유일무이한 창조자이자 절대신’",
