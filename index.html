@@ -1440,7 +1440,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "미공개", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
-  const LEAD_BIO = ["칠죄종의 총수는 일곱 집행관과 결을 달리하는 별도의 존재다.", "인간이 아닌 신을 심판하는 집행관으로, 루타비스에게 선택받은 자가 아니라 루타비스와 협력하는 자로 전해진다.", "그 정체와 모습은 아직 누구에게도 드러난 바 없다.", "그를 마주한 칠죄종 인원은 극히 일부였으며, 그를 본 모든 이들이 숨조차 쉬기 힘들었다고 증언했다."];
+  const LEAD_BIO = ["칠죄종의 총수는 일곱 집행관과 결을 달리하는 별도의 존재다.", "인간이 아닌 신을 심판하는 집행관으로, 루타비스에게 선택받은 자가 아닌 루타비스와 협력하는 자로 전해진다.", "그 정체와 모습은 아직 누구에게도 드러난 바 없다.", "그를 마주한 칠죄종 인원은 극히 일부였으며, 그를 본 모든 이들이 숨조차 쉬기 힘들었다고 증언했다."];
   const SEAL_TXT = `<p class="lead-faint">아직 공개되지 않은 인물입니다.</p>`;
   const openText = (from, pos, name, epi, html) => {
     lbFrom = from; setFrame(from);
