@@ -1063,7 +1063,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // 이름이 여러 단어면 첫 단어 뒤에서 줄을 넘겨요 (예: 오르시아 / 드 플뢰르)
-  const nameHtml = n => { const i = n.indexOf(" "); return i < 0 ? esc(n) : `${esc(n.slice(0, i))}<br>${esc(n.slice(i + 1))}`; };
+  const nameHtml = n => { if(n.split(" ").length > 3) return esc(n); const i = n.indexOf(" "); return i < 0 ? esc(n) : `${esc(n.slice(0, i))}<br>${esc(n.slice(i + 1))}`; };
 
   const ranksEl = document.getElementById("ranks");
   const rowsHtml = (r, card) => {
@@ -1796,7 +1796,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 공개 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
   const UPCOMING = [
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg"},
-    {name:"나를 따르는 3명의 모험가", role:"", desc:"", img:"", extra:1},
+    {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
