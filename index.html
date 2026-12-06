@@ -1569,7 +1569,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   }).reduce((h, c, k) => { h += c; let acc = 0; for(const n of SIN_ROWS){ acc += n; if(k === acc - 1 && k < SINS.length - 1) h += '<span class="sin-br" aria-hidden="true"></span>'; } return h; }, "");
   // ▼ 등장인물 탭에 칠죄종 그룹 (칠죄종 칸 카드 그대로 사용)
   (() => {
-    const ms = SINS.map(t => [t, SIN_SOON[t]]).filter(([, d]) => d && d.img);
+    const ms = SINS.map(t => [t, SIN_SOON[t]]).filter(([, d]) => d && d.img && !d.soon); // 공개 예정 인물은 등장인물 탭에서 제외
     if(!ms.length) return;
     const card = ([t, d]) => { const ep = sinEpi(d); return `<button class="rcard c-silver" type="button" data-src="${esc(d.img)}" data-name="${esc(d.name)}" data-pos="${esc(t)}의 집행관" data-sin="${esc(t)}" data-epi="${esc(ep)}"${d.big ? ` data-big="${esc(d.big)}"` : ""}${d.soon ? ' data-soon="1"' : ""}><span class="rimg"><img src="${esc(d.img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(t)}의 집행관</span><span class="rname${GODCOL.has(d.name) ? " nm-god" : ""}">${nameHtml(d.name)}</span>${ep ? `<span class="repi">‘${esc(ep)}’</span>` : ""}${d.soon ? `<small class="soon-tag">공개 예정</small>` : ""}</span></button>`; };
     const rows = ms.length === 5 ? [2, 3] : [ms.length];
