@@ -804,6 +804,36 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .lb-plot-arr svg{width:17px;height:17px}
 .lb-bio .lb-plot:hover .lb-plot-arr{transform:translateX(3px);background:radial-gradient(circle,rgba(245,210,125,.42),rgba(240,205,120,.1))}
 @media(max-width:600px){.lb-plot-img{width:54px;height:54px}.lb-plot-t{font-size:14.5px}.lb-plot-arr{width:30px;height:30px}}
+/* ===== 업데이트 소식 ===== */
+.upd-btn{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-38%);display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid rgba(232,200,130,.45);background:linear-gradient(135deg,rgba(40,32,18,.85),rgba(14,12,10,.85));color:#efdfb0;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.upd-btn:hover,.upd-btn:focus-visible{border-color:rgba(245,215,140,.9);box-shadow:0 0 16px rgba(240,200,110,.35)}
+.upd-star{color:#f3d382;font-size:12px}
+.upd-dot{display:none;position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fffdf0,#f2c95e);box-shadow:0 0 8px 2px rgba(255,214,120,.95),0 0 18px 5px rgba(245,190,80,.5);animation:nbGlow 2.4s ease-in-out infinite}
+.upd-btn.has-new .upd-dot{display:block}
+@media(max-width:900px){.upd-btn{padding:0;width:34px;height:34px;justify-content:center;right:10px}.upd-btn .upd-t{display:none}.upd-star{font-size:14px}.tabs{padding-right:52px !important}}
+.upd{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,3vw,32px);overflow:auto;background:rgba(5,4,8,.88);backdrop-filter:blur(4px)}
+.upd[hidden]{display:none}
+.upd-box{position:relative;width:min(100%,600px);margin:auto;padding:clamp(22px,4vw,34px) clamp(16px,3.5vw,30px);border-radius:14px;border:1px solid transparent;background:linear-gradient(180deg,#16131c,#0c0b10) padding-box,linear-gradient(140deg,rgba(255,240,190,.7),rgba(200,155,60,.35) 40%,rgba(90,70,30,.2) 60%,rgba(240,205,120,.6)) border-box;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 30px rgba(240,200,110,.12)}
+.upd-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#e8dcb5;font-size:22px;line-height:1;cursor:pointer}
+.upd-k{margin:0;text-align:center;font-family:"Pinyon Script",cursive;font-size:28px;color:#e8c36a;text-shadow:0 0 14px rgba(240,200,110,.4)}
+.upd-h{margin:0 0 6px;text-align:center;font-family:"Gowun Batang",serif;font-size:clamp(22px,4vw,28px);letter-spacing:.12em;color:#f6ecd0}
+.upd-sub{margin:0 0 22px;text-align:center;font-size:13.5px;color:rgba(220,212,195,.55);word-break:keep-all}
+.upd-day{margin:0 0 18px}
+.upd-day h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid rgba(232,220,181,.15);font-size:14px;font-weight:700;letter-spacing:.08em;color:#e8dcb5}
+.upd-new{padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#f6e3a6,#d9b45a);color:#1a140a;font-size:10.5px;letter-spacing:.14em}
+.upd-item{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:9px 12px 9px 9px;border-radius:11px;border:1px solid rgba(232,220,181,.14);background:rgba(255,255,255,.025);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.upd-item:hover,.upd-item:focus-visible{background:rgba(232,220,181,.07);border-color:rgba(232,200,130,.45);transform:translateX(2px)}
+.upd-th{flex:none;width:52px;height:52px;border-radius:8px;overflow:hidden;background:#0a090d;border:1px solid rgba(232,220,181,.2)}
+.upd-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.upd-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.upd-ty{align-self:flex-start;margin-bottom:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid currentColor}
+.t-img{color:#8fe0d2}.t-txt{color:#cdd3e6}.t-bh{color:#ff9aa6}.t-plot{color:#f0cf74}.t-up{color:#c9a8ff}.t-fn{color:#f4efe4}
+.upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
+.upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
+.upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
+.upd-empty{text-align:center;color:rgba(220,212,195,.5)}
+.plot.upd-flash{animation:updFlash 1.8s ease}
+@keyframes updFlash{0%,100%{box-shadow:none}30%,60%{box-shadow:0 0 0 2px #f0cf74,0 0 30px rgba(240,205,110,.6)}}
 .extra-badge{position:absolute;right:8px;top:8px;z-index:2;padding:3px 11px;border-radius:999px;background:rgba(40,12,16,.82);border:1px solid rgba(232,120,130,.6);color:#ffd2d6;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(4px)}
 .pimg{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
@@ -823,6 +853,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <body>
 <div class="bgmbar" id="bgmbar"><button class="bgm" id="bgm" type="button" aria-label="배경음악 켜기" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button><input class="vol" id="vol" type="range" min="0" max="100" step="1" value="50" aria-label="음악 소리 크기"><span class="volv" id="volv" aria-hidden="true">50</span></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbName"><div class="lb-box"><button class="lb-x" id="lbX" type="button" aria-label="닫기">×</button><div class="lb-pic"><img id="lbImg" alt=""><img id="lbImg2" class="lb-swap" alt="" aria-hidden="true"><span class="lb-flash" aria-hidden="true"></span></div><div class="lb-txt"><p class="lb-pos" id="lbPos"></p><h3 id="lbName"></h3><p class="lb-epi" id="lbEpi"></p><div class="lb-bio" id="lbBio"></div></div></div></div>
+<div class="upd" id="upd" hidden role="dialog" aria-modal="true" aria-labelledby="updTitle"><div class="upd-box"><button class="upd-x" id="updX" type="button" aria-label="닫기">×</button><p class="upd-k">Update</p><h2 class="upd-h" id="updTitle">업데이트 소식</h2><p class="upd-sub">최근에 추가되거나 바뀐 내용을 모아 두었어요. 누르면 해당 내용으로 바로 이동해요.</p><div class="upd-list" id="updList"></div></div></div>
 <div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="비하인드 스토리">
   <div class="sv-box">
     <button class="lb-x sv-x" type="button" aria-label="닫기">×</button>
@@ -989,6 +1020,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <button class="tab" role="tab" id="t-behind" aria-controls="behind" aria-selected="false" data-tab="behind" tabindex="-1"><span class="tk"><span class="ph">비하인드 &amp;</span> <span class="ph">공개 예정</span></span></button>
     <button class="tab" role="tab" id="t-plots" aria-controls="plots" aria-selected="false" data-tab="plots" tabindex="-1"><span class="tk">플롯</span></button>
     <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+    <button class="upd-btn" id="updBtn" type="button" aria-haspopup="dialog" aria-label="업데이트 소식 보기"><span class="upd-star" aria-hidden="true">✦</span><span class="upd-t">업데이트</span><span class="upd-dot" aria-hidden="true"></span></button>
   </nav>
   <div class="pane" id="world" role="tabpanel" aria-labelledby="t-world">
 
@@ -1819,7 +1851,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ];
   const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9l-.8 3.4 3.9-2.1c.8.2 1.6.2 2.4.2 5 0 9-3.3 9-7.4S17 3.5 12 3.5z" fill="currentColor"/></svg>';
   document.getElementById("plotGrid").innerHTML = PLOTS.map(pl => {
-    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}${isNew(pl.added) ? NEW_BADGE : ""}</div>
+    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}</div>
       <div class="pbody"><h3>${esc(pl.title)}</h3><p class="pdesc">${esc(pl.desc)}</p><p class="tags">${pl.tags.map(t => "#" + esc(t)).join(" ")}</p></div>`;
     return pl.url ? `<a class="plot" href="${esc(pl.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="plot">${inner}</article>`;
   }).join("");
@@ -1930,14 +1962,55 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}${isNew(u.added) ? NEW_BADGE : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
     : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
   { const ul = document.getElementById("upList"); const go = e => { const c = e.target.closest(".up-card[data-name]"); if(!c) return; if(c.dataset.src) openLb(c); else openText(c, c.dataset.pos, c.dataset.name, c.dataset.epi ? `‘${c.dataset.epi}’` : "", (BIO[c.dataset.name] || []).map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + `<p class="lead-faint">곧 공개될 예정입니다.</p>`); }; ul.addEventListener("click", go); ul.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); } }); }
 
-  // ▼ NEW 표시: 비하인드 카드, 그리고 새 항목이 있는 탭에 작은 점
-  document.querySelectorAll(".scard[data-new]").forEach(c => { if(isNew(c.dataset.new)) c.querySelector(".scard-img").insertAdjacentHTML("beforeend", NEW_BADGE); });
-  { const has = {plots: PLOTS.some(p => isNew(p.added)), behind: UPCOMING.some(u => isNew(u.added)) || [...document.querySelectorAll(".scard[data-new]")].some(c => isNew(c.dataset.new))};
-    Object.entries(has).forEach(([t, v]) => { if(v) document.querySelector(`.tab[data-tab=${t}] .tk`).insertAdjacentHTML("beforeend", '<span class="tab-new" aria-label="새 항목"></span>'); }); }
+
+  // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
+  const CHANGELOG = [
+    {date:"2026-12-08", type:"기능", title:"인물 설명 창에 '플롯 보러 가기'", text:"플롯이 있는 인물은 설명 창 맨 아래에서 바로 플롯으로 갈 수 있어요.", img:"img/plot-noah.jpg", go:'.por[data-name="노아"]'},
+    {date:"2026-12-08", type:"비하인드", title:"각 대륙별 명칭 유래", text:"아르카디아, 네르가스, 루미엘이라는 이름에 얽힌 제작 비화", img:"img/behind-names-cover.jpg", go:'.scard[data-story="names"]'},
+    {date:"2026-12-07", type:"비하인드", title:"잃어버린 가족을 찾아서", text:"실비아와 실버, 두 자매를 잇는 단 하나의 단서", img:"img/behind-silvia-cover.jpg?v=2", go:'.scard[data-story="silvia"]'},
+    {date:"2026-12-07", type:"비하인드", title:"오대 군주 '통칭'", text:"오대 군주가 이명이 아닌 통칭으로 불리는 이유", img:"img/behind-lords-cover.jpg", go:'.scard[data-story="lords"]'},
+    {date:"2026-12-07", type:"비하인드", title:"초월자(超越者)의 정의", text:"세계의 진실이 정의하는 진정한 초월자", img:"img/behind-transcendent-cover.jpg?v=2", go:'.scard[data-story="transcendent"]'},
+    {date:"2026-12-07", type:"공개 예정", title:"네르가스 해월 클레어", text:"'뇌월(雷月)의 섬광' 클레어가 공개 예정으로 추가되었어요.", img:"img/claire.jpg", go:'.up-card[data-name="클레어"]'},
+    {date:"2026-12-07", type:"이미지", title:"칠죄종 세실리아", text:"오만(傲慢)의 집행관 세실리아 이미지 3장 추가", img:"img/sin-cecilia-bio2.jpg", go:'.sins .sin[data-sin="오만(傲慢)"]'},
+    {date:"2026-12-06", type:"이미지", title:"칠죄종의 총수", text:"설명 창 이미지 4장 추가", img:"img/lead.jpg", go:"#leadCard"},
+    {date:"2026-12-06", type:"이미지", title:"칠죄종 오라클", text:"음욕(淫慾)의 집행관 오라클 이미지 추가", img:"img/sin-oracle.jpg", go:'.sins .sin[data-sin="음욕(淫慾)"]'},
+    {date:"2026-12-06", type:"설명", title:"칠죄종 에스텔 · 노아 · 마리아", text:"탐욕 · 나태 · 분노의 집행관 시(詩)와 칭호 추가", img:"img/sin-estel.jpg", go:'.sins .sin[data-sin="탐욕(貪慾)"]'},
+    {date:"2026-12-06", type:"플롯", title:"자유로운 방랑 초월자 · 하나의 이름, 대를 잇는 숙명", text:"에스텔과 마리아의 플롯이 추가되었어요.", img:"img/plot-estel.jpg?v=2", go:"plot:자유로운 방랑 초월자"},
+    {date:"2026-12-06", type:"비하인드", title:"돈이 없어서 속상해", text:"카구라가 오펠리아 하우스 근처에 얼씬도 하지 않는 이유", img:"img/behind-nomoney-cover.jpg?v=2", go:'.scard[data-story="nomoney"]'},
+    {date:"2026-12-06", type:"이미지", title:"이브", text:"카드와 설명 창 이미지 변경", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
+    {date:"2026-12-05", type:"설명", title:"에스텔 정식 공개", text:"전 초월 마법사 에스텔의 이미지와 설명이 공개되었어요.", img:"img/estel.jpg", go:'.por[data-name="에스텔"]'},
+    {date:"2026-12-04", type:"이미지", title:"창조신 루타비스", text:"루타비스 카드에 이미지 추가", img:"img/god.jpg", go:"#godCard"},
+    {date:"2026-12-04", type:"설명", title:"전 초월 마법사", text:"전 초월 마법사 칸에 설명 추가", img:"img/up-transcend.jpg?v=4", go:'.por[data-name="오르시아 드 플뢰르"]'}
+  ];
+  const UPD_KEEP = 30; // 최근 30일 안의 소식만 보여줘요
+  {
+    const btn = document.getElementById("updBtn"), box = document.getElementById("upd"), list = document.getElementById("updList");
+    const TYPE_CLS = {"이미지":"t-img","설명":"t-txt","비하인드":"t-bh","플롯":"t-plot","공개 예정":"t-up","기능":"t-fn"};
+    const ago = d => (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) / 864e5;
+    const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
+    const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});
+    list.innerHTML = items.length ? Object.keys(byDate).map(d => { const [, mo, da] = d.split("-").map(Number);
+      return `<section class="upd-day"><h3>${mo}월 ${da}일${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item" type="button" data-i="${CHANGELOG.indexOf(c)}"><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ""}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span><span class="upd-ar" aria-hidden="true">›</span></button>`).join("")}</section>`; }).join("")
+      : `<p class="upd-empty">최근 업데이트가 없어요.</p>`;
+    if(items.some(c => isNew(c.date))) btn.classList.add("has-new");
+    let from = null;
+    const close = () => { if(box.hidden) return; box.hidden = true; document.documentElement.classList.remove("locked-lb"); if(from) from.focus({preventScroll:true}); };
+    btn.addEventListener("click", () => { from = btn; box.hidden = false; box.scrollTop = 0; document.documentElement.classList.add("locked-lb"); document.getElementById("updX").focus({preventScroll:true}); });
+    box.addEventListener("click", e => {
+      if(e.target === box || e.target.closest(".upd-x")) return close();
+      const it = e.target.closest(".upd-item"); if(!it) return;
+      const c = CHANGELOG[+it.dataset.i]; close();
+      if(c.go.startsWith("plot:")){
+        const t = c.go.slice(5); showTab("plots", true); history.replaceState(null, "", "#plots");
+        setTimeout(() => { const card = [...document.querySelectorAll("#plotGrid .plot")].find(p => p.querySelector("h3").textContent === t); if(card){ card.scrollIntoView({behavior:"smooth", block:"center"}); card.classList.remove("upd-flash"); void card.offsetWidth; card.classList.add("upd-flash"); } }, 450);
+      } else { const el = document.querySelector(c.go); if(el) setTimeout(() => el.click(), 60); }
+    });
+    addEventListener("keydown", e => { if(e.key === "Escape") close(); });
+  }
 
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
