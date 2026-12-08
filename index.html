@@ -652,6 +652,12 @@ html.sucking .suck{opacity:1;animation:suckClose 1.9s cubic-bezier(.45,0,.75,1) 
 html.sucking #tabs{z-index:160}
 html.sucking .fe-orb{animation:none !important;box-shadow:0 0 80px 30px rgba(30,160,140,.55),inset 0 0 30px #000 !important}
 html.sucking .snav,html.sucking .bgmbar{opacity:0;transition:opacity 1.2s}
+/* 세계의 이면 위에서도 음량 조절과 위쪽 '돌아가기'가 항상 보이게 */
+html.locked-fn .bgmbar{z-index:260;border-color:rgba(110,220,205,.35);transition:opacity .8s}
+.fn-back{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));z-index:250;display:inline-flex;align-items:center;gap:6px;padding:8px 16px 8px 11px;border-radius:999px;border:1px solid rgba(110,220,205,.4);background:rgba(0,0,0,.6);color:#bfeee6;font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(6px);opacity:0;transition:opacity .8s ease 1s,border-color .25s,background .25s}
+.finale.go .fn-back{opacity:1}
+.fn-back:hover,.fn-back:focus-visible{border-color:rgba(140,240,225,.75);background:rgba(10,30,28,.75)}
+.fn-back svg{width:15px;height:15px}
 /* 심연 내부: 완전한 검정 */
 .finale .fn-vortex,.finale .fn-roots,.finale .fn-tunnel,.finale .fn-motes,.finale .fn-vig{display:none !important}
 .finale .fn-black{transition:opacity .8s ease .1s !important}
@@ -922,6 +928,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 <p class="tapnote" id="tapnote">화면을 터치하면 노래가 시작됩니다</p>
 <nav class="snav" id="snav" aria-label="현재 위치"><div class="snav-track"><div class="snav-fill" id="snavFill"></div></div><div class="snav-marks" id="snavMarks"></div></nav>
 <div class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="세계의 이면으로">
+  <button class="fn-back" id="finaleBack" type="button" aria-label="원래 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>돌아가기</span></button>
   <div class="fn-vortex" aria-hidden="true"></div>
   <div class="fn-vig" aria-hidden="true"></div>
   <div class="fn-black" aria-hidden="true"></div>
@@ -1869,18 +1876,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const stop = () => { au.pause(); setBtn(false); };
   au.addEventListener("pause", () => setBtn(false));
   au.addEventListener("play", () => setBtn(true));
-  bgmBtn.addEventListener("click", e => { e.stopPropagation(); if(!au.paused){ userOff = true; stop(); } else { userOff = false; play(); } });
+  bgmBtn.addEventListener("click", e => { e.stopPropagation(); if(window.EQM && window.EQM.onToggle && window.EQM.onToggle()) return; if(!au.paused){ userOff = true; stop(); } else { userOff = false; play(); } });
   ["click","touchend","pointerdown"].forEach(t => volEl.addEventListener(t, e => e.stopPropagation()));
   volEl.addEventListener("input", () => {
     vol = +volEl.value; applyVol(); if(window.EQM && window.EQM.onVol) window.EQM.onVol(vol);
     try { localStorage.setItem("eq-vol", String(vol)); } catch(_){}
-    if(au.paused && !userOff && vol > 0) play();
+    if(au.paused && !userOff && vol > 0 && !(window.EQM && window.EQM.busy)) play();
   });
   applyVol();
   // ▼ 다른 곳(세계의 이면)에서 배경음악을 잠시 낮추고 되살리기 위한 연결
   window.EQM = {
     vol: () => vol, off: () => userOff,
-    onVol: null,
+    onVol: null, onToggle: null, busy: false, setBtn,
     fadeOut(ms){ const was = !au.paused; if(!was) return false; const g0 = gain ? gain.gain.value : au.volume, t0 = performance.now();
       const step = t => { const k = Math.min(1, (t - t0) / ms); const v = g0 * (1 - k); if(gain) gain.gain.value = v; else au.volume = v; if(k < 1) requestAnimationFrame(step); else { au.pause(); } };
       requestAnimationFrame(step); return true; },
@@ -2092,9 +2099,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     } catch(_){} };
     setTimeout(loadYT, 1500);
     if(window.EQM) window.EQM.onVol = v => { if(ytWant && yt && ytReady && !ytLoop) try { yt.setVolume(ytVol()); } catch(_){} };
-    const musicIn = () => { if(window.EQM && window.EQM.off()) return; ytWant = true; ytAt = performance.now() + 2700; bgmWas = window.EQM ? window.EQM.fadeOut(2600) : false; if(ytReady) ytStart(); else loadYT(); };
-    const musicOut = () => { if(!ytWant) return; ytWant = false; ytLoop = false; clearTimeout(ytTimer); ytRamp(0, 1600, () => { try { yt.pauseVideo(); } catch(_){} }); if(bgmWas && window.EQM) setTimeout(() => window.EQM.fadeIn(2600), 900); };
+    const musicIn = () => { if(window.EQM) window.EQM.busy = true; if(window.EQM && window.EQM.off()) return; ytWant = true; ytAt = performance.now() + 2700; bgmWas = window.EQM ? window.EQM.fadeOut(2600) : false; if(ytReady) ytStart(); else loadYT(); };
+    const musicOut = () => { if(window.EQM) window.EQM.busy = false; if(!ytWant){ if(abyssMuted && window.EQM) window.EQM.setBtn(false); abyssMuted = false; return; } ytWant = false; ytLoop = false; clearTimeout(ytTimer); ytRamp(0, 1600, () => { try { yt.pauseVideo(); } catch(_){} }); if(bgmWas && window.EQM) setTimeout(() => window.EQM.fadeIn(2600), 900); };
+    // ▼ 세계의 이면 안에서 음악 버튼을 누르면 이 화면의 노래를 끄고 켜요
+    let abyssMuted = false;
+    if(window.EQM) window.EQM.onToggle = () => {
+      if(fn.hidden) return false;
+      if(ytWant){ ytWant = false; abyssMuted = true; clearTimeout(ytTimer); ytRamp(0, 500, () => { try { yt.pauseVideo(); } catch(_){} }); window.EQM.setBtn(false); }
+      else { abyssMuted = false; ytWant = true; ytAt = performance.now(); if(ytReady) ytStart(); else loadYT(); window.EQM.setBtn(true); }
+      return true;
+    };
     fe.addEventListener("click", musicIn); fx.addEventListener("click", musicOut);
+    document.getElementById("finaleBack").addEventListener("click", () => fx.click());
     addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden && document.getElementById("fz").hidden) musicOut(); });
     fe.addEventListener("click", open); fx.addEventListener("click", close);
     const fz = document.getElementById("fz"), fzImg = document.getElementById("fzImg"), figs = [...fn.querySelectorAll(".fn-gal img")]; let fzi = 0;
