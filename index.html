@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%E6%A0%B9%E6%BA%90%E6%B7%B1%E6%B7%B5&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=N&display=swap">
 <style>
 /* VOICE: 고요하고 격식 있는 세계관 소개, 낮과 밤의 대비
    IDEA: 왕궁 서고에 걸린 서열 문장(紋章) 두루마리
@@ -772,10 +771,10 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .lb-box.noimg .lb-txt{padding-top:58px !important}
 /* 번외 표시 — 플롯/공개 예정 항목에 extra:1 */
 /* NEW 표시 */
-.new-badge{position:absolute;left:12px;top:0;z-index:3;width:28px;height:38px;transform-origin:50% 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 0 7px rgba(245,205,110,.55));animation:nbGlow 2.8s ease-in-out infinite}
-.new-badge svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes nbGlow{50%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 0 13px rgba(250,215,120,.9))}}
-.up-img .new-badge{left:auto;right:12px}
+.new-badge{position:absolute;right:11px;top:11px;z-index:3;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8dc,#f2cf6e 45%,#c8962e);box-shadow:0 0 0 2px rgba(10,8,4,.55),0 0 10px rgba(245,205,110,.9),0 0 20px rgba(240,190,80,.55);animation:nbGlow 2.4s ease-in-out infinite}
+.extra-badge ~ .new-badge{top:42px}
+@keyframes nbGlow{50%{box-shadow:0 0 0 2px rgba(10,8,4,.55),0 0 16px rgba(255,220,130,1),0 0 30px rgba(245,200,90,.8)}}
+
 .scard-img{position:relative}
 @keyframes newGlow{50%{box-shadow:0 0 22px rgba(240,210,120,.85)}}
 .tab .tk{position:relative}
@@ -1513,7 +1512,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ NEW 표시: 추가한 날짜(added / data-new)로부터 7일 동안 'NEW'가 붙어요
   const NEW_DAYS = 7;
   const isNew = d => !!d && (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) < NEW_DAYS * 864e5;
-  const NEW_BADGE = '<span class="new-badge" aria-label="새로 추가됨"><svg viewBox="0 0 34 46" aria-hidden="true"><defs><linearGradient id="nbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c6"/><stop offset=".35" stop-color="#e8bd57"/><stop offset=".65" stop-color="#b07e22"/><stop offset="1" stop-color="#f3d37a"/></linearGradient><linearGradient id="nbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bc"/><stop offset="1" stop-color="#8a5f17"/></linearGradient></defs><path d="M6 4H28V40L17 32.5L6 40Z" fill="url(#nbG)" stroke="#5a3d0c" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 6.5H25.4V35.2L17 29.4L8.6 35.2Z" fill="none" stroke="rgba(255,246,214,.55)" stroke-width=".8"/><rect x="1.5" y="1.6" width="31" height="3.4" rx="1.7" fill="url(#nbR)" stroke="#5a3d0c" stroke-width=".8"/><text x="17" y="22.5" text-anchor="middle" dominant-baseline="middle" font-family="Cinzel, Gowun Batang, serif" font-weight="700" font-size="15" fill="#3a2706">N</text></svg></span>';
+  const NEW_BADGE = '<span class="new-badge" aria-label="새로 추가됨"></span>';
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name, img]) => { if(!MEMBER[name]) MEMBER[name] = {pos, epi, img}; }));
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
