@@ -782,11 +782,20 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .tab-new{position:absolute;top:-3px;right:-9px;width:7px;height:7px;border-radius:50%;background:#f0cf74;box-shadow:0 0 8px rgba(240,207,116,.9);animation:newGlow 2.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.new-badge,.tab-new{animation:none}}
 /* 설명 창: 플롯 보러 가기 */
-.lb-bio .lb-plot{display:flex;align-items:center;gap:12px;margin:26px 0 4px;padding:13px 16px;border-radius:12px;border:1px solid rgba(232,220,181,.45);background:linear-gradient(135deg,rgba(232,220,181,.1),rgba(232,220,181,.03));color:#f4efe4;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
-.lb-bio .lb-plot:hover,.lb-bio .lb-plot:focus-visible{background:linear-gradient(135deg,rgba(232,220,181,.2),rgba(232,220,181,.06));border-color:rgba(232,220,181,.8);transform:translateY(-1px)}
-.lb-plot-k{flex:none;padding:3px 10px;border-radius:999px;background:#e8dcb5;color:#15121a;font-size:12.5px;font-weight:700}
-.lb-plot-t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.4;word-break:keep-all}
-.lb-plot-arr{flex:none;color:#e8dcb5;font-size:18px}
+.lb-bio .lb-plot{position:relative;display:flex;align-items:center;gap:14px;margin:30px 0 4px;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid transparent;background:linear-gradient(135deg,rgba(34,28,18,.96),rgba(16,13,10,.96)) padding-box,linear-gradient(120deg,#fff1bf,#c99a3c 30%,#6e4c12 52%,#e9c56a 78%,#fff1bf) border-box;color:#f4efe4;text-decoration:none;overflow:hidden;box-shadow:0 0 18px rgba(240,200,110,.18),0 10px 26px -12px rgba(0,0,0,.8);transition:transform .3s,box-shadow .3s}
+.lb-bio .lb-plot::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,236,180,.22) 48%,transparent 66%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.lb-bio .lb-plot:hover,.lb-bio .lb-plot:focus-visible{transform:translateY(-2px);box-shadow:0 0 26px rgba(245,205,110,.4),0 14px 30px -12px rgba(0,0,0,.85)}
+.lb-bio .lb-plot:hover::after,.lb-bio .lb-plot:focus-visible::after{transform:translateX(120%)}
+.lb-plot-img{flex:none;width:62px;height:62px;border-radius:9px;overflow:hidden;border:1px solid rgba(232,200,130,.55);box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.lb-plot-img img{display:block;width:100%;height:100%;object-fit:cover}
+.lb-plot-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.lb-plot-k{font-size:11.5px;font-weight:700;letter-spacing:.14em;background:linear-gradient(90deg,#f7dc8c,#fff6d8,#e2b453);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb-plot-t{font-size:15.5px;font-weight:700;line-height:1.35;color:#fbf5e6;word-break:keep-all}
+.lb-plot-tags{font-size:12px;color:rgba(220,214,200,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-plot-arr{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(232,200,130,.6);background:radial-gradient(circle,rgba(240,205,120,.22),rgba(240,205,120,.04));color:#f3d382;transition:transform .3s,background .3s}
+.lb-plot-arr svg{width:17px;height:17px}
+.lb-bio .lb-plot:hover .lb-plot-arr{transform:translateX(3px);background:radial-gradient(circle,rgba(245,210,125,.42),rgba(240,205,120,.1))}
+@media(max-width:600px){.lb-plot-img{width:54px;height:54px}.lb-plot-t{font-size:14.5px}.lb-plot-arr{width:30px;height:30px}}
 .extra-badge{position:absolute;right:8px;top:8px;z-index:2;padding:3px 11px;border-radius:999px;background:rgba(40,12,16,.82);border:1px solid rgba(232,120,130,.6);color:#ffd2d6;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(4px)}
 .pimg{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
@@ -1543,7 +1552,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       if(li && !(a[i+1] || "").startsWith("* ")) h += "</ul>";
       return h;
     }, "") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
-    { const pl = !b.dataset.soon && PLOT_OF[name]; if(pl) lbBio.insertAdjacentHTML("beforeend", `<a class="lb-plot" href="${esc(pl.url)}" target="_blank" rel="noopener"><span class="lb-plot-k">플롯 보러 가기</span><span class="lb-plot-t">${esc(pl.title)}</span><span class="lb-plot-arr" aria-hidden="true">→</span></a>`); }
+    { const pl = !b.dataset.soon && PLOT_OF[name]; if(pl) lbBio.insertAdjacentHTML("beforeend", `<a class="lb-plot" href="${esc(pl.url)}" target="_blank" rel="noopener"><span class="lb-plot-img"><img src="${esc(pl.img)}" alt="" loading="lazy"></span><span class="lb-plot-txt"><span class="lb-plot-k">✦ 플롯 보러 가기</span><span class="lb-plot-t">${esc(pl.title)}</span><span class="lb-plot-tags">${pl.tags.slice(0, 4).map(t => "#" + esc(t)).join(" ")}</span></span><span class="lb-plot-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`); }
     lbBox.classList.toggle("wide", !!(bio || sinB)); lbBox.classList.remove("noimg");
     lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
