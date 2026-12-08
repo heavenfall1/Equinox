@@ -35,7 +35,7 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .profile b{display:block;font-size:17px;line-height:1.2}
 .profile span{display:block;font-size:14px;color:var(--mute)}
 .hero{position:relative;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid rgba(214,220,232,.55);box-shadow:0 0 0 1px rgba(10,9,14,.8),0 0 22px rgba(214,220,232,.22),0 30px 80px -30px rgba(208,40,58,.35)}
-.hero img{display:block;width:100%;aspect-ratio:1280/512;object-fit:cover}
+.hero img{display:block;width:100%;aspect-ratio:1348/576;object-fit:cover}
 .hero-shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.28) 48%,rgba(240,244,255,.5) 50%,rgba(255,255,255,.28) 52%,transparent 58%);background-size:260% 100%;background-position:120% 0;mix-blend-mode:screen}
 .hero-ring{position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ga),rgba(214,220,232,.25),#f4f7ff 10%,#ffffff 13%,#b9c2d2 18%,rgba(214,220,232,.25) 32%,rgba(214,220,232,.25) 62%,#b9c2d2 72%,#ffffff 77%,#f4f7ff 80%,rgba(214,220,232,.25) 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @media(prefers-reduced-motion:no-preference){.hero-shine{animation:heroShine 5.5s ease-in-out 1s infinite}.hero-ring{animation:ringSpin 7s linear infinite}@keyframes heroShine{0%{background-position:120% 0}45%,100%{background-position:-20% 0}}}
@@ -1005,7 +1005,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   <p class="welcome-sub last"><span class="ph">현실과 환상이</span> <span class="ph">맞닿은 경계에서,</span><br class="wbr"> <span class="ph">당신의 선택으로 완성되는</span> <span class="ph">깊이 있는 서사로</span> <span class="ph">당신을 초대합니다.</span></p>
   </div>
   <header class="profile"><img src="avatar.jpg" alt="이쿼녹스 프로필 이미지"><div><b>이쿼녹스</b><span>@Equinox_</span></div><div class="foot-links"><a class="foot-link" href="https://discord.gg/5CjFEuFegU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>아카이브 서버</span></a><div class="foot-id">Discord : <b>__heavenfall_</b></div></div></header>
-  <figure class="hero" style="margin-inline:0"><img src="banner.jpg" alt="붉은 머리와 은발의 두 인물, Equinox 로고"><span class="hero-shine" aria-hidden="true"></span><span class="hero-ring" aria-hidden="true"></span></figure>
+  <figure class="hero" style="margin-inline:0"><img src="banner2.jpg" alt="다섯 인물의 얼굴이 나란히 담긴 Equinox 배너"><span class="hero-shine" aria-hidden="true"></span><span class="hero-ring" aria-hidden="true"></span></figure>
   <span id="tabsAnchor" aria-hidden="true"></span>
   <nav class="tabs" id="tabs" role="tablist" aria-label="사이트 메뉴">
     <button class="tab" role="tab" id="t-world" aria-controls="world" aria-selected="true" data-tab="world"><span class="tk">세계관</span></button>
@@ -1970,6 +1970,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-08", type:"이미지", title:"메인 배너", text:"맨 위 배너 이미지가 바뀌었어요.", img:"banner2.jpg", go:""},
     {date:"2026-12-08", type:"기능", title:"업데이트 탭", text:"최근에 추가되거나 바뀐 내용을 이곳에서 모아 볼 수 있어요.", img:"", go:""},
     {date:"2026-12-08", type:"기능", title:"인물 설명 창에 '플롯 보러 가기'", text:"플롯이 있는 인물은 설명 창 맨 아래에서 바로 플롯으로 갈 수 있어요.", img:"img/plot-noah.jpg", go:'.por[data-name="노아"]'},
     {date:"2026-12-08", type:"비하인드", title:"각 대륙별 명칭 유래", text:"아르카디아, 네르가스, 루미엘이라는 이름에 얽힌 제작 비화", img:"img/behind-names-cover.jpg", go:'.scard[data-story="names"]'},
