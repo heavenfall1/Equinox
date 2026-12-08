@@ -770,6 +770,20 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .up-img-empty::before{content:"";position:absolute;left:50%;top:46%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(232,220,181,.14);box-shadow:inset 0 0 18px rgba(0,0,0,.9)}
 .lb-box.noimg .lb-txt{padding-top:58px !important}
 /* 번외 표시 — 플롯/공개 예정 항목에 extra:1 */
+/* NEW 표시 */
+.new-badge{position:absolute;left:8px;top:8px;z-index:3;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f6e3a6,#d9b45a);color:#1a140a;font-size:11.5px;font-weight:800;letter-spacing:.14em;box-shadow:0 0 14px rgba(240,210,120,.55);animation:newGlow 2.4s ease-in-out infinite}
+.up-img .new-badge{left:auto;right:8px}
+.scard-img{position:relative}
+@keyframes newGlow{50%{box-shadow:0 0 22px rgba(240,210,120,.85)}}
+.tab .tk{position:relative}
+.tab-new{position:absolute;top:-3px;right:-9px;width:7px;height:7px;border-radius:50%;background:#f0cf74;box-shadow:0 0 8px rgba(240,207,116,.9);animation:newGlow 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.new-badge,.tab-new{animation:none}}
+/* 설명 창: 플롯 보러 가기 */
+.lb-bio .lb-plot{display:flex;align-items:center;gap:12px;margin:26px 0 4px;padding:13px 16px;border-radius:12px;border:1px solid rgba(232,220,181,.45);background:linear-gradient(135deg,rgba(232,220,181,.1),rgba(232,220,181,.03));color:#f4efe4;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.lb-bio .lb-plot:hover,.lb-bio .lb-plot:focus-visible{background:linear-gradient(135deg,rgba(232,220,181,.2),rgba(232,220,181,.06));border-color:rgba(232,220,181,.8);transform:translateY(-1px)}
+.lb-plot-k{flex:none;padding:3px 10px;border-radius:999px;background:#e8dcb5;color:#15121a;font-size:12.5px;font-weight:700}
+.lb-plot-t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.4;word-break:keep-all}
+.lb-plot-arr{flex:none;color:#e8dcb5;font-size:18px}
 .extra-badge{position:absolute;right:8px;top:8px;z-index:2;padding:3px 11px;border-radius:999px;background:rgba(40,12,16,.82);border:1px solid rgba(232,120,130,.6);color:#ffd2d6;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(4px)}
 .pimg{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
@@ -1061,23 +1075,23 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <span class="scard-img"><img src="img/behind-kagura-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">그 스승의 그 제자</span><span class="scard-more">이야기 보기</span></span>
       </button>
-      <button class="scard" type="button" data-story="nomoney" aria-haspopup="dialog">
+      <button class="scard" type="button" data-story="nomoney" data-new="2026-12-06" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-nomoney-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">돈이 없어서 속상해</span><span class="scard-more">이야기 보기</span></span>
       </button>
-      <button class="scard" type="button" data-story="transcendent" aria-haspopup="dialog">
+      <button class="scard" type="button" data-story="transcendent" data-new="2026-12-07" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-transcendent-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">초월자(超越者)의 정의</span><span class="scard-more">이야기 보기</span></span>
       </button>
-      <button class="scard" type="button" data-story="lords" aria-haspopup="dialog">
+      <button class="scard" type="button" data-story="lords" data-new="2026-12-07" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-lords-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">오대 군주 '통칭'</span><span class="scard-more">이야기 보기</span></span>
       </button>
-      <button class="scard" type="button" data-story="silvia" aria-haspopup="dialog">
+      <button class="scard" type="button" data-story="silvia" data-new="2026-12-07" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-silvia-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">잃어버린 가족을 찾아서</span><span class="scard-more">이야기 보기</span></span>
       </button>
-      <button class="scard" type="button" data-story="names" aria-haspopup="dialog">
+      <button class="scard" type="button" data-story="names" data-new="2026-12-08" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-names-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">각 대륙별 명칭 유래</span><span class="scard-more">이야기 보기</span></span>
       </button>
@@ -1484,6 +1498,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   document.addEventListener("touchstart", e => { const b = e.target.closest && e.target.closest(".por, .rcard"); if(b && BIO_IMG[b.dataset.name]) warm(BIO_IMG[b.dataset.name]); }, {passive:true});
   const lb = document.getElementById("lb"), lbBox = lb.querySelector(".lb-box"), lbImg = document.getElementById("lbImg"), lbName = document.getElementById("lbName");
   const lbPos = document.getElementById("lbPos"), lbEpi = document.getElementById("lbEpi"), lbBio = document.getElementById("lbBio");
+  // ▼ NEW 표시: 추가한 날짜(added / data-new)로부터 14일 동안 'NEW'가 붙어요
+  const NEW_DAYS = 14;
+  const isNew = d => !!d && (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) < NEW_DAYS * 864e5;
+  const NEW_BADGE = '<span class="new-badge">NEW</span>';
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name, img]) => { if(!MEMBER[name]) MEMBER[name] = {pos, epi, img}; }));
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
@@ -1522,6 +1540,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       if(li && !(a[i+1] || "").startsWith("* ")) h += "</ul>";
       return h;
     }, "") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
+    { const pl = !b.dataset.soon && PLOT_OF[name]; if(pl) lbBio.insertAdjacentHTML("beforeend", `<a class="lb-plot" href="${esc(pl.url)}" target="_blank" rel="noopener"><span class="lb-plot-k">플롯 보러 가기</span><span class="lb-plot-t">${esc(pl.title)}</span><span class="lb-plot-arr" aria-hidden="true">→</span></a>`); }
     lbBox.classList.toggle("wide", !!(bio || sinB)); lbBox.classList.remove("noimg");
     lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
@@ -1724,9 +1743,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const PLOTS = [
     {title:"칠성(七星) : 대륙 최강의 7인", desc:"아르카디아 대륙의 최강자, 일곱 개의 별", img:"img/plot-chilseong-v2.jpg",
       tags:["판타지","로맨스","모험","최강자","순애"], url:"https://zeta-ai.io/ko/plots/1cefd98f-e5cc-4100-bdc2-f10484d49989/profile?share_id=p5wahcy3v"},
-    {title:"자유로운 방랑 초월자", desc:"전 초월 마법사, 탐욕(貪慾)의 집행관 에스텔", img:"img/plot-estel.jpg?v=2",
+    {title:"자유로운 방랑 초월자", added:"2026-12-06", desc:"전 초월 마법사, 탐욕(貪慾)의 집행관 에스텔", img:"img/plot-estel.jpg?v=2",
       tags:["로맨스", "판타지", "모험", "rpg", "성장"], url:"https://zeta-ai.io/ko/plots/5b5dec61-8631-40f5-8119-d90ef4189345/profile"},
-    {title:"하나의 이름, 대를 잇는 숙명", desc:"최초의 딸, 분노(憤怒)의 집행관 마리아", img:"img/plot-maria.jpg?v=2",
+    {title:"하나의 이름, 대를 잇는 숙명", added:"2026-12-06", desc:"최초의 딸, 분노(憤怒)의 집행관 마리아", img:"img/plot-maria.jpg?v=2",
       tags:["로맨스", "판타지", "모험", "여행", "rpg"], url:"https://zeta-ai.io/ko/plots/673cbf2a-2f59-41ad-9cc2-2ddf5528eac5/profile"},
     {title:"이딴게 세계관 최강자인 칠성?", desc:"아르카디아 대륙의 최강자, 제3성 '무영검(無影劍)' 카구라", img:"img/plot-kagura.jpg",
       tags:["판타지", "순애", "로맨스", "먼치킨", "강자"], url:"https://zeta-ai.io/ko/plots/0dd1f7ae-d231-4eb1-82a1-af6b9fe490f5/profile"},
@@ -1750,7 +1769,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       tags:["판타지", "로맨스", "순애", "귀신", "공포"], url:"https://zeta-ai.io/ko/plots/1e761cbf-f5d0-44e8-abc0-de8f97a103a4/profile?share_id=nkae0y4y"},
     {title:"스승이라는 이름의 칭호", desc:"아르카디아 대륙의 최강자, 제2성 '뇌룡(雷龍)' 케이든", img:"img/plot-kaiden.jpg",
       tags:["판타지", "강자", "액션", "로맨스", "hl", "bl"], url:"https://zeta-ai.io/ko/plots/39f56f13-45ea-4384-893e-76a1ffe9400e/profile"},
-    {title:"루미엘의 빛이 잠든 곳", desc:"은퇴한 루미엘 대륙 최강의 맹인 빛 마법사", img:"img/plot-orsia.jpg",
+    {title:"루미엘의 빛이 잠든 곳", who:"오르시아 드 플뢰르", desc:"은퇴한 루미엘 대륙 최강의 맹인 빛 마법사", img:"img/plot-orsia.jpg",
       tags:["판타지", "로맨스", "맹인", "마법사", "과부"], url:"https://zeta-ai.io/ko/plots/86a3ac71-bc9a-4a77-aa80-13e775dbe2e9/profile"},
     {title:"스승에게 바치는 빛의 기도", desc:"루미엘 대륙의 최강자, 제2사도 '성광의 사도' 에델", img:"img/plot-edel.jpg",
       tags:["판타지", "로맨스", "마법사", "순애", "사도"], url:"https://zeta-ai.io/ko/plots/8f200695-cc4b-4a5d-80c4-b168b71be3e2/profile?share_id=xx0pdvpp9"},
@@ -1779,10 +1798,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ];
   const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9l-.8 3.4 3.9-2.1c.8.2 1.6.2 2.4.2 5 0 9-3.3 9-7.4S17 3.5 12 3.5z" fill="currentColor"/></svg>';
   document.getElementById("plotGrid").innerHTML = PLOTS.map(pl => {
-    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}</div>
+    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}${isNew(pl.added) ? NEW_BADGE : ""}</div>
       <div class="pbody"><h3>${esc(pl.title)}</h3><p class="pdesc">${esc(pl.desc)}</p><p class="tags">${pl.tags.map(t => "#" + esc(t)).join(" ")}</p></div>`;
     return pl.url ? `<a class="plot" href="${esc(pl.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="plot">${inner}</article>`;
   }).join("");
+  // ▼ 인물 → 플롯 연결: 설명 끝의 이름(또는 who)으로 찾아서, 설명 창에 '플롯 보러 가기' 버튼을 달아요
+  const PLOT_OF = {};
+  PLOTS.forEach(pl => { if(!pl.url) return; const w = pl.who || pl.desc.trim().split(" ").pop(); if((MEMBER[w] || BIO[w]) && !PLOT_OF[w]) PLOT_OF[w] = pl; });
 
   // 이미지 우클릭·드래그 저장 방지
   addEventListener("contextmenu", e => e.preventDefault());
@@ -1882,14 +1904,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 공개 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
   const UPCOMING = [
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg"},
-    {name:"클레어", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
+    {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}${isNew(u.added) ? NEW_BADGE : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
     : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
   { const ul = document.getElementById("upList"); const go = e => { const c = e.target.closest(".up-card[data-name]"); if(!c) return; if(c.dataset.src) openLb(c); else openText(c, c.dataset.pos, c.dataset.name, c.dataset.epi ? `‘${c.dataset.epi}’` : "", (BIO[c.dataset.name] || []).map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + `<p class="lead-faint">곧 공개될 예정입니다.</p>`); }; ul.addEventListener("click", go); ul.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); } }); }
+
+  // ▼ NEW 표시: 비하인드 카드, 그리고 새 항목이 있는 탭에 작은 점
+  document.querySelectorAll(".scard[data-new]").forEach(c => { if(isNew(c.dataset.new)) c.querySelector(".scard-img").insertAdjacentHTML("beforeend", NEW_BADGE); });
+  { const has = {plots: PLOTS.some(p => isNew(p.added)), behind: UPCOMING.some(u => isNew(u.added)) || [...document.querySelectorAll(".scard[data-new]")].some(c => isNew(c.dataset.new))};
+    Object.entries(has).forEach(([t, v]) => { if(v) document.querySelector(`.tab[data-tab=${t}] .tk`).insertAdjacentHTML("beforeend", '<span class="tab-new" aria-label="새 항목"></span>'); }); }
 
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
