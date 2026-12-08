@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%E6%A0%B9%E6%BA%90%E6%B7%B1%E6%B7%B5&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=NEW&display=swap">
 <style>
 /* VOICE: 고요하고 격식 있는 세계관 소개, 낮과 밤의 대비
    IDEA: 왕궁 서고에 걸린 서열 문장(紋章) 두루마리
@@ -771,13 +772,18 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .lb-box.noimg .lb-txt{padding-top:58px !important}
 /* 번외 표시 — 플롯/공개 예정 항목에 extra:1 */
 /* NEW 표시 */
-.new-badge{position:absolute;left:8px;top:8px;z-index:3;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f6e3a6,#d9b45a);color:#1a140a;font-size:11.5px;font-weight:800;letter-spacing:.14em;box-shadow:0 0 14px rgba(240,210,120,.55);animation:newGlow 2.4s ease-in-out infinite}
+.new-badge{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 8px;border-radius:999px;border:1px solid transparent;background:linear-gradient(180deg,rgba(30,22,8,.9),rgba(8,6,3,.9)) padding-box,linear-gradient(135deg,#fff3c4,#d4a640 35%,#7a5512 55%,#f3d27a 80%,#fff1bf) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 12px rgba(240,200,100,.45),inset 0 1px 0 rgba(255,240,200,.18);animation:nbGlow 2.8s ease-in-out infinite}
+.new-badge .nb-t{font-family:"Cinzel","Gowun Batang",serif;font-weight:700;font-style:normal;font-size:11px;letter-spacing:.24em;margin-right:-.24em;line-height:1;background:linear-gradient(100deg,#a9782a 0%,#f7dc8c 25%,#fffbea 42%,#f2cf6e 58%,#b8862e 80%,#f7dc8c 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px rgba(250,215,120,.45));animation:nbShine 3.2s linear infinite}
+.new-badge .nb-star{font-style:normal;font-size:10px;line-height:1;color:#ffe9a8;text-shadow:0 0 6px rgba(255,220,130,.95),0 0 12px rgba(240,190,80,.6);animation:nbTwinkle 1.8s ease-in-out infinite}
+@keyframes nbShine{from{background-position:120% 0}to{background-position:-100% 0}}
+@keyframes nbTwinkle{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes nbGlow{50%{box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 20px rgba(245,205,110,.75),inset 0 1px 0 rgba(255,240,200,.25)}}
 .up-img .new-badge{left:auto;right:8px}
 .scard-img{position:relative}
 @keyframes newGlow{50%{box-shadow:0 0 22px rgba(240,210,120,.85)}}
 .tab .tk{position:relative}
 .tab-new{position:absolute;top:-3px;right:-9px;width:7px;height:7px;border-radius:50%;background:#f0cf74;box-shadow:0 0 8px rgba(240,207,116,.9);animation:newGlow 2.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.new-badge,.tab-new{animation:none}}
+@media(prefers-reduced-motion:reduce){.new-badge,.new-badge .nb-t,.new-badge .nb-star,.tab-new{animation:none}}
 /* 설명 창: 플롯 보러 가기 */
 .lb-bio .lb-plot{display:flex;align-items:center;gap:12px;margin:26px 0 4px;padding:13px 16px;border-radius:12px;border:1px solid rgba(232,220,181,.45);background:linear-gradient(135deg,rgba(232,220,181,.1),rgba(232,220,181,.03));color:#f4efe4;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
 .lb-bio .lb-plot:hover,.lb-bio .lb-plot:focus-visible{background:linear-gradient(135deg,rgba(232,220,181,.2),rgba(232,220,181,.06));border-color:rgba(232,220,181,.8);transform:translateY(-1px)}
@@ -1501,7 +1507,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ NEW 표시: 추가한 날짜(added / data-new)로부터 7일 동안 'NEW'가 붙어요
   const NEW_DAYS = 7;
   const isNew = d => !!d && (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) < NEW_DAYS * 864e5;
-  const NEW_BADGE = '<span class="new-badge">NEW</span>';
+  const NEW_BADGE = '<span class="new-badge" aria-label="새로 추가됨"><i class="nb-star" aria-hidden="true">✦</i><b class="nb-t">NEW</b></span>';
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name, img]) => { if(!MEMBER[name]) MEMBER[name] = {pos, epi, img}; }));
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
