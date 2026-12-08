@@ -1498,8 +1498,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   document.addEventListener("touchstart", e => { const b = e.target.closest && e.target.closest(".por, .rcard"); if(b && BIO_IMG[b.dataset.name]) warm(BIO_IMG[b.dataset.name]); }, {passive:true});
   const lb = document.getElementById("lb"), lbBox = lb.querySelector(".lb-box"), lbImg = document.getElementById("lbImg"), lbName = document.getElementById("lbName");
   const lbPos = document.getElementById("lbPos"), lbEpi = document.getElementById("lbEpi"), lbBio = document.getElementById("lbBio");
-  // ▼ NEW 표시: 추가한 날짜(added / data-new)로부터 14일 동안 'NEW'가 붙어요
-  const NEW_DAYS = 14;
+  // ▼ NEW 표시: 추가한 날짜(added / data-new)로부터 7일 동안 'NEW'가 붙어요
+  const NEW_DAYS = 7;
   const isNew = d => !!d && (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) < NEW_DAYS * 864e5;
   const NEW_BADGE = '<span class="new-badge">NEW</span>';
   const MEMBER = {}; RANKS.forEach(r => r.members.forEach(([pos, epi, name, img]) => { if(!MEMBER[name]) MEMBER[name] = {pos, epi, img}; }));
