@@ -446,6 +446,10 @@ button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-sha
 .tab,.tab[data-tab=behind]{flex:0 1 auto !important;padding-left:12px;padding-right:12px}
 .tabs{gap:clamp(6px,5vw,56px) !important}
 .tab .ph{display:inline-block;white-space:nowrap}
+/* 탭 이름이 한 글자씩 끊기지 않게: 항상 한 줄, 중간 너비에서는 '비하인드 & / 공개 예정'만 두 줄 */
+.tab .tk{white-space:nowrap}
+.tab{flex-shrink:0 !important}
+@media(max-width:1000px){.tab[data-tab=behind] .tk .ph{display:block;line-height:1.25}.tabs{gap:clamp(6px,3vw,40px) !important}}
 @media(max-width:600px){.tab[data-tab=behind] .tk{font-size:12.5px;white-space:normal;line-height:1.25}.tab{padding-left:4px;padding-right:4px;flex-shrink:0 !important}.tab .tk{white-space:nowrap}.tab[data-tab=behind] .tk{white-space:nowrap;width:auto}.tab[data-tab=behind] .tk .ph{display:block}.tab[data-tab=behind]{margin:0 -6px}.tabs{gap:clamp(8px,5vw,26px) !important}}
 .lb-bio .lead-faint{margin-top:2em;color:rgba(214,220,232,.34) !important;font-size:14.5px;letter-spacing:.04em;text-shadow:0 0 10px rgba(214,220,232,.12)}
 .final-box{margin-bottom:20px}
