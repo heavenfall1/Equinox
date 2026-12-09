@@ -1465,6 +1465,11 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   "그녀에 관한 소문과 존재감도 자연스럽게 희미해졌으며, 훗날 3대 초월 마법사, '절대영도(絕對零度)' 발레리아가 등장하면서 초월 마법사라는 칭호 역시 자연스럽게 발레리아에게 넘어갔다.",
   "그렇게 에스텔은 사람들에게 짧지만 강렬한 인상만을 남긴 채 자취를 감추었다."
  ],
+ "카산드라": [
+  "카산드라는 대대로 예언과 학술을 이어온 가문에서 태어난 소녀다.",
+  "집안의 명맥을 잇기 위해 밤낮없이 진리를 탐구하고 기록을 연구하지만, 세상은 그녀의 말을 믿지 않은 채 **미치광이나 거짓말쟁이**라 손가락질한다.",
+  "그럼에도 카산드라는 흔들림 없이 묵묵히 자신의 길을 걸어 나간다."
+ ],
  "마리아": [
   "> 내 이름? 메... 「마리아」",
   "메리는 네르가스 대륙의 작은 마을에서 태어난 평범한 소녀다.\n어머니와 함께 행복한 어린 시절을 보냈지만, 마을에 불행이 찾아오면서 어머니의 특이한 눈동자를 이유로 사람들의 멸시와 괴롭힘을 받게 되었다.",
@@ -1574,7 +1579,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
     setFrame(b); lbBox.classList.remove("pic-wide"); fitDone = false;
-    const name = b.dataset.name, m = b.dataset.pos ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
+    const name = b.dataset.name, m = (b.dataset.pos || b.dataset.epi) ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
     // 카드 이미지로 바로 열고, 설명용 이미지는 '샥' 하고 덮으며 바뀌어요
     const bigs = (b.dataset.big || BIO_IMG[name] || "").split("|").filter(Boolean), big = bigs[0], im = big && warm(big), pic = lbBox.querySelector(".lb-pic"), lbImg2 = document.getElementById("lbImg2");
@@ -1980,6 +1985,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-09", type:"설명", title:"카산드라", text:"카산드라의 설명이 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]'},
     {date:"2026-12-09", type:"공개 예정", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]'},
     {date:"2026-12-08", type:"이미지", title:"메인 배너", text:"맨 위 배너 이미지가 바뀌었어요.", img:"banner2.jpg", go:""},
     {date:"2026-12-08", type:"기능", title:"업데이트 탭", text:"최근에 추가되거나 바뀐 내용을 이곳에서 모아 볼 수 있어요.", img:"", go:""},
