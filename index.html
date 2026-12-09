@@ -1963,17 +1963,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg"},
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
+    {name:"카산드라", added:"2026-12-09", role:"외전", desc:"진실을 파헤치는 자", img:"img/finale.jpg", extra:"외전"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
-    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">번외</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
+    ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1" aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
     : `<div class="soon up-empty"><span class="soon-star" aria-hidden="true"></span><p>준비중</p><small>공개 예정인 플롯이 곧 이곳에 공개됩니다.</small></div>`;
   { const ul = document.getElementById("upList"); const go = e => { const c = e.target.closest(".up-card[data-name]"); if(!c) return; if(c.dataset.src) openLb(c); else openText(c, c.dataset.pos, c.dataset.name, c.dataset.epi ? `‘${c.dataset.epi}’` : "", (BIO[c.dataset.name] || []).map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + `<p class="lead-faint">곧 공개될 예정입니다.</p>`); }; ul.addEventListener("click", go); ul.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); } }); }
 
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-09", type:"공개 예정", title:"외전 · 카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]'},
     {date:"2026-12-08", type:"이미지", title:"메인 배너", text:"맨 위 배너 이미지가 바뀌었어요.", img:"banner2.jpg", go:""},
     {date:"2026-12-08", type:"기능", title:"업데이트 탭", text:"최근에 추가되거나 바뀐 내용을 이곳에서 모아 볼 수 있어요.", img:"", go:""},
     {date:"2026-12-08", type:"기능", title:"인물 설명 창에 '플롯 보러 가기'", text:"플롯이 있는 인물은 설명 창 맨 아래에서 바로 플롯으로 갈 수 있어요.", img:"img/plot-noah.jpg", go:'.por[data-name="노아"]'},
