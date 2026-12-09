@@ -824,11 +824,11 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
 .upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
 .upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
-.upd-item.upd-gold{position:relative;border-color:transparent;box-shadow:0 0 16px rgba(240,200,110,.28),0 0 34px rgba(220,170,70,.12)}
-.upd-item.upd-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--rb),#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.upd-item.upd-gold{position:relative;border-color:transparent;box-shadow:0 0 16px rgba(255,60,70,.28),0 0 34px rgba(200,20,40,.14)}
+.upd-item.upd-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.upd-item.upd-gold::after{animation:rbSpin 6s linear infinite}}
-.upd-item.upd-gold .upd-tx b{background:linear-gradient(100deg,#c99a3c,#fff3c4 45%,#e8bd57);-webkit-background-clip:text;background-clip:text;color:transparent}
-.upd-item.upd-gold .upd-th{border-color:rgba(240,205,120,.7)}
+.upd-item.upd-gold .upd-tx b{background:linear-gradient(100deg,#e0202f,#ffd0d4 45%,#ff3b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.upd-item.upd-gold .upd-th{border-color:rgba(255,80,90,.7)}
 .upd-item.no-go{cursor:default}.upd-item.no-go:hover{transform:none;background:rgba(255,255,255,.025);border-color:rgba(232,220,181,.14)}
 .upd-th-star{display:grid;place-items:center;width:100%;height:100%;color:#f3d382;font-size:20px;background:radial-gradient(circle,rgba(240,205,120,.18),transparent 70%)}
 .upd-pfig{margin:0 auto 14px;max-width:280px;border-radius:10px;overflow:hidden;border:1px solid rgba(232,200,130,.4)}
@@ -838,13 +838,13 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .plot.upd-flash{animation:updFlash 1.8s ease}
 @keyframes updFlash{0%,100%{box-shadow:none}30%,60%{box-shadow:0 0 0 2px #f0cf74,0 0 30px rgba(240,205,110,.6)}}
 /* 공개 예정: 금빛 테두리 (본 서사 핵심 인물) */
-.up-card.up-gold{position:relative;border-color:transparent !important;box-shadow:0 0 22px rgba(240,200,110,.32),0 0 46px rgba(220,170,70,.16) !important}
-.up-card.up-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--rb),#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:4}
+.up-card.up-gold{position:relative;border-color:transparent !important;box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18) !important}
+.up-card.up-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:4}
 @media(prefers-reduced-motion:no-preference){.up-card.up-gold::after{animation:rbSpin 6s linear infinite}}
-.key-star{position:absolute;right:9px;top:8px;z-index:3;font-size:22px;line-height:1;background:linear-gradient(160deg,#fff8d8 10%,#f2cf6e 45%,#b8862e 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px rgba(255,220,130,.9)) drop-shadow(0 0 12px rgba(240,190,80,.6)) drop-shadow(0 1px 2px rgba(0,0,0,.7));animation:keyStar 2.6s ease-in-out infinite}
-@keyframes keyStar{50%{filter:drop-shadow(0 0 7px rgba(255,230,150,1)) drop-shadow(0 0 20px rgba(245,200,90,.85)) drop-shadow(0 1px 2px rgba(0,0,0,.7))}}
+.key-star{position:absolute;right:9px;top:8px;z-index:3;font-size:22px;line-height:1;background:linear-gradient(160deg,#ffe1e4 10%,#ff3b4a 50%,#8a0e1a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px rgba(255,80,90,.9)) drop-shadow(0 0 12px rgba(220,30,50,.6)) drop-shadow(0 1px 2px rgba(0,0,0,.7));animation:keyStar 2.6s ease-in-out infinite}
+@keyframes keyStar{50%{filter:drop-shadow(0 0 7px rgba(255,110,120,1)) drop-shadow(0 0 20px rgba(230,40,60,.85)) drop-shadow(0 1px 2px rgba(0,0,0,.7))}}
 @media(prefers-reduced-motion:reduce){.key-star{animation:none}}
-.up-card.up-gold h3{background:linear-gradient(100deg,#c99a3c,#fff3c4 45%,#e8bd57);-webkit-background-clip:text;background-clip:text;color:transparent}
+.up-card.up-gold h3{background:linear-gradient(100deg,#e0202f,#ffd0d4 45%,#ff3b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .extra-badge{position:absolute;right:8px;top:8px;z-index:2;padding:3px 11px;border-radius:999px;background:rgba(40,12,16,.82);border:1px solid rgba(232,120,130,.6);color:#ffd2d6;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(4px)}
 .pimg{position:relative}
 .story-q{color:#f3dfa6;font-weight:600}
@@ -1582,7 +1582,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
-  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold") ? "gold" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
