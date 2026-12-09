@@ -824,6 +824,11 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
 .upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
 .upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
+.upd-item.upd-gold{position:relative;border-color:transparent;box-shadow:0 0 16px rgba(240,200,110,.28),0 0 34px rgba(220,170,70,.12)}
+.upd-item.upd-gold::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--rb),#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512,#f7dc8c,#fff6d8,#d4a640,#7a5512);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.upd-item.upd-gold::after{animation:rbSpin 6s linear infinite}}
+.upd-item.upd-gold .upd-tx b{background:linear-gradient(100deg,#c99a3c,#fff3c4 45%,#e8bd57);-webkit-background-clip:text;background-clip:text;color:transparent}
+.upd-item.upd-gold .upd-th{border-color:rgba(240,205,120,.7)}
 .upd-item.no-go{cursor:default}.upd-item.no-go:hover{transform:none;background:rgba(255,255,255,.025);border-color:rgba(232,220,181,.14)}
 .upd-th-star{display:grid;place-items:center;width:100%;height:100%;color:#f3d382;font-size:20px;background:radial-gradient(circle,rgba(240,205,120,.18),transparent 70%)}
 .upd-pfig{margin:0 auto 14px;max-width:280px;border-radius:10px;overflow:hidden;border:1px solid rgba(232,200,130,.4)}
@@ -1988,7 +1993,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2026-12-09", type:"공개 예정", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 이미지, 설명과 함께 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]'},
+    {date:"2026-12-09", type:"공개 예정", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 이미지, 설명과 함께 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]', gold:1},
     {date:"2026-12-08", type:"이미지", title:"메인 배너", text:"맨 위 배너 이미지가 바뀌었어요.", img:"banner2.jpg", go:""},
     {date:"2026-12-08", type:"기능", title:"업데이트 탭", text:"최근에 추가되거나 바뀐 내용을 이곳에서 모아 볼 수 있어요.", img:"", go:""},
     {date:"2026-12-08", type:"기능", title:"인물 설명 창에 '플롯 보러 가기'", text:"플롯이 있는 인물은 설명 창 맨 아래에서 바로 플롯으로 갈 수 있어요.", img:"img/plot-noah.jpg", go:'.por[data-name="노아"]'},
@@ -2021,7 +2026,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});
     list.innerHTML = items.length ? Object.keys(byDate).map(d => { const [, mo, da] = d.split("-").map(Number);
-      return `<section class="upd-day"><h3>${mo}월 ${da}일${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
+      return `<section class="upd-day"><h3>${mo}월 ${da}일${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}${c.gold ? " upd-gold" : ""}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
       : `<p class="upd-empty">최근 업데이트가 없어요.</p>`;
     if(items.some(c => isNew(c.date))) document.querySelector(".tab[data-tab=updates] .tk").insertAdjacentHTML("beforeend", '<span class="tab-new" aria-label="새 소식"></span>');
     // 누르면 탭을 옮기지 않고 이 자리에서 설명 창 / 이야기 / 플롯 미리보기를 띄워요. 닫으면 다시 업데이트 목록이에요.
