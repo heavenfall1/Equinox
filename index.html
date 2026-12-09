@@ -975,6 +975,20 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
+    <article class="story" data-sid="demonking" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-demonking-cover.jpg" alt="텅 빈 마왕의 옥좌와 칼날 아래에서 웃는 오펠리아" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">마왕의 최후</h3>
+      <div class="story-body">
+        <p><span class="ph">마왕이 마족 중 가장 강한 존재냐고 묻는다면</span> <span class="ph">반드시 그렇지만은 않다.</span> <span class="ph">마왕이란 본질적으로</span> <span class="ph"><span class="story-q">마족을 통솔할 수 있는가</span>의 문제이지,</span> <span class="ph">순수한 무력의 척도로 결정되는 자리가 아니었기 때문이다.</span></p>
+        <p><span class="ph">마족 대침공 당시 군림하던 마왕 역시</span> <span class="ph">실질적으로는 군단장과 비슷한 수준의 강함을 지녔으나,</span> <span class="ph">출중한 통솔력을 갖춘 인물이었다.</span></p>
+        <p><span class="ph">종교와 신성력이 중심인 루미엘 대륙은</span> <span class="ph">마족에게 가장 위협적인 땅이었고,</span> <span class="ph">마왕은 최상급 전력을 직접 이끌고</span> <span class="ph">침공을 감행했다.</span></p>
+        <p><span class="ph">마족들은 엘리시온 성도 황제국 중심부의</span> <span class="ph">오펠리아 하우스를 성당으로 착각해 습격했으나,</span></p>
+        <p class="story-turn"><span class="ph">그곳은 신의 영역이 아닌</span> <span class="ph">3대 초월 마법사 <span class="story-q">오펠리아의 절대 영역</span>이었다.</span></p>
+        <p><span class="ph">안으로 들어선 마족들은 음악 소리와 함께</span> <span class="ph">펼쳐진 절대 영역에 순식간에 제압되었고,</span> <span class="ph">마왕을 비롯한 최상급 전력은</span> <span class="ph">흔적조차 남기지 못한 채 사라졌다고 전해진다.</span></p>
+      </div>
+      <p class="story-truth story-gold"><span class="ph">당시 침공한 마족들은</span> <span class="ph">노래 한 곡이 끝나기도 전에</span> <span class="ph">모두 소멸했다.</span></p>
+    </article>
   </div>
 </div>
 <p class="tapnote" id="tapnote">화면을 터치하면 노래가 시작됩니다</p>
@@ -1180,6 +1194,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       <button class="scard" type="button" data-story="gaechan" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-gaechan-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">에스텔의 가짜 세계</span><span class="scard-more">이야기 보기</span></span>
+      </button>
+      <button class="scard" type="button" data-story="demonking" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-demonking-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">마왕의 최후</span><span class="scard-more">이야기 보기</span></span>
       </button>
       <div class="scard scard-soon" aria-label="준비중인 스토리"><span class="soon-star" aria-hidden="true"></span><b>준비중</b><small>다음 이야기</small></div>
     </div>
@@ -2008,6 +2026,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-09", type:"비하인드", title:"마왕의 최후", text:"마족 대침공 당시, 오펠리아 하우스를 성당으로 착각한 마왕의 결말", img:"img/behind-demonking-cover.jpg", go:'.scard[data-story="demonking"]'},
     {date:"2026-12-09", type:"비하인드", title:"에스텔의 가짜 세계", text:"에스텔이 심심풀이로 빚어낸 기이한 세계, 개찬록(改纂錄)", img:"img/behind-gaechan-cover.jpg?v=2", go:'.scard[data-story="gaechan"]'},
     {date:"2026-12-09", type:"공개 예정", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 이미지, 설명과 함께 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]', gold:1},
     {date:"2026-12-08", type:"이미지", title:"메인 배너", text:"맨 위 배너 이미지가 바뀌었어요.", img:"banner2.jpg", go:""},
