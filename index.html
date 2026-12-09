@@ -789,6 +789,16 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 @keyframes nbGlow{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.15);opacity:1;box-shadow:0 0 10px 3px rgba(255,224,140,1),0 0 24px 8px rgba(250,200,90,.7),0 0 46px 14px rgba(245,185,70,.35)}}
 
 .scard-img{position:relative}
+/* 비하인드 스토리 카드: 작게, 한 줄에 4장(모바일 3장) */
+.stories{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:10px !important;max-width:760px !important}
+.scard-img{aspect-ratio:3/4 !important}
+.scard-t{padding:8px 6px 10px !important;gap:2px !important}
+.scard-k{font-size:10.5px !important}
+.scard-n{font-size:13.5px !important;line-height:1.35}
+.scard-more{display:none !important}
+.scard-soon{min-height:0}
+.scard-soon b{font-size:15px !important}.scard-soon small{font-size:11.5px !important}
+@media(max-width:600px){.stories{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}.scard-k{display:none}.scard-n{font-size:12.5px !important}.scard-t{padding:7px 4px 9px !important}}
 @keyframes newGlow{50%{box-shadow:0 0 22px rgba(240,210,120,.85)}}
 .tab .tk{position:relative}
 .tab-new{position:absolute;top:-3px;right:-9px;width:7px;height:7px;border-radius:50%;background:#f0cf74;box-shadow:0 0 8px rgba(240,207,116,.9);animation:newGlow 2.4s ease-in-out infinite}
