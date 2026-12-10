@@ -1254,7 +1254,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       body:["이계의 존재이거나 필멸자로 마법의 극의에 도달해 ‘초월 마법사’라 칭송받았으나, 어느 날 직위와 직책을 내려놓고 은퇴한 이가 있는가 하면 특정 전투나 사건을 계기로 자취를 감춘 이도 있으며, 세상에 잠깐 스쳐 지나가듯 모습을 비췄다가 사라진 뒤 세월이 흐르며 기억 속에서 흐릿하게 잊혀진 이들도 있다.", "이제 그들은 세상의 질서를 수호하는 최강자가 아닌, 한 걸음 물러난 관찰자이자 이방인으로 살아간다. 화려한 권능은 내려놓았지만, 혈관 속에 흐르는 마력의 깊이와 세계의 비밀을 꿰뚫어 보는 통찰력만큼은 여전히 현역 최강자들조차 경계할 만큼 위태롭고 압도적이다."],
       members:[["아르카디아\n전 초월 마법사","자유로운 방랑 초월자","에스텔","img/estel.jpg"],["네르가스\n전 초월 마법사","신의 선택을 거부한 자","이브","img/bio-eve.jpg","soon"],["루미엘\n전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"]]},
     {id:"nameless", rows:[3], icon:"mask", noCount:true, name:"이름을 남기지 않은 강자", han:"無名 强者", tier:3, region:"기록되지 않은 정점",
-      lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 맹인 검사","잔영(殘影)의 맹검","아이리스","img/iris.jpg"],["하나의 이름, 대를 잇는 숙명","최초의 딸","마리아","img/bio-maria.jpg"],["이름을 남기지 않은 강자","신목(神木)의 검희","에이렌 드 플뢰르","img/eiren.jpg"]]}
+      lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 맹인 검사","잔영(殘影)의 맹검","아이리스","img/iris.jpg"],["하나의 이름, 대를 잇는 숙명","최초의 딸","마리아","img/bio-maria.jpg"],["이름을 남기지 않은 강자","신목(神木)의 검희","에이렌 드 플뢰르","img/eiren.jpg","soon"]]}
   ];
   const ICONS = {
     magic:'<circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 4.2l6.8 11.7H5.2z M12 19.8L5.2 8.1h13.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#d0283a"/>',
@@ -2025,6 +2025,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg", extra:"합작"},
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"카산드라", added:"2026-12-09", role:"", desc:"진실을 파헤치는 자", img:"img/finale.jpg", gold:1},
+    {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"이름을 남기지 않은 강자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
   ];
@@ -2036,7 +2037,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2026-12-11", type:"이미지", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이미지 2장과 함께 이름을 남기지 않은 강자로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
+    {date:"2026-12-11", type:"공개 예정", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이름을 남기지 않은 강자 칸에 공개 예정으로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
     {date:"2026-12-09", type:"비하인드", title:"마왕의 최후", text:"마족 대침공 당시, 오펠리아 하우스를 성당으로 착각한 마왕의 결말", img:"img/behind-demonking-cover.jpg", go:'.scard[data-story="demonking"]'},
     {date:"2026-12-09", type:"비하인드", title:"에스텔의 가짜 세계", text:"에스텔이 심심풀이로 빚어낸 기이한 세계, 개찬록(改纂錄)", img:"img/behind-gaechan-cover.jpg?v=2", go:'.scard[data-story="gaechan"]'},
     {date:"2026-12-09", type:"공개 예정", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 이미지, 설명과 함께 공개 예정으로 추가되었어요.", img:"img/finale.jpg", go:'.up-card[data-name="카산드라"]', gold:1},
