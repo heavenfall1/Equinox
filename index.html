@@ -758,6 +758,21 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 @media(max-width:900px){.fn-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.fn-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .fn-gal figure{cursor:zoom-in}
+.rcard.c-red{border-color:transparent !important;border-width:0 !important;box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18) !important}
+.rcard.c-red::after,.fn-char.c-red::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:4}
+@media(prefers-reduced-motion:no-preference){.rcard.c-red::after,.fn-char.c-red::after{animation:rbSpin 6s linear infinite}}
+.lb.lb-top{z-index:320}
+.fn-ch-h{margin:6px 0 14px;font-family:"Gowun Batang",serif;letter-spacing:.24em;padding-left:.24em;font-size:13px;color:#9fcfc6;opacity:0;transition:opacity 1s ease 2.2s}
+.fn-chars{display:flex;justify-content:center;gap:14px;margin:0 auto 34px;opacity:0;transform:translateY(14px);transition:opacity 1s ease 2.3s,transform 1.2s ease 2.3s}
+.finale.go .fn-ch-h,.finale.go .fn-chars{opacity:1;transform:none}
+.fn-char{appearance:none;font:inherit;color:inherit;position:relative;isolation:isolate;width:min(210px,46vw);padding:0;cursor:pointer;border:0;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#14121b,#0c0b10);box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18);display:flex;flex-direction:column;transition:transform .3s}
+.fn-char:hover{transform:translateY(-3px)}
+.fn-char-img{display:block;aspect-ratio:3/4;overflow:hidden}
+.fn-char-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.fn-char-t{display:flex;flex-direction:column;gap:3px;padding:10px 8px 12px;text-align:center}
+.fn-char-t small{font-size:11.5px;letter-spacing:.08em;color:#bcd6d1}
+.fn-char-t b{font-family:"Gowun Batang",serif;font-size:18px;background:linear-gradient(100deg,#e0202f,#ffd0d4 45%,#ff3b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fn-char-t i{font-style:normal;font-size:12px;color:#d8d2c4}
 .fz{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.94);opacity:0;transition:opacity .3s}
 .fz[hidden]{display:none}
 .fz.on{opacity:1}
@@ -1027,6 +1042,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <p class="fn-cs">COMING SOON</p>
     <div class="fn-gal fn-gal-top"><figure class="fn-feat" style="--i:0"><img src="img/abyss-0.jpg?v=2" alt="" loading="lazy"></figure></div>
     <div class="fn-gal"><figure style="--i:1"><img src="img/abyss-1.jpg" alt="" loading="lazy"></figure><figure style="--i:2"><img src="img/abyss-2.jpg" alt="" loading="lazy"></figure><figure style="--i:3"><img src="img/abyss-3.jpg" alt="" loading="lazy"></figure><figure style="--i:4"><img src="img/abyss-4.jpg" alt="" loading="lazy"></figure><figure style="--i:5"><img src="img/abyss-5.jpg" alt="" loading="lazy"></figure><figure style="--i:6"><img src="img/abyss-6.jpg" alt="" loading="lazy"></figure><figure style="--i:7"><img src="img/abyss-7.jpg" alt="" loading="lazy"></figure><figure style="--i:8"><img src="img/abyss-8.jpg" alt="" loading="lazy"></figure><figure style="--i:9"><img src="img/abyss-9.jpg" alt="" loading="lazy"></figure><figure style="--i:10"><img src="img/abyss-10.jpg" alt="" loading="lazy"></figure></div>
+    <p class="fn-ch-h">세계의 이면을 본 자</p>
+    <div class="fn-chars" id="fnChars"></div>
     <button class="fn-x" id="finaleX" type="button">돌아가기</button>
     <p class="fn-credit">♪ <a href="https://youtu.be/XvnqRhT3I1c" target="_blank" rel="noopener">Paint It Black (feat. Fedor Vi) [Remix] – SayMaxWell</a></p>
   </div>
@@ -1632,10 +1649,11 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
-  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold, .c-red") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   const openLb = (b) => {
+    lb.classList.remove("lb-top");
     setFrame(b); lbBox.classList.remove("pic-wide"); fitDone = false;
     const name = b.dataset.name, m = (b.dataset.pos || b.dataset.epi) ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
@@ -1803,6 +1821,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     rosterEl.insertAdjacentHTML("beforeend", `<section class="rgroup" data-g="sins"><h3 class="rg-h"><svg class="ico ico-sevenstar" viewBox="0 0 24 24" aria-hidden="true">${ICONS.sevenstar}</svg>칠죄종 <small>${ms.length}인</small></h3><div class="rrows">${body}</div></section>`);
     chipsEl.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-g="sins" aria-pressed="false">칠죄종</button>`);
     const all = chipsEl.querySelector('.chip[data-g="all"] small'); if(all) all.textContent = rosterEl.querySelectorAll(".rcard").length;
+  })();
+  // ▼ 등장인물 탭 '기타' 그룹 + 세계의 이면 캐릭터 카드
+  const CASSANDRA = {name:"카산드라", pos:"학술자(學術者)", epi:"진실을 파헤치는 자", img:"img/cassandra-5.jpg", big:"img/cassandra-4.jpg|img/cassandra-3.jpg|img/cassandra-2.jpg|img/cassandra-1.jpg"};
+  const ETC = [CASSANDRA];
+  (() => {
+    const card = d => `<button class="rcard c-red" type="button" data-src="${esc(d.img)}" data-name="${esc(d.name)}" data-pos="${esc(d.pos)}" data-epi="${esc(d.epi)}" data-big="${esc(d.big)}"><span class="rimg"><img src="${esc(d.img)}" alt="" loading="lazy"></span><span class="rt"><span class="rpos">${esc(d.pos)}</span><span class="rname">${nameHtml(d.name)}</span><span class="repi">‘${esc(d.epi)}’</span></span></button>`;
+    rosterEl.insertAdjacentHTML("beforeend", `<section class="rgroup" data-g="etc"><h3 class="rg-h"><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true">${ICONS.star}</svg>기타 <small>${ETC.length}인</small></h3><div class="rrows"><div class="rgrid">${ETC.map(card).join("")}</div></div></section>`);
+    chipsEl.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-g="etc" aria-pressed="false">기타</button>`);
+    const all = chipsEl.querySelector('.chip[data-g="all"] small'); if(all) all.textContent = rosterEl.querySelectorAll(".rcard").length;
+    const fc = document.getElementById("fnChars");
+    if(fc) fc.innerHTML = ETC.map(d => `<button class="fn-char c-red" type="button" data-src="${esc(d.img)}" data-name="${esc(d.name)}" data-pos="${esc(d.pos)}" data-epi="${esc(d.epi)}" data-big="${esc(d.big)}"><span class="fn-char-img"><img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"></span><span class="fn-char-t"><small>${esc(d.pos)}</small><b>${esc(d.name)}</b><i>‘${esc(d.epi)}’</i></span></button>`).join("");
+    if(fc) fc.addEventListener("click", e => { const b = e.target.closest(".fn-char"); if(!b) return; openLb(b); lb.classList.add("lb-top"); });
   })();
   document.getElementById("sins").addEventListener("click", e => { const b = e.target.closest("button.sin"); if(!b) return; if(b.dataset.src) openLb(b); else openText(b, b.dataset.pos, b.dataset.name || "미공개", b.dataset.epi ? `‘${b.dataset.epi}’` : "", Array.isArray(SIN_BIO[b.dataset.sin]) ? SIN_BIO[b.dataset.sin].map(t => t.startsWith("> ") ? `<blockquote>“${esc(t.slice(2))}”</blockquote>` : `<p>${esc(t)}</p>`).join("") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
 
@@ -2033,7 +2063,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg", extra:"합작"},
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
-    {name:"카산드라", added:"2026-12-09", role:"", desc:"진실을 파헤치는 자", img:"img/cassandra-5.jpg", big:"img/cassandra-4.jpg|img/cassandra-3.jpg|img/cassandra-2.jpg|img/cassandra-1.jpg", gold:1},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"이름을 남기지 않은 강자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
     {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
@@ -2046,7 +2075,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2026-12-11", type:"설명", title:"카산드라", text:"카산드라의 이미지 5장과 설명이 새로 바뀌었어요.", img:"img/cassandra-5.jpg", go:'.up-card[data-name="카산드라"]', gold:1},
+    {date:"2026-12-11", type:"공개", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개되었어요. 등장인물 탭의 기타 칸과 세계의 이면에서 만날 수 있어요.", img:"img/cassandra-5.jpg", go:'.rcard[data-name="카산드라"]', gold:1},
     {date:"2026-12-11", type:"공개 예정", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이름을 남기지 않은 강자 칸에 공개 예정으로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
     {date:"2026-12-09", type:"비하인드", title:"마왕의 최후", text:"마족 대침공 당시, 오펠리아 하우스를 성당으로 착각한 마왕의 결말", img:"img/behind-demonking-cover.jpg", go:'.scard[data-story="demonking"]'},
     {date:"2026-12-09", type:"비하인드", title:"에스텔의 가짜 세계", text:"에스텔이 심심풀이로 빚어낸 기이한 세계, 개찬록(改纂錄)", img:"img/behind-gaechan-cover.jpg?v=2", go:'.scard[data-story="gaechan"]'},
@@ -2272,7 +2301,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     fe.addEventListener("click", musicIn); fx.addEventListener("click", musicOut);
     document.getElementById("finaleBack").addEventListener("click", () => fx.click());
-    addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden && document.getElementById("fz").hidden) musicOut(); });
+    addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden && document.getElementById("fz").hidden && lb.hidden) musicOut(); });
     fe.addEventListener("click", open); fx.addEventListener("click", close);
     const fz = document.getElementById("fz"), fzImg = document.getElementById("fzImg"), figs = [...fn.querySelectorAll(".fn-gal img")]; let fzi = 0;
     const fzShow = i => { fzi = (i + figs.length) % figs.length; fzImg.classList.remove("in"); fzImg.src = figs[fzi].src; requestAnimationFrame(() => requestAnimationFrame(() => fzImg.classList.add("in"))); };
@@ -2281,7 +2310,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     figs.forEach((im, i) => { im.closest("figure").addEventListener("click", () => fzOpen(i)); });
     fz.addEventListener("click", e => { if(e.target.closest(".fz-prev")) fzShow(fzi - 1); else if(e.target.closest(".fz-next")) fzShow(fzi + 1); else if(e.target !== fzImg) fzClose(); });
     let tx = null; fz.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true}); fz.addEventListener("touchend", e => { if(tx === null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d) > 50) fzShow(fzi + (d < 0 ? 1 : -1)); tx = null; });
-    addEventListener("keydown", e => { if(!fz.hidden){ if(e.key === "Escape") fzClose(); else if(e.key === "ArrowLeft") fzShow(fzi - 1); else if(e.key === "ArrowRight") fzShow(fzi + 1); return; } if(e.key === "Escape" && !fn.hidden) close(); });
+    addEventListener("keydown", e => { if(!fz.hidden){ if(e.key === "Escape") fzClose(); else if(e.key === "ArrowLeft") fzShow(fzi - 1); else if(e.key === "ArrowRight") fzShow(fzi + 1); return; } if(e.key === "Escape" && !fn.hidden && lb.hidden) close(); });
   })();
 </script>
 </body>
