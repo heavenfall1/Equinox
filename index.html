@@ -1656,6 +1656,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard, .c-green") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold, .c-red") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
+  // 팝업을 열 때마다 설명글을 맨 위부터 보이게 (이미지·설명 칸 스크롤 모두 초기화)
+  const lbTop = () => { const r = () => { lbBox.scrollTop = 0; lbBox.querySelectorAll(".lb-txt, .lb-bio").forEach(e => { e.scrollTop = 0; }); }; r(); requestAnimationFrame(r); };
   const openLb = (b) => {
     lb.classList.remove("lb-top");
     setFrame(b); lbBox.classList.remove("pic-wide"); fitDone = false;
@@ -1690,7 +1692,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     }, "") + (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "") : (b.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : "");
     { const pl = !b.dataset.soon && PLOT_OF[name]; if(pl) lbBio.insertAdjacentHTML("beforeend", `<a class="lb-plot" href="${esc(pl.url)}" target="_blank" rel="noopener"><span class="lb-plot-img"><img src="${esc(pl.img)}" alt="" loading="lazy"></span><span class="lb-plot-txt"><span class="lb-plot-k">✦ 플롯 보러 가기</span><span class="lb-plot-t">${esc(pl.title)}</span><span class="lb-plot-tags">${pl.tags.slice(0, 4).map(t => "#" + esc(t)).join(" ")}</span></span><span class="lb-plot-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`); }
     lbBox.classList.toggle("wide", !!(bio || sinB)); lbBox.classList.remove("noimg");
-    lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
+    lb.hidden = false; lbTop(); document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "미공개", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
@@ -1703,7 +1705,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     lbPos.textContent = (pos || "").replace(/\n/g, " "); lbName.textContent = name; lbEpi.textContent = epi;
     lbBio.innerHTML = html;
     lbBox.classList.remove("wide"); lbBox.classList.add("noimg");
-    lb.hidden = false; lbBox.scrollTop = 0; document.documentElement.classList.add("locked-lb");
+    lb.hidden = false; lbTop(); document.documentElement.classList.add("locked-lb");
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
