@@ -1010,6 +1010,16 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
+    <article class="story" data-sid="eyes" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-eyes-cover.jpg" alt="서로 반대쪽을 바라보는 두 금발의 인물" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">너에게 물들어 가다</h3>
+      <div class="story-body">
+        <p><span class="ph">이브는 본래 태어날 때부터</span> <span class="ph"><span class="story-q">금안</span>을 지니고 있었다.</span></p>
+        <p><span class="ph">그녀의 눈동자가 점차 <span class="story-q">적안</span>으로 바뀐 까닭은</span> <span class="ph">원래 있어야 할 세계가 아닌</span> <span class="ph">다른 세계에 머무르며,</span> <span class="ph">가장 가까이 있던 <span class="story-q">레이스에게 물들어 갔기 때문</span>이다.</span></p>
+        <p><span class="ph">그렇게 금빛을 잃고</span> <span class="ph">붉은빛을 띠게 되었다.</span></p>
+      </div>
+    </article>
     <article class="story" data-sid="eveacademy" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-eveacademy-cover.jpg?v=2" alt="원소 마법을 다루는 이브와 아스텔리아 아카데미 전경" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
@@ -1207,6 +1217,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="eyes" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-eyes-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">너에게 물들어 가다</span><span class="scard-more">이야기 보기</span></span>
+      </button>
       <button class="scard" type="button" data-story="eveacademy" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-eveacademy-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">이브와 아스텔리아 아카데미</span><span class="scard-more">이야기 보기</span></span>
@@ -2102,6 +2116,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-13", type:"비하인드", title:"너에게 물들어 가다", text:"금안을 지니고 태어난 이브의 눈동자가 붉게 물든 까닭", img:"img/behind-eyes-cover.jpg", go:'.scard[data-story="eyes"]'},
     {date:"2026-12-13", type:"플롯", title:"이브 · 가장 먼 곳에서 완성되는 붉은 고리", text:"이브와 레이스의 공동 제작 플롯이 공개되었어요.", img:"img/plot-eve.jpg", go:"plot:가장 먼 곳에서 완성되는 붉은 고리"},
     {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg?v=2", go:'.scard[data-story="eveacademy"]'},
     {date:"2026-12-13", type:"공개", title:"이브", text:"'신의 선택을 거부한 자' 이브가 공개되었어요. 설명도 새로 바뀌었어요.", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
