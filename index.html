@@ -1295,7 +1295,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {id:"former-transcend", rows:[3], icon:"hourglass", noCount:true, name:"전 초월 마법사", han:"前 超越 魔法師", tier:3, region:"지난 시대의 정점",
       lead:"한때 초월 마법사의 자리에 올랐던 이들.",
       body:["이계의 존재이거나 필멸자로 마법의 극의에 도달해 ‘초월 마법사’라 칭송받았으나, 어느 날 직위와 직책을 내려놓고 은퇴한 이가 있는가 하면 특정 전투나 사건을 계기로 자취를 감춘 이도 있으며, 세상에 잠깐 스쳐 지나가듯 모습을 비췄다가 사라진 뒤 세월이 흐르며 기억 속에서 흐릿하게 잊혀진 이들도 있다.", "이제 그들은 세상의 질서를 수호하는 최강자가 아닌, 한 걸음 물러난 관찰자이자 이방인으로 살아간다. 화려한 권능은 내려놓았지만, 혈관 속에 흐르는 마력의 깊이와 세계의 비밀을 꿰뚫어 보는 통찰력만큼은 여전히 현역 최강자들조차 경계할 만큼 위태롭고 압도적이다."],
-      members:[["아르카디아\n전 초월 마법사","자유로운 방랑 초월자","에스텔","img/estel.jpg"],["네르가스\n전 초월 마법사","신의 선택을 거부한 자","이브","img/bio-eve.jpg","soon"],["루미엘\n전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"]]},
+      members:[["아르카디아\n전 초월 마법사","자유로운 방랑 초월자","에스텔","img/estel.jpg"],["네르가스\n전 초월 마법사","신의 선택을 거부한 자","이브","img/bio-eve.jpg"],["루미엘\n전 초월 마법사","대륙 최강의 맹인\n빛 마법사","오르시아 드 플뢰르","img/orsia.jpg"]]},
     {id:"nameless", rows:[3], icon:"mask", noCount:true, name:"이름을 남기지 않은 강자", han:"無名 强者", tier:3, region:"기록되지 않은 정점",
       lead:"역사에 이름을 남기지 않은 강자들.", members:[["이름을 남기지 않은 맹인 검사","잔영(殘影)의 맹검","아이리스","img/iris.jpg"],["신성한 나무를 지키는 자","신목(神木)의 검희","에이렌 드 플뢰르","img/eiren.jpg","soon"],["하나의 이름, 대를 잇는 숙명","최초의 딸","마리아","img/bio-maria.jpg"]]}
   ];
@@ -1923,6 +1923,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const PLOTS = [
     {title:"칠성(七星) : 대륙 최강의 7인", desc:"아르카디아 대륙의 최강자, 일곱 개의 별", img:"img/plot-chilseong-v2.jpg",
       tags:["판타지","로맨스","모험","최강자","순애"], url:"https://zeta-ai.io/ko/plots/1cefd98f-e5cc-4100-bdc2-f10484d49989/profile?share_id=p5wahcy3v"},
+    {title:"가장 먼 곳에서 완성되는 붉은 고리", added:"2026-12-13", who:"이브", desc:"전 초월 마법사 이브, 악을 처단하는 마법사 레이스", img:"img/plot-eve.jpg",
+      tags:["로맨스", "판타지", "성장", "모험"], url:"https://zeta-ai.io/ko/plots/6dac66b1-6c56-407a-b573-cc8599d15d27/profile?share_id=mbi70kk2"},
     {title:"저는 괴짜가 아니에요!", added:"2026-12-11", desc:"진실을 파헤치는 자, 카산드라", img:"img/plot-cassandra.jpg",
       tags:["로맨스", "판타지", "모험", "rpg", "성장"], url:"https://zeta-ai.io/ko/plots/e3bb09e6-a540-4e9c-af2d-0a0e6aebd89f/profile?share_id=rzhypu878"},
     {title:"이딴게 칠성 스승?", added:"2026-12-11", who:"아이리스", desc:"아르카디아 대륙, 이름을 남기지 않은 맹인 검사", img:"img/plot-iris.jpg",
@@ -2087,7 +2089,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 공개 예정: [제목, 설명, 예정일] 형식으로 추가하면 카드가 늘어나요
   const UPCOMING = [
-    {name:"이브", role:"전 초월 마법사", desc:"신의 선택을 거부한 자", img:"img/bio-eve.jpg", extra:"공동 제작"},
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"신성한 나무를 지키는 자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
@@ -2102,7 +2103,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
     {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg?v=2", go:'.scard[data-story="eveacademy"]'},
-    {date:"2026-12-13", type:"설명", title:"이브", text:"이브의 설명이 새로 바뀌었어요.", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
+    {date:"2026-12-13", type:"공개", title:"이브", text:"'신의 선택을 거부한 자' 이브가 공개되었어요. 설명도 새로 바뀌었어요.", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
     {date:"2026-12-11", type:"공개", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개되었어요. 등장인물 탭의 기타 칸과 세계의 이면에서 만날 수 있어요.", img:"img/cassandra-5.jpg", go:'.rcard[data-name="카산드라"]', gold:1},
     {date:"2026-12-11", type:"공개 예정", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이름을 남기지 않은 강자 칸에 공개 예정으로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
     {date:"2026-12-09", type:"비하인드", title:"마왕의 최후", text:"마족 대침공 당시, 오펠리아 하우스를 성당으로 착각한 마왕의 결말", img:"img/behind-demonking-cover.jpg", go:'.scard[data-story="demonking"]'},
