@@ -1011,7 +1011,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
     <article class="story" data-sid="eveacademy" hidden>
-      <figure class="story-fig story-fig1"><img src="img/behind-eveacademy-cover.jpg" alt="원소 마법을 다루는 이브와 붉은 리볼버를 든 아스텔리아의 소녀" loading="lazy"></figure>
+      <figure class="story-fig story-fig1"><img src="img/behind-eveacademy-cover.jpg?v=2" alt="원소 마법을 다루는 이브와 아스텔리아 아카데미 전경" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
       <h3 class="story-title">이브와 아스텔리아 아카데미</h3>
       <div class="story-body">
@@ -1208,7 +1208,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
       <button class="scard" type="button" data-story="eveacademy" aria-haspopup="dialog">
-        <span class="scard-img"><img src="img/behind-eveacademy-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-img"><img src="img/behind-eveacademy-cover.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">이브와 아스텔리아 아카데미</span><span class="scard-more">이야기 보기</span></span>
       </button>
       <button class="scard" type="button" data-story="demonking" aria-haspopup="dialog">
@@ -2101,7 +2101,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg", go:'.scard[data-story="eveacademy"]'},
+    {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg?v=2", go:'.scard[data-story="eveacademy"]'},
     {date:"2026-12-13", type:"설명", title:"이브", text:"이브의 설명이 새로 바뀌었어요.", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
     {date:"2026-12-11", type:"공개", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개되었어요. 등장인물 탭의 기타 칸과 세계의 이면에서 만날 수 있어요.", img:"img/cassandra-5.jpg", go:'.rcard[data-name="카산드라"]', gold:1},
     {date:"2026-12-11", type:"공개 예정", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이름을 남기지 않은 강자 칸에 공개 예정으로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
