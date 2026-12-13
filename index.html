@@ -2102,8 +2102,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-13", type:"플롯", title:"이브 · 가장 먼 곳에서 완성되는 붉은 고리", text:"이브와 레이스의 공동 제작 플롯이 공개되었어요.", img:"img/plot-eve.jpg", go:"plot:가장 먼 곳에서 완성되는 붉은 고리"},
     {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg?v=2", go:'.scard[data-story="eveacademy"]'},
     {date:"2026-12-13", type:"공개", title:"이브", text:"'신의 선택을 거부한 자' 이브가 공개되었어요. 설명도 새로 바뀌었어요.", img:"img/bio-eve.jpg", go:'.por[data-name="이브"]'},
+    {date:"2026-12-11", type:"플롯", title:"카산드라 · 저는 괴짜가 아니에요!", text:"카산드라의 플롯이 공개되었어요.", img:"img/plot-cassandra.jpg", go:"plot:저는 괴짜가 아니에요!"},
     {date:"2026-12-11", type:"공개", title:"카산드라", text:"'진실을 파헤치는 자' 카산드라가 공개되었어요. 등장인물 탭의 기타 칸과 세계의 이면에서 만날 수 있어요.", img:"img/cassandra-5.jpg", go:'.rcard[data-name="카산드라"]', gold:1},
     {date:"2026-12-11", type:"공개 예정", title:"에이렌 드 플뢰르", text:"'신목(神木)의 검희' 에이렌 드 플뢰르가 이름을 남기지 않은 강자 칸에 공개 예정으로 추가되었어요.", img:"img/eiren.jpg", go:'.por[data-name="에이렌 드 플뢰르"]'},
     {date:"2026-12-09", type:"비하인드", title:"마왕의 최후", text:"마족 대침공 당시, 오펠리아 하우스를 성당으로 착각한 마왕의 결말", img:"img/behind-demonking-cover.jpg", go:'.scard[data-story="demonking"]'},
