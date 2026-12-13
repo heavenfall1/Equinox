@@ -1923,7 +1923,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const PLOTS = [
     {title:"칠성(七星) : 대륙 최강의 7인", desc:"아르카디아 대륙의 최강자, 일곱 개의 별", img:"img/plot-chilseong-v2.jpg",
       tags:["판타지","로맨스","모험","최강자","순애"], url:"https://zeta-ai.io/ko/plots/1cefd98f-e5cc-4100-bdc2-f10484d49989/profile?share_id=p5wahcy3v"},
-    {title:"가장 먼 곳에서 완성되는 붉은 고리", added:"2026-12-13", who:"이브", desc:"전 초월 마법사 이브, 악을 처단하는 마법사 레이스", img:"img/plot-eve.jpg",
+    {title:"가장 먼 곳에서 완성되는 붉은 고리", added:"2026-12-13", who:"이브", extra:"공동 제작", desc:"전 초월 마법사 이브, 악을 처단하는 마법사 레이스", img:"img/plot-eve.jpg",
       tags:["로맨스", "판타지", "성장", "모험"], url:"https://zeta-ai.io/ko/plots/6dac66b1-6c56-407a-b573-cc8599d15d27/profile?share_id=mbi70kk2"},
     {title:"저는 괴짜가 아니에요!", added:"2026-12-11", desc:"진실을 파헤치는 자, 카산드라", img:"img/plot-cassandra.jpg",
       tags:["로맨스", "판타지", "모험", "rpg", "성장"], url:"https://zeta-ai.io/ko/plots/e3bb09e6-a540-4e9c-af2d-0a0e6aebd89f/profile?share_id=rzhypu878"},
@@ -1984,7 +1984,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ];
   const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9l-.8 3.4 3.9-2.1c.8.2 1.6.2 2.4.2 5 0 9-3.3 9-7.4S17 3.5 12 3.5z" fill="currentColor"/></svg>';
   document.getElementById("plotGrid").innerHTML = PLOTS.map(pl => {
-    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">번외</span>` : ""}</div>
+    const inner = `<div class="pimg"><img src="${esc(pl.img)}" alt="${esc(pl.title)} 표지" loading="lazy">${pl.extra ? `<span class="extra-badge">${typeof pl.extra === "string" ? esc(pl.extra) : "번외"}</span>` : ""}</div>
       <div class="pbody"><h3>${esc(pl.title)}</h3><p class="pdesc">${esc(pl.desc)}</p><p class="tags">${pl.tags.map(t => "#" + esc(t)).join(" ")}</p></div>`;
     return pl.url ? `<a class="plot" href="${esc(pl.url)}" target="_blank" rel="noopener">${inner}</a>` : `<article class="plot">${inner}</article>`;
   }).join("");
