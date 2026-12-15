@@ -2371,7 +2371,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     // ▼ 캐릭터 전용 노래: 특정 캐릭터 카드를 누르면 그 팝업이 열려 있는 동안만 그 캐릭터의 노래가 나와요
     const ctBox = document.querySelector("#lb .lb-box");
     const THEMES = [
-      { match: b => b && b.closest && b.closest("#leadCard"), id: "RwiKfBPSiAM", start: 102, label: "칠죄종 총수 테마" }
+      { match: b => b && b.closest && b.closest("#leadCard"), id: "RwiKfBPSiAM", start: 103, label: "칠죄종 총수 테마" }
     ];
     let ct = null, ctReady = false, ctOn = null, ctBgm = false, ctFade = 0, ctMuted = false, ctTimer = 0;
     const ctVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.4);
