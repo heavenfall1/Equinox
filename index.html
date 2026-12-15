@@ -776,8 +776,6 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .card.c-green,.rcard.c-green,.up-card.c-green{position:relative;border-color:transparent !important;border-width:0 !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
 .card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:saturate(1.15) brightness(1.1)}
 @media(prefers-reduced-motion:no-preference){.card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{animation:rbSpin 6s linear infinite}}
-.lb-theme{display:block;margin:22px auto 4px;width:max-content;max-width:100%;font-size:10.5px;letter-spacing:.03em;color:rgba(216,210,196,.38);text-decoration:none;text-align:center}
-.lb-theme:hover{color:rgba(216,210,196,.75)}
 /* ▼ 번역 (구글 번역 연결) */
 /* 번역 화면: 한국어용 줄바꿈 규칙(어절 단위·덩어리 고정)을 풀어서 글이 화면 밖으로 튀어나가지 않게 */
 html:is(.tr-en,.tr-ja) .ph:not(.tab .ph){display:inline !important;white-space:normal !important}
@@ -1098,7 +1096,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <button class="fz-x" type="button" aria-label="닫기">×</button>
   </div>
 </div>
-<div id="ytChar" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none"></div>
 <div id="ytAbyss" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none"></div>
 <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <div class="signin" id="sig" role="button" tabindex="0" aria-label="화면을 터치하면 입장합니다"><div class="sig-w"><canvas id="sigCv"></canvas></div><p class="sig-hint">화면을 터치하세요</p></div>
@@ -1713,7 +1710,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const lbTop = () => { const r = () => { lbBox.scrollTop = 0; lbBox.querySelectorAll(".lb-txt, .lb-bio").forEach(e => { e.scrollTop = 0; }); }; r(); requestAnimationFrame(r); };
   const openLb = (b) => {
     lb.classList.remove("lb-top");
-    if(window.charTheme) window.charTheme(b);
     setFrame(b); lbBox.classList.remove("pic-wide"); fitDone = false;
     const name = b.dataset.name, m = (b.dataset.pos || b.dataset.epi) ? {pos: b.dataset.pos, epi: b.dataset.epi} : (MEMBER[name] || {}), sb0 = b.dataset.sin ? SIN_BIO[b.dataset.sin] : null, sinB = Array.isArray(sb0) ? null : sb0, bio = b.dataset.sin ? (Array.isArray(sb0) ? sb0 : null) : BIO[name];
     lbFrom = b;
@@ -2368,62 +2364,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       return true;
     };
     fe.addEventListener("click", musicIn); fx.addEventListener("click", musicOut);
-    // ▼ 캐릭터 전용 노래: 특정 캐릭터 카드를 누르면 그 팝업이 열려 있는 동안만 그 캐릭터의 노래가 나와요
-    const ctBox = document.querySelector("#lb .lb-box");
-    const THEMES = [
-      { match: b => b && b.closest && b.closest("#leadCard"), id: "RwiKfBPSiAM", start: 103, title: "Break", artist: "L-79" } // 곡 제목·아티스트를 넣으면 팝업 설명 맨 아래에 작게 표시돼요
-    ];
-    let ct = null, ctReady = false, ctOn = null, ctBgm = false, ctFade = 0, ctMuted = false, ctTimer = 0;
-    const ctVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.4);
-    const ctRamp = (to, ms, after) => { if(!ct || !ctReady) return; cancelAnimationFrame(ctFade); const from = ct.getVolume ? ct.getVolume() : 0, t0 = performance.now();
-      const step = t => { const k = Math.min(1, (t - t0) / ms); try { ct.setVolume(Math.round(from + (to - from) * k)); } catch(_){} if(k >= 1){ if(after) after(); return; } ctFade = requestAnimationFrame(step); }; ctFade = requestAnimationFrame(step); };
-    const ctPlay = () => { if(!ctOn || !ct || !ctReady) return; clearTimeout(ctTimer); ctTimer = setTimeout(() => { if(!ctOn) return;
-      try { ct.mute(); ct.setVolume(0); ct.loadVideoById({ videoId: ctOn.id, startSeconds: ctOn.start }); } catch(_){}
-      setTimeout(() => { if(!ctOn) return; try { ct.unMute(); } catch(_){} ctRamp(ctVol(), 1800); }, 500); }, 700); };
-    const ctMake = () => { if(ct) return; const mk = () => { if(ct) return; try {
-      ct = new YT.Player("ytChar", { width: 200, height: 120, playerVars: { controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
-        events: { onReady: () => { ctReady = true; if(ctOn) ctPlay(); },
-                  onStateChange: e => { if(e.data === 0 && ctOn){ try { ct.seekTo(ctOn.start, true); ct.playVideo(); } catch(_){} } } } });
-    } catch(_){} };
-      if(window.YT && window.YT.Player) return mk();
-      const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); mk(); };
-      if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc); }
-    };
-    const ctCredit = th => { ctBox.querySelectorAll(".lb-theme").forEach(e => e.remove()); if(!th || !th.title) return;
-      // 설명글이 다 채워진 뒤 맨 아래에 붙여요
-      setTimeout(() => { if(ctOn !== th && ctOn) return; const box = ctBox.querySelector(".lb-txt") || ctBox; box.querySelectorAll(".lb-theme").forEach(e => e.remove());
-        box.insertAdjacentHTML("beforeend", `<a class="lb-theme notranslate" href="https://youtu.be/${th.id}?t=${th.start}" target="_blank" rel="noopener">♪ ${th.title}${th.artist ? " – " + th.artist : ""}</a>`); }, 0); };
-    window.charTheme = b => {
-      const th = THEMES.find(t => t.match(b)) || null;
-      if(th === ctOn) return;
-      if(ctOn) ctStop(false);
-      ctCredit(th); if(!th) return;
-      if(window.EQM && window.EQM.off()) return; // 음악을 꺼 둔 상태면 노래도 안 틀어요
-      ctOn = th; ctMuted = false; if(window.EQM) window.EQM.busy = true;
-      ctBgm = window.EQM ? window.EQM.fadeOut(900) : false;
-      if(ctReady) ctPlay(); else ctMake();
-    };
-    const ctStop = (bgmBack = true) => {
-      const was = ctOn; ctOn = null; clearTimeout(ctTimer); ctCredit(null);
-      if(window.EQM) window.EQM.busy = false;
-      if(was && ct && ctReady) ctRamp(0, 900, () => { try { ct.pauseVideo(); } catch(_){} });
-      if(ctMuted && window.EQM) window.EQM.setBtn(false);
-      if(bgmBack && ctBgm && window.EQM && !ctMuted) setTimeout(() => window.EQM.fadeIn(1800), 700);
-      ctBgm = false; ctMuted = false;
-    };
-    new MutationObserver(() => { if(lb.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
-    const prevToggle = window.EQM && window.EQM.onToggle;
-    if(window.EQM) window.EQM.onToggle = () => {
-      if(!lb.hidden && (ctOn || ctMuted)){
-        if(ctOn && !ctMuted){ ctMuted = true; ctRamp(0, 400, () => { try { ct.pauseVideo(); } catch(_){} }); window.EQM.setBtn(false); }
-        else { ctMuted = false; try { ct.playVideo(); } catch(_){} ctRamp(ctVol(), 600); window.EQM.setBtn(true); }
-        return true;
-      }
-      return prevToggle ? prevToggle() : false;
-    };
-    const prevVol = window.EQM && window.EQM.onVol;
-    if(window.EQM) window.EQM.onVol = v => { if(prevVol) prevVol(v); if(ctOn && !ctMuted && ct && ctReady) try { ct.setVolume(ctVol()); } catch(_){} };
-    setTimeout(ctMake, 2500);
     document.getElementById("finaleBack").addEventListener("click", () => fx.click());
     addEventListener("keydown", e => { if(e.key === "Escape" && !fn.hidden && document.getElementById("fz").hidden && lb.hidden) musicOut(); });
     fe.addEventListener("click", open); fx.addEventListener("click", close);
