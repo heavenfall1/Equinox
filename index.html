@@ -776,8 +776,8 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .card.c-green,.rcard.c-green,.up-card.c-green{position:relative;border-color:transparent !important;border-width:0 !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
 .card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:saturate(1.15) brightness(1.1)}
 @media(prefers-reduced-motion:no-preference){.card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{animation:rbSpin 6s linear infinite}}
-.lb-theme{position:absolute;left:12px;top:12px;z-index:6;display:inline-block;width:max-content;max-width:calc(100% - 90px);padding:6px 12px;border-radius:999px;background:rgba(10,9,14,.78);border:1px solid rgba(255,80,90,.45);color:#ffd0d4;font-size:12px;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(4px)}
-.lb-theme:hover{color:#fff;border-color:#ff3b4a}
+.lb-theme{display:block;margin:22px auto 4px;width:max-content;max-width:100%;font-size:10.5px;letter-spacing:.03em;color:rgba(216,210,196,.38);text-decoration:none;text-align:center}
+.lb-theme:hover{color:rgba(216,210,196,.75)}
 /* ▼ 번역 (구글 번역 연결) */
 /* 번역 화면: 한국어용 줄바꿈 규칙(어절 단위·덩어리 고정)을 풀어서 글이 화면 밖으로 튀어나가지 않게 */
 html:is(.tr-en,.tr-ja) .ph:not(.tab .ph){display:inline !important;white-space:normal !important}
@@ -2371,7 +2371,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     // ▼ 캐릭터 전용 노래: 특정 캐릭터 카드를 누르면 그 팝업이 열려 있는 동안만 그 캐릭터의 노래가 나와요
     const ctBox = document.querySelector("#lb .lb-box");
     const THEMES = [
-      { match: b => b && b.closest && b.closest("#leadCard"), id: "RwiKfBPSiAM", start: 103, label: "칠죄종 총수 테마" }
+      { match: b => b && b.closest && b.closest("#leadCard"), id: "RwiKfBPSiAM", start: 103, title: "", artist: "" } // 곡 제목·아티스트를 넣으면 팝업 설명 맨 아래에 작게 표시돼요
     ];
     let ct = null, ctReady = false, ctOn = null, ctBgm = false, ctFade = 0, ctMuted = false, ctTimer = 0;
     const ctVol = () => Math.round(((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.3 * 100 * 0.4);
@@ -2389,8 +2389,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); mk(); };
       if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc); }
     };
-    const ctCredit = th => { ctBox.querySelector(".lb-theme")?.remove(); if(!th) return;
-      ctBox.insertAdjacentHTML("beforeend", `<a class="lb-theme" href="https://youtu.be/${th.id}?t=${th.start}" target="_blank" rel="noopener">♪ ${th.label}</a>`); };
+    const ctCredit = th => { ctBox.querySelectorAll(".lb-theme").forEach(e => e.remove()); if(!th || !th.title) return;
+      // 설명글이 다 채워진 뒤 맨 아래에 붙여요
+      setTimeout(() => { if(ctOn !== th && ctOn) return; const box = ctBox.querySelector(".lb-txt") || ctBox; box.querySelectorAll(".lb-theme").forEach(e => e.remove());
+        box.insertAdjacentHTML("beforeend", `<a class="lb-theme notranslate" href="https://youtu.be/${th.id}?t=${th.start}" target="_blank" rel="noopener">♪ ${th.title}${th.artist ? " – " + th.artist : ""}</a>`); }, 0); };
     window.charTheme = b => {
       const th = THEMES.find(t => t.match(b)) || null;
       if(th === ctOn) return;
