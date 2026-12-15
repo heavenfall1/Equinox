@@ -2391,8 +2391,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // inline: 문장 속 단어만 바꿔 두고 문장은 통째로 번역 → 번역된 뒤 post 규칙으로 표기를 고정 (문장이 끊기면 구글이 "He is…"처럼 주어를 지어내서)
   // keep: 그 단어만 번역 금지로 감싸 원문 그대로 둠
   const GLOSS = {
-    en: { inline: [["루타비스", "Rootabyss"]], post: [[/rootabyss/gi, "ROOTABYSS"]] },
-    ja: { keep: [["이쿼녹스", "이쿼녹스"]] }
+    en: { inline: [["루타비스", "Rootabyss"]], post: [[/rootabyss/gi, "ROOTABYSS"]] }
   };
   let glossObs = null;
   const glossify = l => {
