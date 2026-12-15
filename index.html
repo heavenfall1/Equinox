@@ -777,6 +777,8 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:saturate(1.15) brightness(1.1)}
 @media(prefers-reduced-motion:no-preference){.card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{animation:rbSpin 6s linear infinite}}
 /* ▼ 번역 (구글 번역 연결) */
+/* 영어 번역 시 제목·라벨 첫 글자 대문자 (worldview → Worldview) */
+html.tr-en :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,button,label,summary,.tk,.rg-h,.scard-k,.scard-n,.scard-more,.rpos,.rname,.repi,.pdesc,.tags,.up-badge,.extra-badge,.upd-type,.upd-title,.upd-text,.lb-pos,.lb-epi,.pos,.title,.card h3,.snav-tip,.world-sub,.world-h)::first-letter{text-transform:uppercase}
 .langbar{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:32;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(232,220,181,.3);backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .langbar svg{width:16px;height:16px;margin:0 4px 0 6px;color:#e8dcb5;opacity:.8;flex-shrink:0}
 .langbar button{appearance:none;border:0;background:transparent;color:#d8d2c4;font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
@@ -2399,12 +2401,14 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     glossObs = new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(x => { if(x.nodeType === 3 || x.nodeType === 1) fix(x.nodeType === 3 ? x.parentNode || document.body : x); }); if(m.type === "characterData" && m.target.parentNode) fix(m.target.parentNode); }));
     glossObs.observe(document.body, {childList:true, subtree:true, characterData:true});
   };
-  mark(getLang()); glossify(getLang());
+  const flag = l => { document.documentElement.classList.remove("tr-en", "tr-ja"); if(l !== "ko") document.documentElement.classList.add("tr-" + l); };
+  mark(getLang()); glossify(getLang()); flag(getLang());
   const apply = l => {
     if(l === "ko"){ setCookie(""); mark("ko"); location.reload(); return; }
     setCookie("/ko/" + l); mark(l);
     if(glossObs && !GLOSS[l]){ location.reload(); return; }
     glossify(l);
+    flag(l);
     const combo = document.querySelector(".goog-te-combo");
     if(combo){ combo.value = l; combo.dispatchEvent(new Event("change")); }
     else location.reload();
