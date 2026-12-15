@@ -2416,7 +2416,23 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     glossObs = new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(x => { if(x.nodeType === 3 || x.nodeType === 1) fix(x.nodeType === 3 ? x.parentNode || document.body : x); }); if(m.type === "characterData" && m.target.parentNode) fix(m.target.parentNode); }));
     glossObs.observe(document.body, {childList:true, subtree:true, characterData:true});
   };
-  const flag = l => { document.documentElement.classList.remove("tr-en", "tr-ja"); if(l !== "ko") document.documentElement.classList.add("tr-" + l); };
+  // 번역할 때 탭 이름은 짧게 정해 둔 표기로 바꿔요 (기계 번역이 길게 늘어나 옆 탭을 밀어내지 않게)
+  const TABS_TR = {
+    en: {world:"World", characters:"Characters", behind:["Behind &", "Upcoming"], plots:"Plots", updates:"Updates"},
+    ja: {world:"世界観", characters:"登場人物", behind:["裏話 &", "公開予定"], plots:"プロット", updates:"更新情報"}
+  };
+  const tabLabels = l => {
+    const map = TABS_TR[l]; if(!map) return;
+    document.querySelectorAll(".tab[data-tab]").forEach(t => {
+      const v = map[t.dataset.tab], tk = t.querySelector(".tk"); if(!v || !tk) return;
+      const dot = tk.querySelector(".tab-new");
+      tk.classList.add("notranslate");
+      tk.innerHTML = Array.isArray(v) ? v.map(x => `<span class="ph">${x.replace("&", "&amp;")}</span>`).join(" ") : v;
+      if(dot) tk.appendChild(dot);
+    });
+    dispatchEvent(new Event("resize"));
+  };
+  const flag = l => { document.documentElement.classList.remove("tr-en", "tr-ja"); if(l !== "ko") document.documentElement.classList.add("tr-" + l); tabLabels(l); };
   mark(getLang()); glossify(getLang()); flag(getLang());
   // 휴대폰에서 아래로 내리면 번역 버튼을 숨겨서 위에 붙는 카테고리 탭을 가리지 않게 (맨 위로 올리면 다시 나타남)
   const away = () => document.documentElement.classList.toggle("lang-away", scrollY > 60);
