@@ -2388,7 +2388,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     if(parts.length > 1){ document.cookie = val + "; domain=" + host; document.cookie = val + "; domain=." + parts.slice(-2).join("."); }
   };
   // 번역 용어집: 번역 전에 원문 단어를 정해진 표기로 바꿔 둬요 (기계 번역이 이름을 엉뚱하게 바꾸지 않게)
-  const GLOSS = { en: [["루타비스", "Rootabyss"]], ja: [["이쿼녹스", "이쿼녹스"]] };
+  const GLOSS = { en: [["루타비스", "ROOTABYSS"]], ja: [["이쿼녹스", "이쿼녹스"]] };
   let glossObs = null;
   const glossify = l => {
     const list = GLOSS[l]; if(!list) return;
@@ -2398,7 +2398,15 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       while((n = w.nextNode())){ if(list.some(([a]) => n.nodeValue.includes(a)) && !(n.parentNode && n.parentNode.closest && n.parentNode.closest("script,style,.gloss"))) hits.push(n); }
       hits.forEach(node => {
         const re = new RegExp(list.map(([a]) => a).join("|"), "g"), t = node.nodeValue, frag = document.createDocumentFragment(); let last = 0, m;
-        while((m = re.exec(t))){ if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index))); const sp = document.createElement("span"); sp.className = "gloss notranslate"; sp.textContent = list.find(([a]) => a === m[0])[1]; frag.appendChild(sp); last = m.index + m[0].length; }
+        // 앞뒤 띄어쓰기는 번역 금지 칸 안으로 옮겨요 (구글이 띄어쓰기를 지워서 "GodRootabyss"처럼 붙는 것 방지)
+        while((m = re.exec(t))){
+          let st = m.index, en = m.index + m[0].length;
+          const sp1 = l === "en", pre = sp1 && /\s$/.test(t.slice(last, st)) ? " " : "", post = sp1 && /^[\s가-힣]/.test(t.slice(en)) ? " " : "";
+          if(pre) st -= 1;
+          if(st > last) frag.appendChild(document.createTextNode(t.slice(last, st)));
+          const sp = document.createElement("span"); sp.className = "gloss notranslate"; sp.textContent = pre + list.find(([a]) => a === m[0])[1] + post; frag.appendChild(sp);
+          last = en + (sp1 && /^\s/.test(t.slice(en)) ? 1 : 0); re.lastIndex = last;
+        }
         if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
         node.parentNode.replaceChild(frag, node);
       });
