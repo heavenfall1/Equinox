@@ -2385,10 +2385,26 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.cookie = val;
     if(parts.length > 1){ document.cookie = val + "; domain=" + host; document.cookie = val + "; domain=." + parts.slice(-2).join("."); }
   };
-  mark(getLang());
+  // 번역 용어집: 번역 전에 원문 단어를 정해진 표기로 바꿔 둬요 (기계 번역이 이름을 엉뚱하게 바꾸지 않게)
+  const GLOSS = { en: [["루타비스", "Rootabyss"]] };
+  let glossObs = null;
+  const glossify = l => {
+    const list = GLOSS[l]; if(!list) return;
+    const fix = root => {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while((n = w.nextNode())){ let t = n.nodeValue, c = t; list.forEach(([a, b]) => { if(c.includes(a)) c = c.split(a).join(b); }); if(c !== t) n.nodeValue = c; }
+    };
+    fix(document.body);
+    if(glossObs) return;
+    glossObs = new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(x => { if(x.nodeType === 3 || x.nodeType === 1) fix(x.nodeType === 3 ? x.parentNode || document.body : x); }); if(m.type === "characterData" && m.target.parentNode) fix(m.target.parentNode); }));
+    glossObs.observe(document.body, {childList:true, subtree:true, characterData:true});
+  };
+  mark(getLang()); glossify(getLang());
   const apply = l => {
     if(l === "ko"){ setCookie(""); mark("ko"); location.reload(); return; }
     setCookie("/ko/" + l); mark(l);
+    if(glossObs && !GLOSS[l]){ location.reload(); return; }
+    glossify(l);
     const combo = document.querySelector(".goog-te-combo");
     if(combo){ combo.value = l; combo.dispatchEvent(new Event("change")); }
     else location.reload();
