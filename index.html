@@ -785,7 +785,7 @@ html.tr-en :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,button,label,summar
 .langbar button:hover{color:#fff}
 .langbar button[aria-pressed="true"]{background:#e8dcb5;color:#14121b;font-weight:600}
 html.sucking .langbar{opacity:0;transition:opacity 1.2s}
-@media(max-width:640px){.langbar{bottom:auto;top:max(12px,env(safe-area-inset-top));padding:3px}.langbar button{padding:5px 8px;font-size:12px}.langbar svg{display:none}}
+@media(max-width:640px){.langbar{bottom:auto;top:max(12px,env(safe-area-inset-top));padding:3px;transition:opacity .3s,visibility .3s}html.lang-away .langbar{opacity:0;visibility:hidden;pointer-events:none}.langbar button{padding:5px 8px;font-size:12px}.langbar svg{display:none}}
 #google_translate_element,.goog-te-banner-frame,iframe.skiptranslate,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none !important}
 body{top:0 !important}
 font[style]{background:none !important;box-shadow:none !important}
@@ -2418,6 +2418,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   const flag = l => { document.documentElement.classList.remove("tr-en", "tr-ja"); if(l !== "ko") document.documentElement.classList.add("tr-" + l); };
   mark(getLang()); glossify(getLang()); flag(getLang());
+  // 휴대폰에서 아래로 내리면 번역 버튼을 숨겨서 위에 붙는 카테고리 탭을 가리지 않게 (맨 위로 올리면 다시 나타남)
+  const away = () => document.documentElement.classList.toggle("lang-away", scrollY > 60);
+  addEventListener("scroll", away, {passive:true}); away();
   const apply = l => {
     if(l === "ko"){ setCookie(""); mark("ko"); location.reload(); return; }
     const prev = getLang();
