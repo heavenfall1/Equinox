@@ -2393,8 +2393,15 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const glossify = l => {
     const list = GLOSS[l]; if(!list) return;
     const fix = root => {
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
-      while((n = w.nextNode())){ let t = n.nodeValue, c = t; list.forEach(([a, b]) => { if(c.includes(a)) c = c.split(a).join(b); }); if(c !== t) n.nodeValue = c; }
+      // 원문 단어를 번역 금지 표시(notranslate)된 표기로 바꿔서, 구글이 소문자 등으로 바꾸지 못하게 해요
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const hits = [];
+      while((n = w.nextNode())){ if(list.some(([a]) => n.nodeValue.includes(a)) && !(n.parentNode && n.parentNode.closest && n.parentNode.closest("script,style,.gloss"))) hits.push(n); }
+      hits.forEach(node => {
+        const re = new RegExp(list.map(([a]) => a).join("|"), "g"), t = node.nodeValue, frag = document.createDocumentFragment(); let last = 0, m;
+        while((m = re.exec(t))){ if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index))); const sp = document.createElement("span"); sp.className = "gloss notranslate"; sp.textContent = list.find(([a]) => a === m[0])[1]; frag.appendChild(sp); last = m.index + m[0].length; }
+        if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
     };
     fix(document.body);
     if(glossObs) return;
