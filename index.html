@@ -777,6 +777,10 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 .card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:saturate(1.15) brightness(1.1)}
 @media(prefers-reduced-motion:no-preference){.card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{animation:rbSpin 6s linear infinite}}
 /* ▼ 번역 (구글 번역 연결) */
+/* 번역 화면: 한국어용 줄바꿈 규칙(어절 단위·덩어리 고정)을 풀어서 글이 화면 밖으로 튀어나가지 않게 */
+html:is(.tr-en,.tr-ja) .ph:not(.tab .ph){display:inline !important;white-space:normal !important}
+html.tr-ja,html.tr-ja *{word-break:normal !important;line-break:strict;overflow-wrap:anywhere}
+html.tr-en *{overflow-wrap:break-word}
 /* 영어 번역 시 제목·라벨 첫 글자 대문자 (worldview → Worldview) */
 html.tr-en :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,button,label,summary,.tk,.rg-h,.scard-k,.scard-n,.scard-more,.rpos,.rname,.repi,.pdesc,.tags,.up-badge,.extra-badge,.upd-type,.upd-title,.upd-text,.lb-pos,.lb-epi,.pos,.title,.card h3,.snav-tip,.world-sub,.world-h)::first-letter{text-transform:uppercase}
 .langbar{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:32;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(232,220,181,.3);backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.5)}
