@@ -778,24 +778,18 @@ button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:
 @media(prefers-reduced-motion:no-preference){.card.c-green::after,.rcard.c-green::after,.up-card.c-green::after{animation:rbSpin 6s linear infinite}}
 .lb-theme{display:block;margin:22px auto 4px;width:max-content;max-width:100%;font-size:10.5px;letter-spacing:.03em;color:rgba(216,210,196,.38);text-decoration:none;text-align:center}
 .lb-theme:hover{color:rgba(216,210,196,.75)}
-/* ▼ 번역 (구글 번역 연결) */
-/* 번역 화면: 한국어용 줄바꿈 규칙(어절 단위·덩어리 고정)을 풀어서 글이 화면 밖으로 튀어나가지 않게 */
+/* ▼ 언어 전환 (한국어 / English / 日本語 페이지) */
+/* 영어·일본어 페이지: 한국어용 줄바꿈 규칙(어절 단위·덩어리 고정)을 풀어서 글이 화면 밖으로 튀어나가지 않게 */
 html:is(.tr-en,.tr-ja) .ph:not(.tab .ph){display:inline !important;white-space:normal !important}
 html.tr-ja,html.tr-ja *{word-break:normal !important;line-break:strict;overflow-wrap:anywhere}
 html.tr-en *{overflow-wrap:break-word}
-/* 영어 번역 시 제목·라벨 첫 글자 대문자 (worldview → Worldview) */
-html.tr-en :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,button,label,summary,.tk,.rg-h,.scard-k,.scard-n,.scard-more,.rpos,.rname,.repi,.pdesc,.tags,.up-badge,.extra-badge,.upd-type,.upd-title,.upd-text,.lb-pos,.lb-epi,.pos,.title,.card h3,.snav-tip,.world-sub,.world-h)::first-letter{text-transform:uppercase}
 .langbar{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:32;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(232,220,181,.3);backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .langbar svg{width:16px;height:16px;margin:0 4px 0 6px;color:#e8dcb5;opacity:.8;flex-shrink:0}
-.langbar button{appearance:none;border:0;background:transparent;color:#d8d2c4;font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.langbar button:hover{color:#fff}
-.langbar button[aria-pressed="true"]{background:#e8dcb5;color:#14121b;font-weight:600}
+.langbar a{text-decoration:none;appearance:none;border:0;background:transparent;color:#d8d2c4;font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.langbar a:hover{color:#fff}
+.langbar a[aria-current="page"]{background:#e8dcb5;color:#14121b;font-weight:600}
 html.sucking .langbar{opacity:0;transition:opacity 1.2s}
-@media(max-width:640px){.langbar{bottom:auto;top:max(12px,env(safe-area-inset-top));padding:3px;transition:opacity .3s,visibility .3s}html.lang-away .langbar{opacity:0;visibility:hidden;pointer-events:none}.langbar button{padding:5px 8px;font-size:12px}.langbar svg{display:none}}
-#google_translate_element,.goog-te-banner-frame,iframe.skiptranslate,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none !important}
-body{top:0 !important}
-font[style]{background:none !important;box-shadow:none !important}
-.goog-text-highlight{background:none !important;box-shadow:none !important}
+@media(max-width:640px){.langbar{bottom:auto;top:max(12px,env(safe-area-inset-top));padding:3px;transition:opacity .3s,visibility .3s}html.lang-away .langbar{opacity:0;visibility:hidden;pointer-events:none}.langbar a{text-decoration:none;padding:5px 8px;font-size:12px}.langbar svg{display:none}}
 .fz{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.94);opacity:0;transition:opacity .3s}
 .fz[hidden]{display:none}
 .fz.on{opacity:1}
@@ -2138,6 +2132,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-16", type:"기능", title:"English · 日本語 페이지", text:"영어와 일본어로 직접 번역한 페이지가 생겼어요. 왼쪽 아래 언어 버튼으로 바꿀 수 있어요.", img:"", go:""},
     {date:"2026-12-13", type:"비하인드", title:"너에게 물들어 가다", text:"금안을 지니고 태어난 이브의 눈동자가 붉게 물든 까닭", img:"img/behind-eyes-cover.jpg", go:'.scard[data-story="eyes"]'},
     {date:"2026-12-13", type:"플롯", title:"이브 · 가장 먼 곳에서 완성되는 붉은 고리", text:"이브와 레이스의 공동 제작 플롯이 공개되었어요.", img:"img/plot-eve.jpg", go:"plot:가장 먼 곳에서 완성되는 붉은 고리"},
     {date:"2026-12-13", type:"비하인드", title:"이브와 아스텔리아 아카데미", text:"아카데미의 문턱조차 밟지 않았다는 이브에 얽힌 진실", img:"img/behind-eveacademy-cover.jpg?v=2", go:'.scard[data-story="eveacademy"]'},
@@ -2440,94 +2435,20 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     addEventListener("keydown", e => { if(!fz.hidden){ if(e.key === "Escape") fzClose(); else if(e.key === "ArrowLeft") fzShow(fzi - 1); else if(e.key === "ArrowRight") fzShow(fzi + 1); return; } if(e.key === "Escape" && !fn.hidden && lb.hidden) close(); });
   })();
 </script>
-<div class="langbar notranslate" id="langbar" role="group" aria-label="언어 선택 / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><button type="button" data-lang="ko" aria-pressed="true">한국어</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
-<div id="google_translate_element"></div>
+<nav class="langbar notranslate" id="langbar" aria-label="언어 선택 / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><a href="./" hreflang="ko" lang="ko" data-lang="ko" aria-current="page">한국어</a><a href="en.html" hreflang="en" lang="en" data-lang="en">English</a><a href="ja.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav>
 <script>
-// ▼ 구글 번역 연결: 왼쪽 아래 버튼으로 한국어 / 영어 / 일본어 전환 (선택한 언어는 다음 방문에도 유지)
+// ▼ 언어 전환: 한국어(index.html) / English(en.html) / 日本語(ja.html) 페이지로 이동. 고른 언어는 기억해서 다음 방문에도 그 언어로 열어요
 (() => {
+  const PAGE = document.documentElement.lang || "ko", FILE = { ko: "./", en: "en.html", ja: "ja.html" };
   const bar = document.getElementById("langbar");
-  const getLang = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/); return m ? decodeURIComponent(m[1]) : "ko"; };
-  const mark = l => bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
-  const setCookie = v => {
-    const host = location.hostname, parts = host.split("."), exp = v ? "" : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-    const val = "googtrans=" + (v || "") + "; path=/" + exp;
-    document.cookie = val;
-    if(parts.length > 1){ document.cookie = val + "; domain=" + host; document.cookie = val + "; domain=." + parts.slice(-2).join("."); }
-  };
-  // 번역 용어집 (기계 번역이 이름을 엉뚱하게 바꾸지 않게)
-  // inline: 문장 속 단어만 바꿔 두고 문장은 통째로 번역 → 번역된 뒤 post 규칙으로 표기를 고정 (문장이 끊기면 구글이 "He is…"처럼 주어를 지어내서)
-  // keep: 그 단어만 번역 금지로 감싸 원문 그대로 둠
-  const GLOSS = {
-    en: { inline: [["루타비스", "Rootabyss"]], post: [[/rootabyss/gi, "ROOTABYSS"]] }
-  };
-  let glossObs = null;
-  const glossify = l => {
-    const g = GLOSS[l]; if(!g) return;
-    const inl = g.inline || [], post = g.post || [], keep = g.keep || [];
-    const fix = root => {
-      if(!root) return;
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const hits = [];
-      while((n = w.nextNode())){
-        const par = n.parentNode; if(!par || (par.closest && par.closest("script,style,.gloss"))) continue;
-        let t = n.nodeValue, c = t;
-        inl.forEach(([x, y]) => { if(c.includes(x)) c = c.split(x).join(y); });
-        post.forEach(([re, y]) => { c = c.replace(re, y); });
-        if(c !== t) n.nodeValue = c;
-        if(keep.some(([x]) => n.nodeValue.includes(x))) hits.push(n);
-      }
-      hits.forEach(node => {
-        const re = new RegExp(keep.map(([x]) => x).join("|"), "g"), t = node.nodeValue, frag = document.createDocumentFragment(); let last = 0, m;
-        while((m = re.exec(t))){
-          if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
-          const sp = document.createElement("span"); sp.className = "gloss notranslate"; sp.textContent = keep.find(([x]) => x === m[0])[1]; frag.appendChild(sp);
-          last = m.index + m[0].length;
-        }
-        if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
-        node.parentNode.replaceChild(frag, node);
-      });
-    };
-    fix(document.body);
-    if(glossObs) return;
-    glossObs = new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(x => { if(x.nodeType === 3) fix(x.parentNode); else if(x.nodeType === 1) fix(x); }); if(m.type === "characterData") fix(m.target.parentNode); }));
-    glossObs.observe(document.body, {childList:true, subtree:true, characterData:true});
-  };
-  // 번역할 때 탭 이름은 짧게 정해 둔 표기로 바꿔요 (기계 번역이 길게 늘어나 옆 탭을 밀어내지 않게)
-  const TABS_TR = {
-    en: {world:"World", characters:"Characters", behind:["Behind &", "Upcoming"], plots:"Plots", updates:"Updates"},
-    ja: {world:"世界観", characters:"登場人物", behind:["裏話 &", "公開予定"], plots:"プロット", updates:"更新情報"}
-  };
-  const tabLabels = l => {
-    const map = TABS_TR[l]; if(!map) return;
-    document.querySelectorAll(".tab[data-tab]").forEach(t => {
-      const v = map[t.dataset.tab], tk = t.querySelector(".tk"); if(!v || !tk) return;
-      const dot = tk.querySelector(".tab-new");
-      tk.classList.add("notranslate");
-      tk.innerHTML = Array.isArray(v) ? v.map(x => `<span class="ph">${x.replace("&", "&amp;")}</span>`).join(" ") : v;
-      if(dot) tk.appendChild(dot);
-    });
-    dispatchEvent(new Event("resize"));
-  };
-  const flag = l => { document.documentElement.classList.remove("tr-en", "tr-ja"); if(l !== "ko") document.documentElement.classList.add("tr-" + l); tabLabels(l); };
-  mark(getLang()); glossify(getLang()); flag(getLang());
-  // 휴대폰에서 아래로 내리면 번역 버튼을 숨겨서 위에 붙는 카테고리 탭을 가리지 않게 (맨 위로 올리면 다시 나타남)
+  let saved = null; try { saved = localStorage.getItem("eq-lang"); } catch(_){}
+  bar.addEventListener("click", e => { const a = e.target.closest("a[data-lang]"); if(!a) return; try { localStorage.setItem("eq-lang", a.dataset.lang); } catch(_){} });
+  // 처음 온 방문자: 저장된 선택이 없으면 브라우저 언어로 (한국어가 아니면 일본어/영어 페이지로)
+  if(!saved && PAGE === "ko" && !location.hash){ const nl = (navigator.language || "ko").toLowerCase(); saved = nl.startsWith("ko") ? "ko" : nl.startsWith("ja") ? "ja" : "en"; }
+  if(PAGE === "ko" && saved && saved !== "ko" && FILE[saved]){ try { sessionStorage.getItem("eq-lang-moved") || (sessionStorage.setItem("eq-lang-moved", "1"), location.replace(FILE[saved])); } catch(_){ location.replace(FILE[saved]); } }
+  // 휴대폰에서 아래로 내리면 언어 버튼을 숨겨서 위에 붙는 카테고리 탭을 가리지 않게 (맨 위로 올리면 다시 나타남)
   const away = () => document.documentElement.classList.toggle("lang-away", scrollY > 60);
   addEventListener("scroll", away, {passive:true}); away();
-  const apply = l => {
-    if(l === "ko"){ setCookie(""); mark("ko"); location.reload(); return; }
-    const prev = getLang();
-    setCookie("/ko/" + l); mark(l);
-    if(prev !== "ko" || (glossObs && !GLOSS[l])){ location.reload(); return; } // 다른 외국어에서 넘어올 땐 용어집을 새로 적용하려고 새로고침
-    glossify(l);
-    flag(l);
-    const combo = document.querySelector(".goog-te-combo");
-    if(combo){ combo.value = l; combo.dispatchEvent(new Event("change")); }
-    else location.reload();
-  };
-  bar.addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if(b && b.getAttribute("aria-pressed") !== "true") apply(b.dataset.lang); });
-  window.googleTranslateElementInit = () => { new google.translate.TranslateElement({pageLanguage:"ko", includedLanguages:"ko,en,ja", autoDisplay:false}, "google_translate_element"); };
-  const sc = document.createElement("script");
-  sc.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"; sc.async = true;
-  document.body.appendChild(sc);
 })();
 </script>
 </body>
