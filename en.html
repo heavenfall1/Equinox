@@ -2348,7 +2348,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const makeYT = () => { if(yt) return; try {
       yt = new YT.Player("ytAbyss", { width: 200, height: 120, videoId: YT_ID, playerVars: { start: YT_START, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
         events: { onReady: () => { ytReady = true; try { yt.mute(); yt.setVolume(0); } catch(_){} ytWatch(); if(ytWant) ytStart(); },
-                  onStateChange: e => { if(e.data === 0 && !ytLoop){ try { yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} if(ytWant) ytRamp(ytVol(), 60); } } } });
+                  onStateChange: e => { if(e.data === 0 && !ytLoop){ try { yt.setVolume(0); yt.seekTo(YT_START, true); yt.playVideo(); } catch(_){} if(ytWant) ytRamp(ytVol(), 60); }
+                    // 노래가 나와야 하는데 유튜브가 멋대로 멈추면(휴대폰 절전·버퍼링 등) 다시 틀어요
+                    if((e.data === 2 || e.data === 5 || e.data === -1) && ytWant && !ytLoop && performance.now() > ytAt){ setTimeout(() => { if(!ytWant || ytLoop) return; try { if(yt.getPlayerState() !== 1){ yt.unMute(); yt.playVideo(); ytRamp(ytVol(), 800); } } catch(_){} }, 600); } } } });
     } catch(_){} };
     setTimeout(loadYT, 1500);
     if(window.EQM) window.EQM.onVol = v => { if(ytWant && yt && ytReady && !ytLoop) try { yt.setVolume(ytVol()); } catch(_){} };
