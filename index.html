@@ -1092,7 +1092,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <button class="fz-x" type="button" aria-label="닫기">×</button>
   </div>
 </div>
-<div id="ytAbyss" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none"></div>
+<!-- 유튜브 플레이어는 화면 안(오른쪽 아래)에 거의 투명하게 둬요: 화면 밖에 숨기면 크롬이 "안 보이는 영상"으로 보고 재생을 멈춰서 노래가 2초쯤 나오다 끊겼어요 -->
+<div id="ytAbyss" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:120px;opacity:0.01;pointer-events:none;z-index:-1"></div>
 <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <audio id="themeLead" loop preload="none" playsinline></audio>
 <div class="signin" id="sig" role="button" tabindex="0" aria-label="화면을 터치하면 입장합니다"><div class="sig-w"><canvas id="sigCv"></canvas></div><p class="sig-hint">화면을 터치하세요</p></div>
