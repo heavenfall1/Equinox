@@ -1769,7 +1769,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "미공개", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">곧 공개될 예정입니다.</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
-  const LEAD_QUOTE = "집행을 시작한다.";
+  const LEAD_QUOTE = ["기도는 신에게 올려라. 어차피 그 신을 집행하는 건 나니까.", "집행을 시작한다."];
   const LEAD_BIO = ["칠죄종의 총수는 일곱 집행관과 결을 달리하는 별도의 존재다.", "인간이 아닌 신을 심판하는 집행관으로, 루타비스에게 선택받은 자가 아닌 루타비스와 협력하는 자로 전해진다.", "그를 마주한 칠죄종 인원은 극히 일부였으며, 그를 본 모든 이들이 숨조차 쉬기 힘들었다고 증언했다."];
   const SEAL_TXT = `<p class="lead-faint">아직 공개되지 않은 인물입니다.</p>`;
   const openText = (from, pos, name, epi, html) => {
@@ -1782,7 +1782,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    `<blockquote>“${esc(LEAD_QUOTE)}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
+    `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["루타비스는 신계에 존재하던", "신들 중 한 명으로,", "신계에서 어떤 존재였는지는", "아무에게도 알려져 있지 않다."]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
