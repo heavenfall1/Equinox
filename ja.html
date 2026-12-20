@@ -1770,7 +1770,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "未公開", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">近日公開予定です。</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
-  const LEAD_QUOTE = ["祈りなら神に捧げろ。どうせその神を執行するのは俺だ。", "執行を開始する。"];
+  const LEAD_QUOTE = ["祈りなら神に捧げろ。どうせその神を執行するのは俺だ。"];
   const LEAD_BIO = ["七罪宗の総帥は、七人の執行官とは一線を画す別格の存在だ。", "人間ではなく神を裁く執行官であり、ルタビスに選ばれた者ではなく、ルタビスと協力する者だと伝えられている。", "彼と対面した七罪宗のメンバーはごく一部であり、彼を見た者は皆、息をすることさえ苦しかったと証言した。"];
   const SEAL_TXT = `<p class="lead-faint">まだ公開されていない人物です。</p>`;
   const openText = (from, pos, name, epi, html) => {
@@ -1783,7 +1783,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    `<blockquote>“${LEAD_QUOTE.map((t, i) => i === LEAD_QUOTE.length - 1 ? `<b class="lead-em">${esc(t)}</b>` : esc(t)).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
+    `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ルタビスは神界に存在した", "神々の一柱であり、", "神界でどのような存在だったのかは", "誰にも知られていない。"]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
