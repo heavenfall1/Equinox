@@ -1198,7 +1198,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h2 id="sinsTitle" class="world-h">七罪宗<span class="han-h">七罪宗</span></h2>
     <p class="sub">ルタビスが選んだ七人の執行官</p>
     <div class="sins-desc"><p>七罪宗は、ルタビスに選ばれて誕生した七人の審判官にして執行官である。彼らは世界で七つの根源的な罪を犯した者たちを探し出し、その罪の重さを裁いて自ら刑罰を執行する。</p><p>しかし彼らは、ただ罪を罰するだけの者たちではない。逆説的に、自らが担う罪の権能を操ったり、その本質を見抜く力を持っている。</p><p>七人の執行官はそれぞれ自らの罪だけを裁き、他の罪には関与しない。</p></div>
-    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg" data-name="未公開" data-pos="七罪宗の総帥" data-epi="七罪宗の執行官"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="七罪宗の総帥" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の総帥</span><b>未公開</b><small class="lead-note">七罪宗の執行官</small></span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg|img/lead-bio4.jpg" data-name="未公開" data-pos="七罪宗の総帥" data-epi="七罪宗の執行官"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="七罪宗の総帥" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の総帥</span><b>未公開</b><small class="lead-note">七罪宗の執行官</small></span></button></div>
     <div class="sins" id="sins"></div>
   </section>
   </div>
@@ -2158,6 +2158,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-20", type:"画像", title:"七罪宗の総帥", text:"説明ウィンドウに画像を1枚追加", img:"img/lead-bio4.jpg", go:"#leadCard"},
     {date:"2026-12-20", type:"裏話", title:"神座を裂く断罪", text:"七罪宗の総帥が神々に下す執行、そしてその気まぐれ", img:"img/behind-judgment-1.jpg", go:'.scard[data-story="judgment"]', gold:1},
     {date:"2026-12-16", type:"機能", title:"English · 日本語 ページ", text:"3か国語(韓国語・英語・日本語)に同時対応しました!左下の言語ボタンで切り替えられます。翻訳が多少不自然な場合があります。", img:"", go:""},
     {date:"2026-12-13", type:"裏話", title:"君に染まっていく", text:"金眼を持って生まれたイヴの瞳が赤く染まった理由", img:"img/behind-eyes-cover.jpg", go:'.scard[data-story="eyes"]'},
