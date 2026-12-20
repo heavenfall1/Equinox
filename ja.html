@@ -412,6 +412,7 @@ button.sin.sin-god:hover,button.sin.sin-god:focus-visible,button.sin.sin-god:act
 .story{max-width:720px;margin:10px auto 30px;text-align:center}
 .story-fig{margin:0 auto 26px;border-radius:10px;overflow:hidden;border:1px solid rgba(232,220,181,.28);box-shadow:0 24px 60px -24px rgba(0,0,0,.9)}
 .story-fig img{display:block;width:100%;height:auto}
+.story-line{margin:34px auto 0;max-width:30em;text-align:center;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.7;color:#ffd0d4;text-shadow:0 0 18px rgba(255,59,74,.45);letter-spacing:.02em}
 .story-slides{position:relative;aspect-ratio:825/1188;background:#000}
 .story-slides>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .story-slides>img.on{opacity:1}
@@ -1039,6 +1040,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn">ただし、この絶対的な執行でさえ、完璧な基準に従っているわけではない。</p>
       </div>
       <p class="story-truth story-gold">時には説明すらつかない気まぐれな理由だけで、断罪の対象となりながらも執行を免れた者たちが存在する。</p>
+      <p class="story-line">「祈りなら神に捧げろ。どうせその神を斬るのは俺だ。」</p>
       <a class="lb-theme notranslate" href="https://youtu.be/RwiKfBPSiAM" target="_blank" rel="noopener">♪ Break – L-79</a>
     </article>
     <article class="story" data-sid="eyes" hidden>
@@ -1767,7 +1769,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "未公開", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">近日公開予定です。</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
-  const LEAD_QUOTE = "祈りなら神に捧げろ。どうせその神を斬るのは俺だ。";
   const LEAD_BIO = ["七罪宗の総帥は、七人の執行官とは一線を画す別格の存在だ。", "人間ではなく神を裁く執行官であり、ルタビスに選ばれた者ではなく、ルタビスと協力する者だと伝えられている。", "彼と対面した七罪宗のメンバーはごく一部であり、彼を見た者は皆、息をすることさえ苦しかったと証言した。"];
   const SEAL_TXT = `<p class="lead-faint">まだ公開されていない人物です。</p>`;
   const openText = (from, pos, name, epi, html) => {
@@ -1780,7 +1781,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    `<blockquote>“${esc(LEAD_QUOTE)}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
+    LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ルタビスは神界に存在した", "神々の一柱であり、", "神界でどのような存在だったのかは", "誰にも知られていない。"]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
