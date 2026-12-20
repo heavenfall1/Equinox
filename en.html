@@ -1783,7 +1783,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("Executor who judges the gods", `<b class="lead-em">Executor who judges the gods</b>`)}</p>`).join("") + `<p class="lead-faint">He is an Absolute One (絶對者), beyond even the Transcendents (超越者).</p>`; });
+    `<blockquote>“${LEAD_QUOTE.map((t, i) => i === LEAD_QUOTE.length - 1 ? `<b class="lead-em">${esc(t)}</b>` : esc(t)).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("Executor who judges the gods", `<b class="lead-em">Executor who judges the gods</b>`)}</p>`).join("") + `<p class="lead-faint">He is an Absolute One (絶對者), beyond even the Transcendents (超越者).</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ROOTABYSS was one of the gods", "who existed in the divine realm;", "what kind of being she was there", "is known to no one."]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =

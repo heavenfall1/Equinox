@@ -1783,7 +1783,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
+    `<blockquote>“${LEAD_QUOTE.map((t, i) => i === LEAD_QUOTE.length - 1 ? `<b class="lead-em">${esc(t)}</b>` : esc(t)).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ルタビスは神界に存在した", "神々の一柱であり、", "神界でどのような存在だったのかは", "誰にも知られていない。"]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
