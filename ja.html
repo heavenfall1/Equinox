@@ -1039,6 +1039,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn">ただし、この絶対的な執行でさえ、完璧な基準に従っているわけではない。</p>
       </div>
       <p class="story-truth story-gold">時には説明すらつかない気まぐれな理由だけで、断罪の対象となりながらも執行を免れた者たちが存在する。</p>
+      <a class="lb-theme notranslate" href="https://youtu.be/RwiKfBPSiAM" target="_blank" rel="noopener">♪ Break – L-79</a>
     </article>
     <article class="story" data-sid="eyes" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-eyes-cover.jpg" alt="反対の方向を見つめる二人の金髪の人物" loading="lazy"></figure>
@@ -2395,7 +2396,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     };
     fe.addEventListener("click", musicIn); fx.addEventListener("click", musicOut);
     // ▼ 캐릭터 전용 노래 (사이트에 직접 넣은 음원 · 광고 없음): 그 캐릭터 팝업이 열려 있는 동안만 나와요
-    const ctBox = document.querySelector("#lb .lb-box");
+    const ctBox = document.querySelector("#lb .lb-box"), svEl = document.getElementById("sv");
     const THEMES = [
       { match: b => b && b.closest && b.closest("#leadCard"), el: document.getElementById("themeLead"), src: "fonts/gb-sub-k7q2.woff2", title: "Break", artist: "L-79", link: "https://youtu.be/RwiKfBPSiAM" }
     ];
@@ -2426,6 +2427,9 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       if(th === ctOn) return;
       if(ctOn) ctStop(false);
       ctCredit(th); if(!th) return;
+      ctBegin(th);
+    };
+    const ctBegin = th => {
       if(window.EQM && window.EQM.off()) return; // 음악을 꺼 둔 상태면 노래도 안 틀어요
       ctOn = th; ctMuted = false; if(window.EQM) window.EQM.busy = true;
       ctBgm = window.EQM ? window.EQM.fadeOut(900) : false;
@@ -2441,10 +2445,18 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         th.el.src = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" })); th.el.load(); return true; }).catch(() => { th.ready = null; return false; });
       return th.ready; };
     setTimeout(() => THEMES.forEach(ctPrep), 3000);
-    new MutationObserver(() => { if(lb.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(() => { if(lb.hidden && svEl.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+    // 비하인드 이야기에도 노래: 그 이야기를 펼쳐 둔 동안만 나와요
+    const STORY_TH = { judgment: THEMES[0] };
+    new MutationObserver(() => {
+      const art = svEl.hidden ? null : svEl.querySelector(".story[data-sid]:not([hidden])");
+      const th = art ? (STORY_TH[art.dataset.sid] || null) : null;
+      if(th){ if(ctOn !== th){ if(ctOn) ctStop(false); ctBegin(th); } }
+      else if((ctOn || ctMuted) && lb.hidden) ctStop(true);
+    }).observe(svEl, { attributes: true, attributeFilter: ["hidden"] });
     const prevToggle = window.EQM && window.EQM.onToggle;
     if(window.EQM) window.EQM.onToggle = () => {
-      if(!lb.hidden && ctOn){
+      if((!lb.hidden || !svEl.hidden) && ctOn){
         if(!ctMuted){ ctMuted = true; ctRamp(ctOn, 0, 400, () => ctOn && ctOn.el.pause()); window.EQM.setBtn(false); }
         else { ctMuted = false; ctOn.el.play(); ctRamp(ctOn, ctLevel(), 600); window.EQM.setBtn(true); }
         return true;
