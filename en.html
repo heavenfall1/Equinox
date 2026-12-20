@@ -1040,7 +1040,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn">Yet even this absolute execution does not follow a perfect standard.</p>
       </div>
       <p class="story-truth story-gold">Now and then, for nothing more than a whim that defies explanation, there are those who escaped execution even after being condemned.</p>
-      <p class="story-line">“Save your prayers for the gods. I'm the one who'll cut them down anyway.”</p>
+      <p class="story-line">“To whom will you pray now? You were the god.”</p>
       <a class="lb-theme notranslate" href="https://youtu.be/RwiKfBPSiAM" target="_blank" rel="noopener">♪ Break – L-79</a>
     </article>
     <article class="story" data-sid="eyes" hidden>
@@ -1769,6 +1769,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   ranksEl.addEventListener("click", e => { const b = e.target.closest(".por:not(.por-empty)"); if(b) return openLb(b); const s = e.target.closest(".seal-more, .por-empty"); if(s) openText(s, s.dataset.pos, s.dataset.name || "Unrevealed", s.dataset.epi ? `‘${s.dataset.epi}’` : "", BIO[s.dataset.name] ? BIO[s.dataset.name].map(t => `<p>${esc(t)}</p>`).join("") : s.dataset.soon ? `<p class="lead-faint">Coming soon.</p>` : SEAL_TXT); });
   // ▼ 칠죄종의 총수 설명 (이미지 없이 글만)
+  const LEAD_QUOTE = "Let the execution begin.";
   const LEAD_BIO = ["The Leader of the Seven Sins is a separate being, different in nature from the seven Executors.", "He is said to be the Executor who judges the gods, not humans — not one chosen by ROOTABYSS, but one who works alongside ROOTABYSS.", "Only a handful of the Seven Sins have ever met him, and all who saw him testified that they could barely breathe."];
   const SEAL_TXT = `<p class="lead-faint">This character has not been revealed yet.</p>`;
   const openText = (from, pos, name, epi, html) => {
@@ -1781,7 +1782,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     document.getElementById("lbX").focus({preventScroll:true});
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
-    LEAD_BIO.map(t => `<p>${esc(t).replace("Executor who judges the gods", `<b class="lead-em">Executor who judges the gods</b>`)}</p>`).join("") + `<p class="lead-faint">He is an Absolute One (絶對者), beyond even the Transcendents (超越者).</p>`; });
+    `<blockquote>“${esc(LEAD_QUOTE)}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("Executor who judges the gods", `<b class="lead-em">Executor who judges the gods</b>`)}</p>`).join("") + `<p class="lead-faint">He is an Absolute One (絶對者), beyond even the Transcendents (超越者).</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ROOTABYSS was one of the gods", "who existed in the divine realm;", "what kind of being she was there", "is known to no one."]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =

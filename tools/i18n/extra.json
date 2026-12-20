@@ -43,8 +43,12 @@
 "The executions the Leader of the Seven Sins hands down to the gods — and his whims",
 "七罪宗の総帥が神々に下す執行、そしてその気まぐれ"
 ],
-"“기도는 신에게 올려라. 어차피 그 신을 베는 건 나니까.”": [
-"“Save your prayers for the gods. I'm the one who'll cut them down anyway.”",
-"「祈りなら神に捧げろ。どうせその神を斬るのは俺だ。」"
+"“누구에게 빌어 볼 텐가? 네가 신이었는데.”": [
+"“To whom will you pray now? You were the god.”",
+"「誰に祈るつもりだ?お前が神だったというのに。」"
+],
+"집행을 시작한다.": [
+"Let the execution begin.",
+"執行を開始する。"
 ]
 }
