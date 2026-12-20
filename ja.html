@@ -412,6 +412,12 @@ button.sin.sin-god:hover,button.sin.sin-god:focus-visible,button.sin.sin-god:act
 .story{max-width:720px;margin:10px auto 30px;text-align:center}
 .story-fig{margin:0 auto 26px;border-radius:10px;overflow:hidden;border:1px solid rgba(232,220,181,.28);box-shadow:0 24px 60px -24px rgba(0,0,0,.9)}
 .story-fig img{display:block;width:100%;height:auto}
+.story-slides{position:relative;aspect-ratio:825/1188;background:#000}
+.story-slides>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.story-slides>img.on{opacity:1}
+.ss-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}
+.ss-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .4s,transform .4s}
+.ss-dots i.on{background:#e8dcb5;transform:scale(1.25)}
 .story-kicker{margin:0;font-size:13px;letter-spacing:.2em;color:var(--day)}
 .story-title{margin:8px 0 26px;font-size:clamp(26px,4vw,34px);line-height:1.2;color:#f6ecd0}
 .story-body p{margin:0 0 1.1em;font-size:16.5px;line-height:1.95;color:#ddd8e4;word-break:keep-all;text-wrap:pretty}
@@ -1024,6 +1030,16 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">改纂録の秘密は、ただ彼女の隠された異名の中にのみ、その手がかりを見出すことができる。</p>
     </article>
+    <article class="story" data-sid="judgment" hidden>
+      <figure class="story-fig story-fig1 story-slides" role="img" aria-label="七罪宗の総帥と、その前にひざまずく異形の神々"><img src="img/behind-judgment-1.jpg" alt="" loading="lazy" class=on><img src="img/behind-judgment-2.jpg" alt="" loading="lazy"><img src="img/behind-judgment-3.jpg" alt="" loading="lazy"><img src="img/behind-judgment-4.jpg" alt="" loading="lazy"><img src="img/behind-judgment-5.jpg" alt="" loading="lazy"><span class="ss-dots" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span></figure>
+      <p class="story-kicker">ビハインドストーリー</p>
+      <h3 class="story-title">神座を裂く断罪</h3>
+      <div class="story-body">
+        <p>七罪宗の総帥が下す執行の前では、神界の誰ひとりとして反論できず、逆らおうとする意志すら抱けない。権能と位階で築き上げられた神々の秩序でさえ、彼の圧倒的な強さの前では無力となり、<span class="story-q">これまでに執行された神が何柱なのかすら記録に残っていない。</span>その現場を実際に目撃した者たちは、日常生活すら送れなくなるほど深い恐怖に囚われたと伝えられている。</p>
+        <p class="story-turn">ただし、この絶対的な執行でさえ、完璧な基準に従っているわけではない。</p>
+      </div>
+      <p class="story-truth story-gold">時には説明すらつかない気まぐれな理由だけで、断罪の対象となりながらも執行を免れた者たちが存在する。</p>
+    </article>
     <article class="story" data-sid="eyes" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-eyes-cover.jpg" alt="反対の方向を見つめる二人の金髪の人物" loading="lazy"></figure>
       <p class="story-kicker">ビハインドストーリー</p>
@@ -1233,6 +1249,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">ビハインドストーリー</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="judgment" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-judgment-1.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">神座を裂く断罪</span><span class="scard-more">物語を見る</span></span>
+      </button>
       <button class="scard" type="button" data-story="eyes" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-eyes-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">君に染まっていく</span><span class="scard-more">物語を見る</span></span>
@@ -2133,6 +2153,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-20", type:"裏話", title:"神座を裂く断罪", text:"七罪宗の総帥が神々に下す執行、そしてその気まぐれ", img:"img/behind-judgment-1.jpg", go:'.scard[data-story="judgment"]', gold:1},
     {date:"2026-12-16", type:"機能", title:"English · 日本語 ページ", text:"3か国語(韓国語・英語・日本語)に同時対応しました!左下の言語ボタンで切り替えられます。翻訳が多少不自然な場合があります。", img:"", go:""},
     {date:"2026-12-13", type:"裏話", title:"君に染まっていく", text:"金眼を持って生まれたイヴの瞳が赤く染まった理由", img:"img/behind-eyes-cover.jpg", go:'.scard[data-story="eyes"]'},
     {date:"2026-12-13", type:"プロット", title:"イヴ · 最も遠い場所で完成する赤い輪", text:"イヴとレイスの共同制作プロットが公開されました。", img:"img/plot-eve.jpg", go:"plot:最も遠い場所で完成する赤い輪"},
@@ -2195,6 +2216,13 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 비하인드 스토리 열기
   { const sv = document.getElementById("sv"); let from = null;
     const close = () => { if(sv.hidden) return; sv.hidden = true; document.documentElement.classList.remove("locked-lb"); if(from) from.focus({preventScroll:true}); };
+  // ▼ 비하인드 이미지 슬라이드: 여러 장이 있는 이야기는 3.5초마다 다음 이미지로 넘어가요 (누르면 바로 다음 장)
+  document.querySelectorAll(".story-slides").forEach(fig => {
+    const ims = [...fig.querySelectorAll(":scope>img")], ds = [...fig.querySelectorAll(".ss-dots i")]; let k = 0;
+    const go = () => { k = (k + 1) % ims.length; ims.forEach((x, j) => x.classList.toggle("on", j === k)); ds.forEach((x, j) => x.classList.toggle("on", j === k)); };
+    setInterval(() => { if(!fig.closest("[hidden]") && fig.offsetParent) go(); }, 3500);
+    fig.addEventListener("click", go);
+  });
     document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
     sv.addEventListener("click", e => { if(e.target === sv || e.target.closest(".sv-x")) close(); });
     addEventListener("keydown", e => { if(e.key === "Escape") close(); }); }
