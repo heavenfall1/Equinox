@@ -136,6 +136,22 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .lore dd{margin:0}
 @media(max-width:600px){.prose{max-width:62ch;margin:0 auto;font-size:17px;line-height:1.9;text-align:left;word-break:keep-all;overflow-wrap:break-word}.prose p{margin:0 0 1.1em}.prose p:last-child{margin:0}
 .lore dl{grid-template-columns:minmax(0,1fr);gap:4px}.lore dd{margin-bottom:14px}}
+.map-open-wrap{text-align:center;margin:-12px 0 22px}
+.map-open{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1px solid rgba(232,220,181,.45);background:rgba(232,220,181,.06);color:#e8dcb5;font:inherit;font-size:15px;letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}
+.map-open svg{width:18px;height:18px}
+.map-open:hover{background:rgba(232,220,181,.14);border-color:#e8dcb5}
+.map-open:focus-visible{outline:2px solid #e8dcb5;outline-offset:3px}
+.mapv{position:fixed;inset:0;z-index:300;background:rgba(4,4,8,.97);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.mapv[hidden]{display:none}
+.mapv-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:grab}
+.mapv-stage.drag{cursor:grabbing}
+.mapv-stage img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.mapv-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,9,14,.75);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.mapv-ctl{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.mapv-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,9,14,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.mapv-ctl button:focus-visible,.mapv-x:focus-visible{outline:2px solid #e8dcb5;outline-offset:2px}
+.mapv-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:1;margin:0;padding:6px 14px;border-radius:999px;background:rgba(10,9,14,.7);color:var(--mute);font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.mapv-hint.gone{opacity:0}
 .world-sub{text-align:center;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 28px}
 .lands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .land{appearance:none;font:inherit;color:inherit;text-align:inherit;padding:0;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,#13111a,#0c0b10);display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
@@ -1168,6 +1184,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div id="lore"></div>
     <div class="divider" aria-hidden="true"></div>
     <h3 class="world-sub">Continents</h3>
+    <p class="map-open-wrap"><button class="map-open" id="mapOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>View Continent Map</button></p>
     <figure class="lore-fig map-fig"><img src="img/world-map.jpg" alt="View of the continents" loading="lazy"><figcaption>Part of the continental view</figcaption></figure>
     <div class="lands" id="lands"></div>
     <section class="land-detail" id="landDetail" hidden aria-live="polite"></section>
@@ -2158,6 +2175,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-24", type:"Feature", title:"Continent Map", text:"Tap “View Continent Map” under Continents in the World tab to explore the full map with zoom.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"Images", title:"Leader of the Seven Sins", text:"Added 2 images to the profile window", img:"img/lead-bio4.jpg", go:"#leadCard"},
     {date:"2026-12-20", type:"Behind", title:"The Judgment That Cleaves the Divine Throne", text:"The executions the Leader of the Seven Sins hands down to the gods — and his whims", img:"img/behind-judgment-1.jpg", go:'.scard[data-story="judgment"]', gold:1},
     {date:"2026-12-16", type:"Feature", title:"English · 日本語 pages", text:"Now available in 3 languages at once — Korean, English, and Japanese! Switch with the language button at the bottom left. Some translations may be a little awkward.", img:"", go:""},
@@ -2497,6 +2515,80 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // 휴대폰에서 아래로 내리면 언어 버튼을 숨겨서 위에 붙는 카테고리 탭을 가리지 않게 (맨 위로 올리면 다시 나타남)
   const away = () => document.documentElement.classList.toggle("lang-away", scrollY > 60);
   addEventListener("scroll", away, {passive:true}); away();
+})();
+</script>
+<div class="mapv" id="mapView" role="dialog" aria-modal="true" aria-label="Continent Map" hidden>
+  <div class="mapv-stage" id="mapStage"><img id="mapImg" alt="Continent Map" draggable="false"></div>
+  <button class="mapv-x" id="mapX" type="button" aria-label="Close">×</button>
+  <div class="mapv-ctl"><button type="button" id="mapIn" aria-label="Zoom in">+</button><button type="button" id="mapOut" aria-label="Zoom out">−</button><button type="button" id="mapFit" aria-label="Reset">⟲</button></div>
+  <p class="mapv-hint" id="mapHint">Zoom in to see the details</p>
+</div>
+<script>
+(() => {
+  const SRC = "img/continent-map.jpg", W = 2576, H = 2395;
+  const v = document.getElementById("mapView"), st = document.getElementById("mapStage"), img = document.getElementById("mapImg"), open = document.getElementById("mapOpen"), hint = document.getElementById("mapHint");
+  if(!v || !open) return;
+  st.style.width = W + "px"; st.style.height = H + "px";
+  let s = 1, x = 0, y = 0, fit = 1, last = null, ht;
+  const pts = new Map(); let pinch = null, moved = false, lastTap = 0;
+  const vw = () => v.clientWidth, vh = () => v.clientHeight;
+  const clamp = () => {
+    const w = W * s, h = H * s;
+    x = w <= vw() ? (vw() - w) / 2 : Math.min(0, Math.max(vw() - w, x));
+    y = h <= vh() ? (vh() - h) / 2 : Math.min(0, Math.max(vh() - h, y));
+  };
+  const draw = () => { clamp(); st.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const reset = () => { fit = Math.min(vw() / W, vh() / H); s = fit; draw(); };
+  const zoomAt = (ns, cx, cy) => {
+    ns = Math.min(fit * 8, Math.max(fit, ns));
+    x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; draw();
+  };
+  const show = () => {
+    if(!img.src) img.src = SRC;
+    last = document.activeElement; v.hidden = false; document.documentElement.style.overflow = "hidden";
+    reset(); document.getElementById("mapX").focus();
+    hint.classList.remove("gone"); clearTimeout(ht); ht = setTimeout(() => hint.classList.add("gone"), 2600);
+  };
+  const hide = () => { v.hidden = true; document.documentElement.style.overflow = ""; pts.clear(); pinch = null; last && last.focus && last.focus(); };
+  open.addEventListener("click", show);
+  document.getElementById("mapX").addEventListener("click", hide);
+  document.getElementById("mapIn").addEventListener("click", () => zoomAt(s * 1.6, vw() / 2, vh() / 2));
+  document.getElementById("mapOut").addEventListener("click", () => zoomAt(s / 1.6, vw() / 2, vh() / 2));
+  document.getElementById("mapFit").addEventListener("click", reset);
+  addEventListener("resize", () => { if(!v.hidden){ const was = s <= fit + 1e-6; fit = Math.min(vw() / W, vh() / H); if(was) s = fit; else s = Math.max(s, fit); draw(); } });
+  document.addEventListener("keydown", e => {
+    if(v.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); hide(); }
+    else if(e.key === "+" || e.key === "=") zoomAt(s * 1.4, vw() / 2, vh() / 2);
+    else if(e.key === "-") zoomAt(s / 1.4, vw() / 2, vh() / 2);
+    else if(e.key === "Tab"){ const f = [...v.querySelectorAll("button")]; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+  }, true);
+  v.addEventListener("wheel", e => { e.preventDefault(); zoomAt(s * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), e.clientX, e.clientY); }, {passive:false});
+  const toggleAt = (cx, cy) => { if(s > fit * 1.05) reset(); else zoomAt(fit * 2.5, cx, cy); };
+  v.addEventListener("dblclick", e => { if(e.target.closest("button")) return; toggleAt(e.clientX, e.clientY); });
+  v.addEventListener("pointerdown", e => {
+    if(e.target.closest("button")) return;
+    v.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = false; st.classList.add("drag");
+    if(pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d:Math.hypot(a.x - b.x, a.y - b.y), s}; }
+  });
+  v.addEventListener("pointermove", e => {
+    const p = pts.get(e.pointerId); if(!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if(Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    if(pts.size >= 2 && pinch){
+      const [a, b] = [...pts.values()];
+      zoomAt(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      x += dx / 2; y += dy / 2; draw();
+    } else if(pts.size === 1){ x += dx; y += dy; draw(); }
+  });
+  const up = e => {
+    if(!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId); if(pts.size < 2) pinch = null; if(!pts.size) st.classList.remove("drag");
+    if(e.type === "pointerup" && e.pointerType === "touch" && !moved && !pts.size){
+      const now = Date.now(); if(now - lastTap < 320){ toggleAt(e.clientX, e.clientY); lastTap = 0; } else lastTap = now;
+    }
+  };
+  v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
 })();
 </script>
 </body>
