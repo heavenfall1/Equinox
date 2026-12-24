@@ -138,6 +138,7 @@ main{position:relative;max-width:880px;margin:0 auto;padding:0 max(5vw,16px) 80p
 .lore dl{grid-template-columns:minmax(0,1fr);gap:4px}.lore dd{margin-bottom:14px}}
 .map-open-wrap{text-align:center;margin:-12px 0 22px}
 .map-open{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1px solid rgba(232,220,181,.45);background:rgba(232,220,181,.06);color:#e8dcb5;font:inherit;font-size:15px;letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}
+.map-note{margin:-12px 0 24px;text-align:center;font-size:13px;color:var(--mute);word-break:keep-all}
 .map-open svg{width:18px;height:18px}
 .map-open:hover{background:rgba(232,220,181,.14);border-color:#e8dcb5}
 .map-open:focus-visible{outline:2px solid #e8dcb5;outline-offset:3px}
@@ -1185,6 +1186,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h3 class="world-sub">大陸</h3>
     <p class="map-open-wrap"><button class="map-open" id="mapOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>大陸マップを見る</button></p>
+    <p class="map-note">地図には現在公開されている地域の名前のみ表示されています。</p>
     <figure class="lore-fig map-fig"><img src="img/world-map.jpg" alt="大陸の全景" loading="lazy"><figcaption>大陸全景の一部</figcaption></figure>
     <div class="lands" id="lands"></div>
     <section class="land-detail" id="landDetail" hidden aria-live="polite"></section>

@@ -86,5 +86,9 @@
  "확대해서 자세히 볼 수 있습니다": [
   "Zoom in to see the details",
   "拡大して詳しく見られます"
+ ],
+ "지도에는 현재 공개된 지역의 이름만 표시되어 있습니다.": [
+  "Only regions revealed so far are named on the map.",
+  "地図には現在公開されている地域の名前のみ表示されています。"
  ]
 }
