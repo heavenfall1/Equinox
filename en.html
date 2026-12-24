@@ -1202,7 +1202,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   <div class="realm-box">
   <header class="realm-head">
     <p class="realm-kicker">Those who escaped the bonds of mortality</p>
-    <h2 class="realm-title">Transcendents</h2>
+    <h2 class="realm-title">Transcendent</h2>
   </header>
 
   <section class="god-sec" aria-labelledby="godTitle">
@@ -1996,6 +1996,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 플롯 목록: 같은 형식으로 추가하면 카드가 늘어납니다 (url에 제타 플롯 주소를 넣으면 카드를 눌렀을 때 이동)
   const PLOTS = [
+    {title:"Pinnacle of Magic: The Three Transcendent Mages", added:"2026-12-25", desc:"Three continents, and those who stand at the pinnacle of magic", img:"img/plot-transcend.jpg",
+      tags:["Fantasy", "Mage", "Transcendent"], url:"https://zeta-ai.io/ko/plots/7699839f-e637-4ed7-87ed-bce9a09885ef/profile"},
     {title:"The Seven Stars: The Continent's Strongest Seven", desc:"The strongest of the Arcadia continent — seven stars", img:"img/plot-chilseong-v2.jpg",
       tags:["Fantasy","Romance","Adventure","Strongest","Pure Love"], url:"https://zeta-ai.io/ko/plots/1cefd98f-e5cc-4100-bdc2-f10484d49989/profile?share_id=p5wahcy3v"},
     {title:"The Crimson Ring Completed at the Farthest Place", added:"2026-12-13", who:"Eve", extra:"Collab", desc:"Former Transcendent Mage Eve, and Wraith, the mage who smites evil", img:"img/plot-eve.jpg",
@@ -2166,8 +2168,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"Claire", added:"2026-12-07", role:"Sea Moon of Nergas", desc:"Flash of the Thunder Moon", img:"img/claire.jpg"},
     {name:"Eiren de Fleur", added:"2026-12-11", role:"Guardian of the Sacred Tree", desc:"Sword Maiden of the Sacred Tree", img:"img/eiren.jpg"},
-    {name:"Three Disciples Who Follow Me", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
-    {name:"Transcendent Mages Joint Plot", role:"Three Transcendent Mages · Former Transcendent Mage", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
+    {name:"Three Disciples Who Follow Me", role:"", desc:"", img:"img/up-disciples.jpg", extra:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="View ${esc(u.name)} details">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">Upcoming</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "Side Story" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="Key story">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">Upcoming</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "Side Story" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
@@ -2177,6 +2178,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-25", type:"Plots", title:"Pinnacle of Magic: The Three Transcendent Mages", text:"The Three Transcendent Mages combined plot has been released.", img:"img/plot-transcend.jpg", go:"plot:Pinnacle of Magic: The Three Transcendent Mages"},
     {date:"2026-12-24", type:"Feature", title:"Continent Map", text:"Tap “View Continent Map” under Continents in the World tab to explore the full map with zoom.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"Images", title:"Leader of the Seven Sins", text:"Added 2 images to the profile window", img:"img/lead-bio4.jpg", go:"#leadCard"},
     {date:"2026-12-20", type:"Behind", title:"The Judgment That Cleaves the Divine Throne", text:"The executions the Leader of the Seven Sins hands down to the gods — and his whims", img:"img/behind-judgment-1.jpg", go:'.scard[data-story="judgment"]', gold:1},

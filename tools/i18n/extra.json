@@ -90,5 +90,25 @@
  "지도에는 현재 공개된 지역의 이름만 표시되어 있습니다.": [
   "Only regions revealed so far are named on the map.",
   "地図には現在公開されている地域の名前のみ表示されています。"
+ ],
+ "마법의 정점, 3대 초월 마법사": [
+  "Pinnacle of Magic: The Three Transcendent Mages",
+  "魔法の頂点、三大超越魔法使い"
+ ],
+ "세 개의 대륙, 마법의 정점에 선 자들": [
+  "Three continents, and those who stand at the pinnacle of magic",
+  "三つの大陸、魔法の頂点に立つ者たち"
+ ],
+ "3대 초월 마법사 통합 플롯이 공개되었어요.": [
+  "The Three Transcendent Mages combined plot has been released.",
+  "三大超越魔法使いの統合プロットが公開されました。"
+ ],
+ "초월자": [
+  "Transcendent",
+  "超越者"
+ ],
+ "plot:마법의 정점, 3대 초월 마법사": [
+  "plot:Pinnacle of Magic: The Three Transcendent Mages",
+  "plot:魔法の頂点、三大超越魔法使い"
  ]
 }

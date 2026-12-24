@@ -1996,6 +1996,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 플롯 목록: 같은 형식으로 추가하면 카드가 늘어납니다 (url에 제타 플롯 주소를 넣으면 카드를 눌렀을 때 이동)
   const PLOTS = [
+    {title:"마법의 정점, 3대 초월 마법사", added:"2026-12-25", desc:"세 개의 대륙, 마법의 정점에 선 자들", img:"img/plot-transcend.jpg",
+      tags:["판타지", "마법사", "초월자"], url:"https://zeta-ai.io/ko/plots/7699839f-e637-4ed7-87ed-bce9a09885ef/profile"},
     {title:"칠성(七星) : 대륙 최강의 7인", desc:"아르카디아 대륙의 최강자, 일곱 개의 별", img:"img/plot-chilseong-v2.jpg",
       tags:["판타지","로맨스","모험","최강자","순애"], url:"https://zeta-ai.io/ko/plots/1cefd98f-e5cc-4100-bdc2-f10484d49989/profile?share_id=p5wahcy3v"},
     {title:"가장 먼 곳에서 완성되는 붉은 고리", added:"2026-12-13", who:"이브", extra:"공동 제작", desc:"전 초월 마법사 이브, 악을 처단하는 마법사 레이스", img:"img/plot-eve.jpg",
@@ -2166,8 +2168,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"신성한 나무를 지키는 자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
-    {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
-    {name:"초월마법사 통합 플롯", role:"3대 초월마법사 · 전 초월 마법사", desc:"", img:"img/up-transcend.jpg?v=4", plot:1}
+    {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="중요한 이야기">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
@@ -2177,6 +2178,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-25", type:"플롯", title:"마법의 정점, 3대 초월 마법사", text:"3대 초월 마법사 통합 플롯이 공개되었어요.", img:"img/plot-transcend.jpg", go:"plot:마법의 정점, 3대 초월 마법사"},
     {date:"2026-12-24", type:"기능", title:"대륙 지도", text:"세계관 탭의 대륙에서 「대륙 지도 보기」를 누르면 전체 지도를 확대해서 볼 수 있습니다.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"이미지", title:"칠죄종의 총수", text:"설명 창 이미지 2장 추가", img:"img/lead-bio4.jpg", go:"#leadCard"},
     {date:"2026-12-20", type:"비하인드", title:"신좌(神座)를 가르는 단죄", text:"칠죄종의 총수가 신들에게 내리는 집행, 그리고 그 변덕", img:"img/behind-judgment-1.jpg", go:'.scard[data-story="judgment"]', gold:1},
