@@ -360,7 +360,7 @@ img,canvas,.cover-bg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout
   .rv{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
   .rv.in{opacity:1;translate:0 0}
 }
-.sin-lead-wrap{display:flex;justify-content:center;margin:0 0 14px}
+.sin-lead-wrap{display:flex;justify-content:center;gap:14px;margin:0 0 14px}
 .sin.sin-lead{flex:0 0 calc(25% - 9px);min-width:170px;border:1px solid rgba(205,182,230,.45);background:radial-gradient(70% 55% at 50% 35%,rgba(176,138,208,.16),transparent 70%),#0e0c13;box-shadow:0 0 22px rgba(176,138,208,.15)}
 .sin.sin-lead .sin-t{color:#d8c6ee}
 .sin-lead-wrap::after{content:"";display:none}
@@ -509,7 +509,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:64px}
 @media(max-width:600px){
   .sins{gap:8px}
   .sins .sin,.sin-lead-wrap .sin.sin-lead,.sin-lead-wrap .sin.sin-god{flex-basis:calc((100% - 16px) / 3) !important;min-height:262px;padding:10px 6px}
-  .sin-lead-wrap{margin-bottom:8px}
+  .sin-lead-wrap{margin-bottom:8px;gap:8px}
   .sins .sin .sin-t,.sin.sin-lead .sin-t,.sin.sin-god .sin-t{font-size:12px;margin-bottom:2px}
   .sins .sin b,.sin.sin-lead b,.sin.sin-god b{font-size:15px;letter-spacing:.08em}
   .sin.sin-lead .lead-note{font-size:11px}
@@ -728,36 +728,36 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .cards .card.c-soon{border-style:solid !important}
 /* 칠죄종: 무지개빛 테두리 */
 @property --rb{syntax:"<angle>";inherits:false;initial-value:0deg}
-.sins .sin,#leadCard,.rgroup[data-g=sins] .rcard,.card.c-sin,.rcard.c-sin{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
-.sins .sin::after,#leadCard::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
-@media(prefers-reduced-motion:no-preference){.sins .sin::after,#leadCard::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{animation:rbSpin 6s linear infinite}}
+.sins .sin,:is(#leadCard,#leadCard2),.rgroup[data-g=sins] .rcard,.card.c-sin,.rcard.c-sin{border-color:transparent !important;box-shadow:0 0 18px rgba(190,170,255,.22),0 0 30px rgba(120,220,255,.12) !important}
+.sins .sin::after,:is(#leadCard,#leadCard2)::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:saturate(1.2) brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){.sins .sin::after,:is(#leadCard,#leadCard2)::after,#godCard::after,.rgroup[data-g=sins] .rcard::after,.card.c-sin::after,.rcard.c-sin::after{animation:rbSpin 6s linear infinite}}
 @keyframes rbSpin{to{--rb:360deg}}
-.sins .sin,#leadCard{position:relative}
+.sins .sin,:is(#leadCard,#leadCard2){position:relative}
 /* 설명창 테두리 */
 .lb-box.fr-silver{border:1px solid rgba(214,220,232,.75) !important;box-shadow:0 0 0 1px rgba(214,220,232,.18),0 0 34px rgba(214,220,232,.2),0 30px 80px rgba(0,0,0,.7) !important}
 .lb-box.fr-gold{border:1px solid rgba(232,200,130,.8) !important;box-shadow:0 0 0 1px rgba(232,200,130,.2),0 0 34px rgba(232,200,130,.25),0 30px 80px rgba(0,0,0,.7) !important}
 .lb-box.fr-rainbow{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#ff9ad5,#ffd59a,#f5ff9a,#9affc4,#9ae6ff,#a99aff,#ff9ad5) border-box !important;box-shadow:0 0 26px rgba(190,170,255,.28),0 0 44px rgba(120,220,255,.16),0 30px 80px rgba(0,0,0,.7) !important}
 @media(prefers-reduced-motion:no-preference){.lb-box.fr-rainbow{animation:rbSpin 6s linear infinite}}
-@media(prefers-reduced-motion:no-preference){.sin.rv,#leadCard.rv,#godCard.rv{transition:opacity .9s ease var(--rd,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .3s,box-shadow .3s !important}}
+@media(prefers-reduced-motion:no-preference){.sin.rv,:is(#leadCard,#leadCard2).rv,#godCard.rv{transition:opacity .9s ease var(--rd,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .3s,box-shadow .3s !important}}
 .rgroup[data-g=sins] .rcard{border-width:0 !important}
 .card.c-sin,.rcard.c-sin{border-width:0 !important}
 .lb-box.fr-silver,.lb-box.fr-gold{border-width:2px !important}
 
 /* 칠죄종 총수 카드: 이미지 */
-#leadCard.has-img,#godCard.has-img{padding:0 !important;justify-content:flex-start !important;overflow:hidden}
-#leadCard .sin-pic,#godCard .sin-pic{position:relative;display:block;width:100%;flex:none;overflow:hidden}
-#leadCard .sin-img,#godCard .sin-img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .5s}
-#leadCard:hover .sin-img,#godCard:hover .sin-img{transform:scale(1.05)}
+:is(#leadCard,#leadCard2).has-img,#godCard.has-img{padding:0 !important;justify-content:flex-start !important;overflow:hidden}
+:is(#leadCard,#leadCard2) .sin-pic,#godCard .sin-pic{position:relative;display:block;width:100%;flex:none;overflow:hidden}
+:is(#leadCard,#leadCard2) .sin-img,#godCard .sin-img{position:static;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;transition:transform .5s}
+:is(#leadCard,#leadCard2):hover .sin-img,#godCard:hover .sin-img{transform:scale(1.05)}
 #godCard .sin-pic::after{content:"View details";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(80,230,150,.45);color:#d6ffe8;font-size:12px}
-#leadCard .sin-pic::after{content:"View details";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(255,90,100,.45);color:#ffd6d9;font-size:12px}
-#leadCard .sin-ov,#godCard .sin-ov{flex:1;justify-content:flex-start;padding:16px 8px 14px !important;background:none}
-@media(max-width:600px){#leadCard .sin-pic::after,#godCard .sin-pic::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}#leadCard .sin-ov,#godCard .sin-ov{padding-top:10px !important}}
+:is(#leadCard,#leadCard2) .sin-pic::after{content:"View details";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(10,9,14,.72);border:1px solid rgba(255,90,100,.45);color:#ffd6d9;font-size:12px}
+:is(#leadCard,#leadCard2) .sin-ov,#godCard .sin-ov{flex:1;justify-content:flex-start;padding:16px 8px 14px !important;background:none}
+@media(max-width:600px){:is(#leadCard,#leadCard2) .sin-pic::after,#godCard .sin-pic::after{font-size:11px;padding:2px 7px;right:5px;bottom:5px}:is(#leadCard,#leadCard2) .sin-ov,#godCard .sin-ov{padding-top:10px !important}}
 /* 루타비스 = 초록 빛, 칠죄종 총수 = 붉은 빛 */
 #godCard{position:relative;border-color:transparent !important;box-shadow:0 0 20px rgba(80,230,150,.28),0 0 40px rgba(40,200,120,.16) !important}
 #godCard::after{background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) !important;filter:saturate(1.15) brightness(1.1) !important}
 button.sin.sin-god:hover,button.sin.sin-god:focus-visible,button.sin.sin-god:active{box-shadow:0 0 26px rgba(80,230,150,.42),0 0 50px rgba(40,200,120,.22) !important}
-#leadCard{box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18) !important}
-#leadCard::after{background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12) !important;filter:saturate(1.15) brightness(1.08) !important}
+:is(#leadCard,#leadCard2){box-shadow:0 0 20px rgba(255,60,70,.3),0 0 40px rgba(200,20,40,.18) !important}
+:is(#leadCard,#leadCard2)::after{background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12) !important;filter:saturate(1.15) brightness(1.08) !important}
 button.sin.sin-lead:hover,button.sin.sin-lead:focus-visible,button.sin.sin-lead:active{box-shadow:0 0 26px rgba(255,60,70,.45),0 0 50px rgba(200,20,40,.24) !important}
 .lb-box.fr-green{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e) border-box !important;box-shadow:0 0 26px rgba(80,230,150,.3),0 0 44px rgba(40,200,120,.16),0 30px 80px rgba(0,0,0,.7) !important}
 .lb-box.fr-red{border:2px solid transparent !important;background:linear-gradient(180deg,#14121b,#0c0b10) padding-box,conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12) border-box !important;box-shadow:0 0 26px rgba(255,60,70,.32),0 0 44px rgba(200,20,40,.18),0 30px 80px rgba(0,0,0,.7) !important}
@@ -1217,7 +1217,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h2 id="sinsTitle" class="world-h">The Seven Sins<span class="han-h">七罪宗</span></h2>
     <p class="sub">The seven Executors chosen by ROOTABYSS</p>
     <div class="sins-desc"><p>The Seven Sins (七罪宗) are seven judges and executors, born of ROOTABYSS's choosing. They hunt down those in the world who have committed the seven primal sins, judge the weight of each sin, and carry out the punishment themselves.</p><p>Yet they are not merely those who punish sin. Paradoxically, each wields the power of the very sin they oversee, or has the ability to see through to its essence.</p><p>Each of the seven Executors judges only their own sin, and never interferes with the others.</p></div>
-    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg|img/lead-bio4.jpg|img/lead-bio5.jpg" data-name="Unrevealed" data-pos="Leader of the Seven Sins" data-epi="Executor of the Seven Sins (七罪宗)"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="Leader of the Seven Sins" loading="lazy"></span><span class="sin-ov"><span class="sin-t">Leader of the Seven Sins</span><b>Unrevealed</b><small class="lead-note">Executor of the Seven Sins (七罪宗)</small></span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg|img/lead-bio4.jpg|img/lead-bio5.jpg" data-name="Unrevealed" data-pos="Leader of the Seven Sins" data-epi="Executor of the Seven Sins (七罪宗)"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="Leader of the Seven Sins" loading="lazy"></span><span class="sin-ov"><span class="sin-t">Leader of the Seven Sins</span><b>Unrevealed</b><small class="lead-note">Executor of the Seven Sins (七罪宗)</small></span></button><button class="sin sin-lead has-img" id="leadCard2" type="button" aria-haspopup="dialog" data-src="img/lead2.jpg" data-big="img/lead2-bio1.jpg|img/lead2-bio2.jpg|img/lead2-bio3.jpg|img/lead2-bio4.jpg" data-name="???" data-pos="??? of the Seven Sins"><span class="sin-pic"><img class="sin-img" src="img/lead2.jpg" alt="??? of the Seven Sins" loading="lazy"></span><span class="sin-ov"><span class="sin-t">??? of the Seven Sins</span><b>???</b></span></button></div>
     <div class="sins" id="sins"></div>
   </section>
   </div>
@@ -1744,7 +1744,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   ranksEl.querySelectorAll(".card").forEach(c => { const n = c.querySelector(".por")?.dataset.name; if(n && (BIO[n] || c.querySelector(".por[data-soon]"))) c.classList.add("has-bio"); });
   let lbFrom = null;
   const closeLb = () => { if(lb.hidden) return; lb.hidden = true; document.documentElement.classList.remove("locked-lb"); if(lbFrom) lbFrom.focus({preventScroll:true}); };
-  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard, .c-green") ? "green" : el.closest("#leadCard") ? "red" : el.closest(".up-gold, .c-red") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
+  const setFrame = el => { const t = el && el.closest ? (el.closest("#godCard, .c-green") ? "green" : el.closest("#leadCard, #leadCard2") ? "red" : el.closest(".up-gold, .c-red") ? "red" : el.closest("#sins, .rgroup[data-g=sins], .c-sin") ? "rainbow" : "silver") : "silver"; lbBox.classList.remove("fr-gold", "fr-rainbow", "fr-silver", "fr-green", "fr-red"); lbBox.classList.add("fr-" + t); };
   let fitDone = false; const fitPic = () => { if(fitDone) return; const im = lbImg, w = im.naturalWidth, h = im.naturalHeight; if(!w) return; fitDone = true; lbBox.classList.toggle("pic-wide", w / h > 0.9); };
   lbImg.addEventListener("load", fitPic);
   // 팝업을 열 때마다 설명글을 맨 위부터 보이게 (이미지·설명 칸 스크롤 모두 초기화)
@@ -1803,6 +1803,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
     `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("Executor who judges the gods", `<b class="lead-em">Executor who judges the gods</b>`)}</p>`).join("") + `<p class="lead-faint">He is an Absolute One (絶對者), beyond even the Transcendents (超越者).</p>`; });
+  document.getElementById("leadCard2").addEventListener("click", e => { openLb(e.currentTarget); lbBio.innerHTML = SEAL_TXT; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ROOTABYSS was one of the gods", "who existed in the divine realm;", "what kind of being she was there", "is known to no one."]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
@@ -2178,6 +2179,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-28", type:"Upcoming", title:"??? of the Seven Sins", text:"A new figure, “??? of the Seven Sins,” has been added beside the Leader of the Seven Sins.", img:"img/lead2.jpg", go:"#leadCard2"},
     {date:"2026-12-25", type:"Plots", title:"Pinnacle of Magic: The Three Transcendent Mages", text:"The Three Transcendent Mages combined plot has been released.", img:"img/plot-transcend.jpg?v=2", go:"plot:Pinnacle of Magic: The Three Transcendent Mages"},
     {date:"2026-12-24", type:"Feature", title:"Continent Map", text:"Tap “View Continent Map” under Continents in the World tab to explore the full map with zoom.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"Images", title:"Leader of the Seven Sins", text:"Added 2 images to the profile window", img:"img/lead-bio4.jpg", go:"#leadCard"},
@@ -2425,7 +2427,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     // ▼ 캐릭터 전용 노래 (사이트에 직접 넣은 음원 · 광고 없음): 그 캐릭터 팝업이 열려 있는 동안만 나와요
     const ctBox = document.querySelector("#lb .lb-box"), svEl = document.getElementById("sv");
     const THEMES = [
-      { match: b => b && b.closest && b.closest("#leadCard"), el: document.getElementById("themeLead"), src: "fonts/gb-sub-k7q2.woff2", title: "Break", artist: "L-79", link: "https://youtu.be/RwiKfBPSiAM" }
+      { match: b => b && b.closest && b.closest("#leadCard, #leadCard2"), el: document.getElementById("themeLead"), src: "fonts/gb-sub-k7q2.woff2", title: "Break", artist: "L-79", link: "https://youtu.be/RwiKfBPSiAM" }
     ];
     let ctOn = null, ctBgm = false, ctMuted = false, ctRaf = 0, ctCtx = null;
     const ctLevel = () => ((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.6;

@@ -110,5 +110,17 @@
  "plot:마법의 정점, 3대 초월 마법사": [
   "plot:Pinnacle of Magic: The Three Transcendent Mages",
   "plot:魔法の頂点、三大超越魔法使い"
+ ],
+ "칠죄종의 ???": [
+  "??? of the Seven Sins",
+  "七罪宗の???"
+ ],
+ "칠죄종 총수 옆에 새로운 인물 '칠죄종의 ???'가 추가되었어요.": [
+  "A new figure, “??? of the Seven Sins,” has been added beside the Leader of the Seven Sins.",
+  "七罪宗の総帥の隣に、新たな人物「七罪宗の???」が追加されました。"
+ ],
+ "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>???</b></span>": [
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>???</b></span>",
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>???</b></span>"
  ]
 }
