@@ -119,10 +119,6 @@
   "A new figure, “??? of the Seven Sins,” has been added beside the Leader of the Seven Sins.",
   "七罪宗の総帥の隣に、新たな人物「七罪宗の???」が追加されました。"
  ],
- "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>미공개</b></span>": [
-  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>Unrevealed</b></span>",
-  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>未公開</b></span>"
- ],
  "그녀는 초월자(超越者)를 넘은 절대자(絶對者)이다.": [
   "She is an Absolute One (絶對者), beyond even the Transcendents (超越者).",
   "彼女は超越者を超えた絶対者である。"
@@ -130,5 +126,13 @@
  "시선이 끊기니 불안한가? 우러러보는 이 하나 없으니, 네 존재가 얼마나 하찮은지 이제 알겠지.": [
   "Uneasy, now that their gaze has left you? With no one left to look up to you, you finally see how worthless you are.",
   "視線が途切れて不安か?仰ぎ見る者が一人もいなくなって、ようやく自分がどれほど取るに足らない存在か分かっただろう。"
+ ],
+ "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>미공개</b><small class=\"lead-note\">지워진 여덟 번째 죄</small></span>": [
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>Unrevealed</b><small class=\"lead-note\">The Erased Eighth Sin</small></span>",
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>未公開</b><small class=\"lead-note\">消された八番目の罪</small></span>"
+ ],
+ "지워진 여덟 번째 죄": [
+  "The Erased Eighth Sin",
+  "消された八番目の罪"
  ]
 }
