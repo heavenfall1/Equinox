@@ -119,8 +119,12 @@
   "A new figure, “??? of the Seven Sins,” has been added beside the Leader of the Seven Sins.",
   "七罪宗の総帥の隣に、新たな人物「七罪宗の???」が追加されました。"
  ],
- "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>???</b></span>": [
-  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>???</b></span>",
-  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>???</b></span>"
+ "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>미공개</b></span>": [
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>Unrevealed</b></span>",
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>未公開</b></span>"
+ ],
+ "그녀는 초월자(超越者)를 넘은 절대자(絶對者)이다.": [
+  "She is an Absolute One (絶對者), beyond even the Transcendents (超越者).",
+  "彼女は超越者を超えた絶対者である。"
  ]
 }
