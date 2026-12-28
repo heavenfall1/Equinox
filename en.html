@@ -1416,6 +1416,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 인물 설명: 이름을 키로 문단을 넣으면 카드에 '설명 보기'가 붙어요 ("> "로 시작하면 인용구)
   const BIO = {
+    "Being a Nun Is So Exhausting": ["A great cathedral stands at the heart of the Avalon Relief Imperial Dominion in eastern Lumiel. There lives Sister Veronica, whose confessional never lacks for visitors. Drawn by her striking beauty, people line up one after another, each carrying a story of their own, yet Veronica has never once complained or turned anyone away; she takes them all in. But between the endless confessions and her crushing daily duties, she lives with a deep, ever-present weariness."],
  "Cynthia": [
   "Cynthia is a transcendent being beyond comparison with any other power in Arcadia. No one knows when or where she appeared; all that is known is that she was brought into this world by someone.",
   "She did not prove her strength through long battles and achievements like the other Stars. Her power was so overwhelming that opponents could feel it before the fight had even begun.",
@@ -2184,7 +2185,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"Claire", added:"2026-12-07", role:"Sea Moon of Nergas", desc:"Flash of the Thunder Moon", img:"img/claire.jpg"},
     {name:"Eiren de Fleur", added:"2026-12-11", role:"Guardian of the Sacred Tree", desc:"Sword Maiden of the Sacred Tree", img:"img/eiren.jpg"},
-    {name:"Three Disciples Who Follow Me", role:"", desc:"", img:"img/up-disciples.jpg", extra:1}
+    {name:"Three Disciples Who Follow Me", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
+    {name:"Being a Nun Is So Exhausting", added:"2026-12-28", role:"Sister Veronica", desc:"", img:"img/up-veronica.jpg", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="View ${esc(u.name)} details">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">Upcoming</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "Side Story" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="Key story">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">Upcoming</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "Side Story" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
@@ -2194,6 +2196,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-28", type:"Upcoming", title:"Being a Nun Is So Exhausting", text:"A new plot, “Being a Nun Is So Exhausting,” has been added as coming soon.", img:"img/up-veronica.jpg", go:'.up-card[data-name="Being a Nun Is So Exhausting"]'},
     {date:"2026-12-28", type:"Upcoming", title:"??? of the Seven Sins", text:"The eighth sin, erased from the records of the Seven Sins, has revealed herself.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
     {date:"2026-12-25", type:"Plots", title:"Pinnacle of Magic: The Three Transcendent Mages", text:"The Three Transcendent Mages combined plot has been released.", img:"img/plot-transcend.jpg?v=2", go:"plot:Pinnacle of Magic: The Three Transcendent Mages"},
     {date:"2026-12-24", type:"Feature", title:"Continent Map", text:"Tap “View Continent Map” under Continents in the World tab to explore the full map with zoom.", img:"img/continent-map.jpg", go:"#mapOpen"},

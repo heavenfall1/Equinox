@@ -1416,6 +1416,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 인물 설명: 이름을 키로 문단을 넣으면 카드에 '설명 보기'가 붙어요 ("> "로 시작하면 인용구)
   const BIO = {
+    "수녀님은 너무 힘들어": ["루미엘 대륙 동부, 아발론 구호 황제국령의 중심에 자리한 대성당. 그곳에는 유독 신도들의 발길이 끊이지 않는 수녀 베로니카가 있다. 빼어난 외모 탓에 저마다 사연을 들고 그녀의 고해소를 찾는 이들이 줄을 잇지만, 베로니카는 단 한 번도 불평하거나 내치지 않고 모두 받아준다. 다만 끝없이 이어지는 고해성사와 과중한 일과 탓에, 그녀는 늘 짙은 피로를 안고 살아간다."],
  "신시아": [
   "신시아는 아르카디아에 존재하는 그 어떤 강자와도 비교하기 어려운 초월적인 존재다. 그녀가 언제, 어디에서 나타났는지는 아무도 모르며, 누군가에 의해 이 세상에 나타난 존재라는 사실만이 알려져 있다.",
   "그녀는 다른 칠성처럼 오랜 전투와 업적을 통해 자신의 강함을 증명한 것이 아니다. 그녀의 힘은 싸움을 시작하기도 전에 상대가 느낄 수 있을 정도로 압도적이었다.",
@@ -2184,7 +2185,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPCOMING = [
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"신성한 나무를 지키는 자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
-    {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1}
+    {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
+    {name:"수녀님은 너무 힘들어", added:"2026-12-28", role:"수녀 베로니카", desc:"", img:"img/up-veronica.jpg", plot:1}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="중요한 이야기">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
@@ -2194,6 +2196,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-28", type:"공개 예정", title:"수녀님은 너무 힘들어", text:"새로운 플롯 '수녀님은 너무 힘들어'가 공개 예정으로 추가되었어요.", img:"img/up-veronica.jpg", go:'.up-card[data-name="수녀님은 너무 힘들어"]'},
     {date:"2026-12-28", type:"공개 예정", title:"칠죄종의 ???", text:"칠죄종의 기록에서 지워진 여덟 번째 죄가 모습을 드러냈어요.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
     {date:"2026-12-25", type:"플롯", title:"마법의 정점, 3대 초월 마법사", text:"3대 초월 마법사 통합 플롯이 공개되었어요.", img:"img/plot-transcend.jpg?v=2", go:"plot:마법의 정점, 3대 초월 마법사"},
     {date:"2026-12-24", type:"기능", title:"대륙 지도", text:"세계관 탭의 대륙에서 「대륙 지도 보기」를 누르면 전체 지도를 확대해서 볼 수 있습니다.", img:"img/continent-map.jpg", go:"#mapOpen"},
