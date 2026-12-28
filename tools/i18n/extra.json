@@ -134,5 +134,13 @@
  "지워진 여덟 번째 죄": [
   "The Erased Eighth Sin",
   "消された八番目の罪"
+ ],
+ "</span><span class=\"sin-ov\"><span class=\"sin-t\">칠죄종의 ???</span><b>미공개</b>": [
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">??? of the Seven Sins</span><b>Unrevealed</b>",
+  "</span><span class=\"sin-ov\"><span class=\"sin-t\">七罪宗の???</span><b>未公開</b>"
+ ],
+ "지워진 여덟 번째 죄</small></span>": [
+  "The Erased Eighth Sin</small></span>",
+  "消された八番目の罪</small></span>"
  ]
 }
