@@ -143,10 +143,6 @@
   "The Erased Eighth Sin</small></span>",
   "消された八番目の罪</small></span>"
  ],
- "교리와 경전, 천상의 서고에서조차 지워진 존재다.": [
-  "She has been erased from doctrine and scripture, even from the Celestial Archives.",
-  "教理と経典、天上の書庫からさえ消された存在だ。"
- ],
  "신을 심판하는 집행관으로 전해지나, 신들조차 그 자리와 이름을 알지 못한다.": [
   "She is said to be an Executor who judges the gods, yet even the gods know neither her place nor her name.",
   "神を裁く執行官と伝えられるが、神々でさえその座も名も知らない。"
@@ -178,5 +174,9 @@
  "등장": [
   "Appeared",
   "登場"
+ ],
+ "그녀는 교리와 경전, 천상의 서고에서조차 지워진 존재다.": [
+  "She has been erased from doctrine and scripture, even from the Celestial Archives.",
+  "彼女は、教理と経典、天上の書庫からさえ消された存在だ。"
  ]
 }

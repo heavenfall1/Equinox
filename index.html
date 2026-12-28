@@ -1820,7 +1820,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
     `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
   const LEAD2_QUOTE = "시선이 끊기니 불안한가? 우러러보는 이 하나 없으니, 네 존재가 얼마나 하찮은지 이제 알겠지.";
-  const LEAD2_BIO = ["교리와 경전, 천상의 서고에서조차 지워진 존재다.", "신을 심판하는 집행관으로 전해지나, 신들조차 그 자리와 이름을 알지 못한다.", "기록된 적 없는 심판이 내려진 뒤에야, 그제야 공백이 남았다는 사실이 드러난다."];
+  const LEAD2_BIO = ["그녀는 교리와 경전, 천상의 서고에서조차 지워진 존재다.", "신을 심판하는 집행관으로 전해지나, 신들조차 그 자리와 이름을 알지 못한다.", "기록된 적 없는 심판이 내려진 뒤에야, 그제야 공백이 남았다는 사실이 드러난다."];
   document.getElementById("leadCard2").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML = `<blockquote>“${esc(LEAD2_QUOTE)}”</blockquote>` + LEAD2_BIO.map(t => `<p>${esc(t).replace("신을 심판하는 집행관", `<b class="lead-em">신을 심판하는 집행관</b>`)}</p>`).join("") + `<p class="lead-faint">그녀는 초월자(超越者)를 넘은 절대자(絶對者)이다.</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["루타비스는 신계에 존재하던", "신들 중 한 명으로,", "신계에서 어떤 존재였는지는", "아무에게도 알려져 있지 않다."]];
