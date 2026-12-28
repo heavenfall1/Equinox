@@ -907,6 +907,7 @@ html.sucking .langbar{opacity:0;transition:opacity 1.2s}
 .upd-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .upd-ty{align-self:flex-start;margin-bottom:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid currentColor}
 .t-img{color:#8fe0d2}.t-txt{color:#cdd3e6}.t-bh{color:#ff9aa6}.t-plot{color:#f0cf74}.t-up{color:#c9a8ff}.t-fn{color:#f4efe4}
+.t-new{color:#ff8a93}
 .upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
 .upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
 .upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
@@ -2197,7 +2198,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
     {date:"2026-12-28", type:"公開予定", title:"シスターはとても大変", text:"新しいプロット「シスターはとても大変」が公開予定に追加されました。", img:"img/up-veronica.jpg", go:'.up-card[data-name="シスターはとても大変"]'},
-    {date:"2026-12-28", type:"公開予定", title:"七罪宗の???", text:"七罪宗の記録から消された八番目の罪が、その姿を現しました。", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
+    {date:"2026-12-28", type:"登場", title:"七罪宗の???", text:"七罪宗の記録から消された八番目の罪が、その姿を現しました。", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
     {date:"2026-12-25", type:"プロット", title:"魔法の頂点、三大超越魔法使い", text:"三大超越魔法使いの統合プロットが公開されました。", img:"img/plot-transcend.jpg?v=2", go:"plot:魔法の頂点、三大超越魔法使い"},
     {date:"2026-12-24", type:"機能", title:"大陸マップ", text:"世界観タブの大陸で「大陸マップを見る」を押すと、マップ全体を拡大して見られます。", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"画像", title:"七罪宗の総帥", text:"説明ウィンドウに画像を2枚追加", img:"img/lead-bio4.jpg", go:"#leadCard"},
@@ -2240,7 +2241,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPD_KEEP = 30; // 최근 30일 안의 소식만 보여줘요
   {
     const list = document.getElementById("updList");
-    const TYPE_CLS = {"画像":"t-img","説明":"t-txt","裏話":"t-bh","プロット":"t-plot","公開予定":"t-up","機能":"t-fn"};
+    const TYPE_CLS = {"画像":"t-img","説明":"t-txt","裏話":"t-bh","プロット":"t-plot","公開予定":"t-up","機能":"t-fn","登場":"t-new"};
     const ago = d => (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) / 864e5;
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});

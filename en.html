@@ -907,6 +907,7 @@ html.sucking .langbar{opacity:0;transition:opacity 1.2s}
 .upd-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .upd-ty{align-self:flex-start;margin-bottom:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid currentColor}
 .t-img{color:#8fe0d2}.t-txt{color:#cdd3e6}.t-bh{color:#ff9aa6}.t-plot{color:#f0cf74}.t-up{color:#c9a8ff}.t-fn{color:#f4efe4}
+.t-new{color:#ff8a93}
 .upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
 .upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
 .upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
@@ -2197,7 +2198,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
     {date:"2026-12-28", type:"Upcoming", title:"Being a Nun Is So Exhausting", text:"A new plot, “Being a Nun Is So Exhausting,” has been added as coming soon.", img:"img/up-veronica.jpg", go:'.up-card[data-name="Being a Nun Is So Exhausting"]'},
-    {date:"2026-12-28", type:"Upcoming", title:"??? of the Seven Sins", text:"The eighth sin, erased from the records of the Seven Sins, has revealed herself.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
+    {date:"2026-12-28", type:"Appeared", title:"??? of the Seven Sins", text:"The eighth sin, erased from the records of the Seven Sins, has revealed herself.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
     {date:"2026-12-25", type:"Plots", title:"Pinnacle of Magic: The Three Transcendent Mages", text:"The Three Transcendent Mages combined plot has been released.", img:"img/plot-transcend.jpg?v=2", go:"plot:Pinnacle of Magic: The Three Transcendent Mages"},
     {date:"2026-12-24", type:"Feature", title:"Continent Map", text:"Tap “View Continent Map” under Continents in the World tab to explore the full map with zoom.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"Images", title:"Leader of the Seven Sins", text:"Added 2 images to the profile window", img:"img/lead-bio4.jpg", go:"#leadCard"},
@@ -2240,7 +2241,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPD_KEEP = 30; // 최근 30일 안의 소식만 보여줘요
   {
     const list = document.getElementById("updList");
-    const TYPE_CLS = {"Images":"t-img","Description":"t-txt","Behind":"t-bh","Plots":"t-plot","Upcoming":"t-up","Feature":"t-fn"};
+    const TYPE_CLS = {"Images":"t-img","Description":"t-txt","Behind":"t-bh","Plots":"t-plot","Upcoming":"t-up","Feature":"t-fn","Appeared":"t-new"};
     const ago = d => (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) / 864e5;
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});

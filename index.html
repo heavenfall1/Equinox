@@ -907,6 +907,7 @@ html.sucking .langbar{opacity:0;transition:opacity 1.2s}
 .upd-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .upd-ty{align-self:flex-start;margin-bottom:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid currentColor}
 .t-img{color:#8fe0d2}.t-txt{color:#cdd3e6}.t-bh{color:#ff9aa6}.t-plot{color:#f0cf74}.t-up{color:#c9a8ff}.t-fn{color:#f4efe4}
+.t-new{color:#ff8a93}
 .upd-tx b{font-size:15px;line-height:1.35;color:#f6efe0;word-break:keep-all}
 .upd-tx small{font-size:12.5px;line-height:1.5;color:rgba(220,212,195,.6);word-break:keep-all}
 .upd-ar{flex:none;font-size:22px;color:rgba(232,200,130,.7)}
@@ -2197,7 +2198,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
     {date:"2026-12-28", type:"공개 예정", title:"수녀님은 너무 힘들어", text:"새로운 플롯 '수녀님은 너무 힘들어'가 공개 예정으로 추가되었어요.", img:"img/up-veronica.jpg", go:'.up-card[data-name="수녀님은 너무 힘들어"]'},
-    {date:"2026-12-28", type:"공개 예정", title:"칠죄종의 ???", text:"칠죄종의 기록에서 지워진 여덟 번째 죄가 모습을 드러냈어요.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
+    {date:"2026-12-28", type:"등장", title:"칠죄종의 ???", text:"칠죄종의 기록에서 지워진 여덟 번째 죄가 모습을 드러냈어요.", img:"img/lead2.jpg", go:"#leadCard2", plat:1},
     {date:"2026-12-25", type:"플롯", title:"마법의 정점, 3대 초월 마법사", text:"3대 초월 마법사 통합 플롯이 공개되었어요.", img:"img/plot-transcend.jpg?v=2", go:"plot:마법의 정점, 3대 초월 마법사"},
     {date:"2026-12-24", type:"기능", title:"대륙 지도", text:"세계관 탭의 대륙에서 「대륙 지도 보기」를 누르면 전체 지도를 확대해서 볼 수 있습니다.", img:"img/continent-map.jpg", go:"#mapOpen"},
     {date:"2026-12-20", type:"이미지", title:"칠죄종의 총수", text:"설명 창 이미지 2장 추가", img:"img/lead-bio4.jpg", go:"#leadCard"},
@@ -2240,7 +2241,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   const UPD_KEEP = 30; // 최근 30일 안의 소식만 보여줘요
   {
     const list = document.getElementById("updList");
-    const TYPE_CLS = {"이미지":"t-img","설명":"t-txt","비하인드":"t-bh","플롯":"t-plot","공개 예정":"t-up","기능":"t-fn"};
+    const TYPE_CLS = {"이미지":"t-img","설명":"t-txt","비하인드":"t-bh","플롯":"t-plot","공개 예정":"t-up","기능":"t-fn","등장":"t-new"};
     const ago = d => (Date.now() - new Date(d + "T00:00:00+09:00").getTime()) / 864e5;
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});
