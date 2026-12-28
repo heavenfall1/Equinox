@@ -2186,7 +2186,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"신성한 나무를 지키는 자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
-    {name:"수녀님은 너무 힘들어", added:"2026-12-28", role:"수녀 베로니카", desc:"", img:"img/up-veronica.jpg", plot:1}
+    {name:"수녀님은 너무 힘들어", added:"2026-12-28", role:"수녀 베로니카", desc:"", img:"img/up-veronica.jpg"}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="${esc(u.name)} 설명 보기">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="중요한 이야기">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">공개 예정</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "번외" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")

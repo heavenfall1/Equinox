@@ -2186,7 +2186,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"クレア", added:"2026-12-07", role:"ネルガスの海月", desc:"雷月の閃光", img:"img/claire.jpg"},
     {name:"エイレン・ド・フルール", added:"2026-12-11", role:"神聖なる木を守る者", desc:"神木の剣姫", img:"img/eiren.jpg"},
     {name:"私に従う三人の弟子", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
-    {name:"シスターはとても大変", added:"2026-12-28", role:"修道女ヴェロニカ", desc:"", img:"img/up-veronica.jpg", plot:1}
+    {name:"シスターはとても大変", added:"2026-12-28", role:"修道女ヴェロニカ", desc:"", img:"img/up-veronica.jpg"}
   ];
   document.getElementById("upList").innerHTML = UPCOMING.length
     ? UPCOMING.map(u => `<article class="up-card${u.plot ? " up-plot" : ""}${u.gold ? " up-gold" : ""}${GREEN.has(u.name) ? " c-green" : ""}" role="button" tabindex="0" data-src="${esc(u.img || "")}" data-name="${esc(u.name)}" data-pos="${esc(u.role)}" data-epi="${esc(u.desc || "")}" data-soon="1"${u.big ? ` data-big="${esc(u.big)}"` : ""} aria-label="${esc(u.name)}の説明を見る">${u.img ? `<span class="up-img"><img src="${esc(u.img)}" alt="${esc(u.name)}" loading="lazy"><span class="up-badge">公開予定</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "番外" : esc(u.extra)}</span>` : ""}${u.gold ? `<span class="key-star" aria-label="重要なストーリー">★</span>` : ""}</span>` : `<span class="up-img up-img-empty" aria-hidden="true"><span class="up-badge">公開予定</span>${u.extra ? `<span class="extra-badge">${u.extra === 1 ? "番外" : esc(u.extra)}</span>` : ""}</span>`}<span class="up-t">${u.role ? `<span class="up-when">${esc(u.role).replace(/\n/g, "<br>")}</span>` : ""}<h3>${esc(u.name)}</h3>${u.desc ? `<p>${esc(u.desc)}</p>` : ""}</span></article>`).join("")
