@@ -1217,7 +1217,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <h2 id="sinsTitle" class="world-h">七罪宗<span class="han-h">七罪宗</span></h2>
     <p class="sub">ルタビスが選んだ七人の執行官</p>
     <div class="sins-desc"><p>七罪宗は、ルタビスに選ばれて誕生した七人の審判官にして執行官である。彼らは世界で七つの根源的な罪を犯した者たちを探し出し、その罪の重さを裁いて自ら刑罰を執行する。</p><p>しかし彼らは、ただ罪を罰するだけの者たちではない。逆説的に、自らが担う罪の権能を操ったり、その本質を見抜く力を持っている。</p><p>七人の執行官はそれぞれ自らの罪だけを裁き、他の罪には関与しない。</p></div>
-    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg|img/lead-bio4.jpg|img/lead-bio5.jpg" data-name="未公開" data-pos="七罪宗の総帥" data-epi="七罪宗の執行官"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="七罪宗の総帥" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の総帥</span><b>未公開</b><small class="lead-note">七罪宗の執行官</small></span></button><button class="sin sin-lead has-img" id="leadCard2" type="button" aria-haspopup="dialog" data-src="img/lead2.jpg" data-big="img/lead2-bio1.jpg|img/lead2-bio2.jpg|img/lead2-bio3.jpg|img/lead2-bio4.jpg" data-name="未公開" data-pos="七罪宗の???"><span class="sin-pic"><img class="sin-img" src="img/lead2.jpg" alt="七罪宗の???" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の???</span><b>未公開</b></span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard" type="button" aria-haspopup="dialog" data-src="img/lead.jpg" data-big="img/lead-bio.jpg|img/lead-bio2.jpg|img/lead-bio3.jpg|img/lead-bio4.jpg|img/lead-bio5.jpg" data-name="未公開" data-pos="七罪宗の総帥" data-epi="七罪宗の執行官"><span class="sin-pic"><img class="sin-img" src="img/lead.jpg" alt="七罪宗の総帥" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の総帥</span><b>未公開</b><small class="lead-note">七罪宗の執行官</small></span></button></div>
+    <div class="sin-lead-wrap"><button class="sin sin-lead has-img" id="leadCard2" type="button" aria-haspopup="dialog" data-src="img/lead2.jpg" data-big="img/lead2-bio1.jpg|img/lead2-bio2.jpg|img/lead2-bio3.jpg|img/lead2-bio4.jpg" data-name="未公開" data-pos="七罪宗の???"><span class="sin-pic"><img class="sin-img" src="img/lead2.jpg" alt="七罪宗の???" loading="lazy"></span><span class="sin-ov"><span class="sin-t">七罪宗の???</span><b>未公開</b></span></button></div>
     <div class="sins" id="sins"></div>
   </section>
   </div>
@@ -1803,7 +1804,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   };
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
     `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
-  document.getElementById("leadCard2").addEventListener("click", e => { openLb(e.currentTarget); lbBio.innerHTML = SEAL_TXT + `<p class="lead-faint">彼女は超越者を超えた絶対者である。</p>`; });
+  const LEAD2_QUOTE = "視線が途切れて不安か?仰ぎ見る者が一人もいなくなって、ようやく自分がどれほど取るに足らない存在か分かっただろう。";
+  document.getElementById("leadCard2").addEventListener("click", e => { openLb(e.currentTarget); lbBio.innerHTML = `<blockquote>“${esc(LEAD2_QUOTE)}”</blockquote>` + SEAL_TXT + `<p class="lead-faint">彼女は超越者を超えた絶対者である。</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ルタビスは神界に存在した", "神々の一柱であり、", "神界でどのような存在だったのかは", "誰にも知られていない。"]];
   document.getElementById("godCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
