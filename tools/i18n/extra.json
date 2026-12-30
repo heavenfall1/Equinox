@@ -274,5 +274,45 @@
  "<span class=\"scard-t\"><span class=\"scard-k\">비하인드 스토리</span><span class=\"scard-n\">경전(經典) 밖의 물음</span><span class=\"scard-more\">이야기 보기</span></span>": [
   "<span class=\"scard-t\"><span class=\"scard-k\">Behind story</span><span class=\"scard-n\">A Question Beyond Scripture</span><span class=\"scard-more\">Read story</span></span>",
   "<span class=\"scard-t\"><span class=\"scard-k\">ビハインドストーリー</span><span class=\"scard-n\">経典の外の問い</span><span class=\"scard-more\">物語を見る</span></span>"
+ ],
+ "진실은 없다.": [
+  "There Is No Truth.",
+  "真実はない。"
+ ],
+ "사선을 사이에 두고 각자 뒤돌아보는 은발의 수녀와 흑발의 남자": [
+  "A silver-haired nun and a black-haired man, each looking back across a diagonal line",
+  "斜めの線を挟んで、それぞれ振り返る銀髪の修道女と黒髪の男"
+ ],
+ "귀에 닿는 모든 말을 믿지 말라.": [
+  "Believe no word that reaches your ears.",
+  "耳に届くすべての言葉を信じるな。"
+ ],
+ "<span class=\"ph\">별은 영원할 것처럼 빛나다 떨어지고,</span> <span class=\"ph\">바다는 잔잔한 얼굴로 배를 삼키며,</span> <span class=\"ph\">달은 밤마다 다른 얼굴로 떠오른다.</span>": [
+  "<span class=\"ph\">Stars shine as if they would last forever, then fall;</span> <span class=\"ph\">the sea swallows ships with a calm face;</span> <span class=\"ph\">and the moon rises each night with a different face.</span>",
+  "<span class=\"ph\">星は永遠であるかのように輝いては落ち、</span> <span class=\"ph\">海は穏やかな顔で船を呑み込み、</span> <span class=\"ph\">月は夜ごとに違う顔で昇る。</span>"
+ ],
+ "<span class=\"ph\">말 없는 것들조차 이토록 속이거늘,</span> <span class=\"ph\">하물며 사람의 말이랴.</span>": [
+  "<span class=\"ph\">If even silent things deceive like this,</span> <span class=\"ph\">how much more the words of people?</span>",
+  "<span class=\"ph\">物言わぬものでさえこれほど欺くのなら、</span> <span class=\"ph\">ましてや人の言葉など。</span>"
+ ],
+ "<span class=\"ph\">물으면 거짓으로 답하고,</span> <span class=\"ph\">다시 물으면 말을 돌리며,</span> <span class=\"ph\">끝내 물으면 웃음으로 덮나니.</span>": [
+  "<span class=\"ph\">Ask, and they answer with a lie;</span> <span class=\"ph\">ask again, and they turn the words aside;</span> <span class=\"ph\">ask to the end, and they cover it with a smile.</span>",
+  "<span class=\"ph\">問えば偽りで答え、</span> <span class=\"ph\">再び問えば話をそらし、</span> <span class=\"ph\">最後まで問えば笑みで覆い隠す。</span>"
+ ],
+ "<span class=\"ph\">거짓은 결코 거짓의 얼굴로 오지 않는다.</span> <span class=\"ph\">다정한 목소리로, 그럴듯한 대답으로 온다.</span>": [
+  "<span class=\"ph\">A lie never comes wearing the face of a lie.</span> <span class=\"ph\">It comes in a gentle voice, with a plausible answer.</span>",
+  "<span class=\"ph\">偽りは決して偽りの顔をしてやって来ない。</span> <span class=\"ph\">優しい声で、もっともらしい答えとしてやって来る。</span>"
+ ],
+ "<span class=\"ph\">다정하다 하여 진심은 아니며,</span> <span class=\"ph\">대답하였다 하여 진실은 아니다.</span>": [
+  "<span class=\"ph\">Gentleness is not sincerity,</span> <span class=\"ph\">and an answer is not the truth.</span>",
+  "<span class=\"ph\">優しいからといって本心ではなく、</span> <span class=\"ph\">答えたからといって真実ではない。</span>"
+ ],
+ "<span class=\"ph\">그러니 귀에 닿는 모든 말을 믿지 말라.</span>": [
+  "<span class=\"ph\">So believe no word that reaches your ears.</span>",
+  "<span class=\"ph\">だから、耳に届くすべての言葉を信じるな。</span>"
+ ],
+ "<span class=\"scard-t\"><span class=\"scard-k\">비하인드 스토리</span><span class=\"scard-n\">진실은 없다.</span><span class=\"scard-more\">이야기 보기</span></span>": [
+  "<span class=\"scard-t\"><span class=\"scard-k\">Behind story</span><span class=\"scard-n\">There Is No Truth.</span><span class=\"scard-more\">Read story</span></span>",
+  "<span class=\"scard-t\"><span class=\"scard-k\">ビハインドストーリー</span><span class=\"scard-n\">真実はない。</span><span class=\"scard-more\">物語を見る</span></span>"
  ]
 }

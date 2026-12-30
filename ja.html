@@ -1071,6 +1071,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">改纂録の秘密は、ただ彼女の隠された異名の中にのみ、その手がかりを見出すことができる。</p>
     </article>
+    <article class="story" data-sid="truth" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="斜めの線を挟んで、それぞれ振り返る銀髪の修道女と黒髪の男" loading="lazy"></figure>
+      <p class="story-kicker">ビハインドストーリー</p>
+      <h3 class="story-title">真実はない。</h3>
+      <div class="story-body">
+        <p><span class="ph">星は永遠であるかのように輝いては落ち、</span> <span class="ph">海は穏やかな顔で船を呑み込み、</span> <span class="ph">月は夜ごとに違う顔で昇る。</span></p>
+        <p><span class="ph">物言わぬものでさえこれほど欺くのなら、</span> <span class="ph">ましてや人の言葉など。</span></p>
+        <p><span class="ph">問えば偽りで答え、</span> <span class="ph">再び問えば話をそらし、</span> <span class="ph">最後まで問えば笑みで覆い隠す。</span></p>
+        <p><span class="ph">偽りは決して偽りの顔をしてやって来ない。</span> <span class="ph">優しい声で、もっともらしい答えとしてやって来る。</span></p>
+        <p class="story-turn"><span class="ph">優しいからといって本心ではなく、</span> <span class="ph">答えたからといって真実ではない。</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">だから、耳に届くすべての言葉を信じるな。</span></p>
+    </article>
     <article class="story" data-sid="scripture" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-scripture.jpg?v=2" alt="聖堂の告解室の前で両手を合わせて微笑む修道女" loading="lazy"></figure>
       <p class="story-kicker">ビハインドストーリー</p>
@@ -1308,6 +1321,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">ビハインドストーリー</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">真実はない。</span><span class="scard-more">物語を見る</span></span>
+      </button>
       <button class="scard" type="button" data-story="scripture" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-scripture.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">経典の外の問い</span><span class="scard-more">物語を見る</span></span>
@@ -2225,6 +2242,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"裏話", title:"真実はない。", text:"耳に届くすべての言葉を信じるな。", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"裏話", title:"経典の外の問い", text:"経典に記された七つの罪、そして消されたひとつ", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
     {date:"2026-12-28", type:"公開予定", title:"セシリア", text:"「応報者」傲慢の執行官セシリアが公開予定に追加されました。", img:"img/sin-cecilia-bio2.jpg", go:'.up-card[data-name="セシリア"]'},
     {date:"2026-12-28", type:"公開予定", title:"オラクル", text:"「世界樹の眼」色欲の執行官オラクルが公開予定に追加されました。", img:"img/sin-oracle.jpg", go:'.up-card[data-name="オラクル"]'},

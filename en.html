@@ -1071,6 +1071,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">The secret of the Revised Record can be traced only through her hidden epithet.</p>
     </article>
+    <article class="story" data-sid="truth" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="A silver-haired nun and a black-haired man, each looking back across a diagonal line" loading="lazy"></figure>
+      <p class="story-kicker">Behind story</p>
+      <h3 class="story-title">There Is No Truth.</h3>
+      <div class="story-body">
+        <p><span class="ph">Stars shine as if they would last forever, then fall;</span> <span class="ph">the sea swallows ships with a calm face;</span> <span class="ph">and the moon rises each night with a different face.</span></p>
+        <p><span class="ph">If even silent things deceive like this,</span> <span class="ph">how much more the words of people?</span></p>
+        <p><span class="ph">Ask, and they answer with a lie;</span> <span class="ph">ask again, and they turn the words aside;</span> <span class="ph">ask to the end, and they cover it with a smile.</span></p>
+        <p><span class="ph">A lie never comes wearing the face of a lie.</span> <span class="ph">It comes in a gentle voice, with a plausible answer.</span></p>
+        <p class="story-turn"><span class="ph">Gentleness is not sincerity,</span> <span class="ph">and an answer is not the truth.</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">So believe no word that reaches your ears.</span></p>
+    </article>
     <article class="story" data-sid="scripture" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-scripture.jpg?v=2" alt="A nun smiling with her hands clasped before a cathedral confessional" loading="lazy"></figure>
       <p class="story-kicker">Behind story</p>
@@ -1308,6 +1321,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">Behind story</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">There Is No Truth.</span><span class="scard-more">Read story</span></span>
+      </button>
       <button class="scard" type="button" data-story="scripture" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-scripture.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">A Question Beyond Scripture</span><span class="scard-more">Read story</span></span>
@@ -2225,6 +2242,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"Behind", title:"There Is No Truth.", text:"Believe no word that reaches your ears.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"Behind", title:"A Question Beyond Scripture", text:"The seven sins written in scripture, and the one that was erased", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
     {date:"2026-12-28", type:"Upcoming", title:"Cecilia", text:"Cecilia, Executor of Pride and “The Punisher,” has been added to Upcoming.", img:"img/sin-cecilia-bio2.jpg", go:'.up-card[data-name="Cecilia"]'},
     {date:"2026-12-28", type:"Upcoming", title:"Oracle", text:"Oracle, Executor of Lust and “Eye of the World Tree,” has been added to Upcoming.", img:"img/sin-oracle.jpg", go:'.up-card[data-name="Oracle"]'},

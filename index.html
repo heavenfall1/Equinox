@@ -1071,6 +1071,19 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
+    <article class="story" data-sid="truth" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="사선을 사이에 두고 각자 뒤돌아보는 은발의 수녀와 흑발의 남자" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">진실은 없다.</h3>
+      <div class="story-body">
+        <p><span class="ph">별은 영원할 것처럼 빛나다 떨어지고,</span> <span class="ph">바다는 잔잔한 얼굴로 배를 삼키며,</span> <span class="ph">달은 밤마다 다른 얼굴로 떠오른다.</span></p>
+        <p><span class="ph">말 없는 것들조차 이토록 속이거늘,</span> <span class="ph">하물며 사람의 말이랴.</span></p>
+        <p><span class="ph">물으면 거짓으로 답하고,</span> <span class="ph">다시 물으면 말을 돌리며,</span> <span class="ph">끝내 물으면 웃음으로 덮나니.</span></p>
+        <p><span class="ph">거짓은 결코 거짓의 얼굴로 오지 않는다.</span> <span class="ph">다정한 목소리로, 그럴듯한 대답으로 온다.</span></p>
+        <p class="story-turn"><span class="ph">다정하다 하여 진심은 아니며,</span> <span class="ph">대답하였다 하여 진실은 아니다.</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">그러니 귀에 닿는 모든 말을 믿지 말라.</span></p>
+    </article>
     <article class="story" data-sid="scripture" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-scripture.jpg?v=2" alt="성당 고해소 앞에서 두 손을 모으고 미소 짓는 수녀" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
@@ -1308,6 +1321,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">진실은 없다.</span><span class="scard-more">이야기 보기</span></span>
+      </button>
       <button class="scard" type="button" data-story="scripture" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-scripture.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">경전(經典) 밖의 물음</span><span class="scard-more">이야기 보기</span></span>
@@ -2225,6 +2242,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"비하인드", title:"진실은 없다.", text:"귀에 닿는 모든 말을 믿지 말라.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"비하인드", title:"경전(經典) 밖의 물음", text:"경전에 적힌 일곱 가지 죄, 그리고 지워진 하나", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
     {date:"2026-12-28", type:"공개 예정", title:"세실리아", text:"'응징자' 오만(傲慢)의 집행관 세실리아가 공개 예정에 추가되었어요.", img:"img/sin-cecilia-bio2.jpg", go:'.up-card[data-name="세실리아"]'},
     {date:"2026-12-28", type:"공개 예정", title:"오라클", text:"'세계수의 눈' 음욕(淫慾)의 집행관 오라클이 공개 예정에 추가되었어요.", img:"img/sin-oracle.jpg", go:'.up-card[data-name="오라클"]'},
