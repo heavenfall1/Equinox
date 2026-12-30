@@ -2057,6 +2057,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 플롯 목록: 같은 형식으로 추가하면 카드가 늘어납니다 (url에 제타 플롯 주소를 넣으면 카드를 눌렀을 때 이동)
   const PLOTS = [
+    {title:"수녀님은 너무 힘들어", added:"2026-12-31", desc:"루미엘 대륙 동부, 성휘 대성당의 뒷 이야기", img:"img/plot-veronica.jpg",
+      tags:["판타지", "수녀", "대성당"], url:"https://zeta-ai.io/ko/plots/d188f781-d6e1-4d95-b04b-78dac51d6906/profile"},
     {title:"마법의 정점, 3대 초월 마법사", added:"2026-12-25", desc:"세 개의 대륙, 마법의 정점에 선 자들", img:"img/plot-transcend.jpg?v=2",
       tags:["판타지", "마법사", "초월자"], url:"https://zeta-ai.io/ko/plots/7699839f-e637-4ed7-87ed-bce9a09885ef/profile"},
     {title:"칠성(七星) : 대륙 최강의 7인", desc:"아르카디아 대륙의 최강자, 일곱 개의 별", img:"img/plot-chilseong-v2.jpg",
@@ -2230,7 +2232,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     {name:"클레어", added:"2026-12-07", role:"네르가스 해월", desc:"뇌월(雷月)의 섬광", img:"img/claire.jpg"},
     {name:"에이렌 드 플뢰르", added:"2026-12-11", role:"신성한 나무를 지키는 자", desc:"신목(神木)의 검희", img:"img/eiren.jpg"},
     {name:"나를 따르는 3명의 제자들", role:"", desc:"", img:"img/up-disciples.jpg", extra:1},
-    {name:"수녀님은 너무 힘들어", added:"2026-12-28", role:"수녀 베로니카", desc:"", img:"img/up-veronica.jpg", plat:1},
     {name:"세실리아", added:"2026-12-28", role:"오만(傲慢)의 집행관", desc:"응징자", img:"img/sin-cecilia-bio2.jpg", big:"img/sin-cecilia.jpg|img/sin-cecilia-bio3.jpg", sin:"오만(傲慢)", ring:"blue"},
     {name:"오라클", added:"2026-12-28", role:"음욕(淫慾)의 집행관", desc:"세계수의 눈", img:"img/sin-oracle.jpg", big:"img/sin-oracle-bio.jpg", sin:"음욕(淫慾)", ring:"pink"}
   ];
@@ -2242,6 +2243,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"플롯", title:"수녀님은 너무 힘들어", text:"'수녀님은 너무 힘들어' 플롯이 공개되었어요.", img:"img/plot-veronica.jpg", go:"plot:수녀님은 너무 힘들어"},
     {date:"2026-12-31", type:"비하인드", title:"진실은 없다.", text:"귀에 닿는 모든 말을 믿지 말라.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"비하인드", title:"경전(經典) 밖의 물음", text:"경전에 적힌 일곱 가지 죄, 그리고 지워진 하나", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
     {date:"2026-12-28", type:"공개 예정", title:"세실리아", text:"'응징자' 오만(傲慢)의 집행관 세실리아가 공개 예정에 추가되었어요.", img:"img/sin-cecilia-bio2.jpg", go:'.up-card[data-name="세실리아"]'},

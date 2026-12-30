@@ -314,5 +314,25 @@
  "<span class=\"scard-t\"><span class=\"scard-k\">비하인드 스토리</span><span class=\"scard-n\">진실은 없다.</span><span class=\"scard-more\">이야기 보기</span></span>": [
   "<span class=\"scard-t\"><span class=\"scard-k\">Behind story</span><span class=\"scard-n\">There Is No Truth.</span><span class=\"scard-more\">Read story</span></span>",
   "<span class=\"scard-t\"><span class=\"scard-k\">ビハインドストーリー</span><span class=\"scard-n\">真実はない。</span><span class=\"scard-more\">物語を見る</span></span>"
+ ],
+ "루미엘 대륙 동부, 성휘 대성당의 뒷 이야기": [
+  "Behind the scenes at the Holy Radiance Cathedral in eastern Lumiel",
+  "ルミエル大陸東部、聖輝大聖堂の裏話"
+ ],
+ "'수녀님은 너무 힘들어' 플롯이 공개되었어요.": [
+  "The plot “Being a Nun Is So Exhausting” has been released.",
+  "プロット「シスターはとても大変」が公開されました。"
+ ],
+ "plot:수녀님은 너무 힘들어": [
+  "plot:Being a Nun Is So Exhausting",
+  "plot:シスターはとても大変"
+ ],
+ "수녀": [
+  "Nun",
+  "修道女"
+ ],
+ "대성당": [
+  "Cathedral",
+  "大聖堂"
  ]
 }
