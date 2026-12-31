@@ -1862,7 +1862,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
   document.getElementById("leadCard").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML =
     `<blockquote>“${LEAD_QUOTE.map(esc).join("<br>")}”</blockquote>` + LEAD_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼は超越者を超えた絶対者である。</p>`; });
   const LEAD2_QUOTE = "視線が途切れて不安か?仰ぎ見る者が一人もいなくなって、ようやく自分がどれほど取るに足らない存在か分かっただろう。";
-  const LEAD2_BIO = ["彼女は、教理と経典、天上の書庫からさえ消された存在だ。", "神を裁く執行官と伝えられるが、神々でさえその座も名も知らない。", "記録されたことのない審判が下された後になって、ようやく空白が残されていたことが明らかになる。"];
+  const LEAD2_BIO = ["彼女は、教理と経典、天上の書庫からさえ消された存在だ。", "人間ではなく神を裁く執行官と伝えられるが、神々でさえその座も名も知らない。", "記録されたことのない審判が下された後になって、ようやく空白が残されていたことが明らかになる。"];
   document.getElementById("leadCard2").addEventListener("click", e => { openLb(e.currentTarget); lbBox.classList.add("wide"); lbBio.innerHTML = `<blockquote>“${esc(LEAD2_QUOTE)}”</blockquote>` + LEAD2_BIO.map(t => `<p>${esc(t).replace("神を裁く執行官", `<b class="lead-em">神を裁く執行官</b>`)}</p>`).join("") + `<p class="lead-faint">彼女は超越者を超えた絶対者である。</p>`; });
   // ▼ 루타비스 설명
   const GOD_BIO = [["ルタビスは神界に存在した", "神々の一柱であり、", "神界でどのような存在だったのかは", "誰にも知られていない。"]];

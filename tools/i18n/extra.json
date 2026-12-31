@@ -143,10 +143,6 @@
   "The Erased Eighth Sin</small></span>",
   "消された八番目の罪</small></span>"
  ],
- "신을 심판하는 집행관으로 전해지나, 신들조차 그 자리와 이름을 알지 못한다.": [
-  "She is said to be an Executor who judges the gods, yet even the gods know neither her place nor her name.",
-  "神を裁く執行官と伝えられるが、神々でさえその座も名も知らない。"
- ],
  "기록된 적 없는 심판이 내려진 뒤에야, 그제야 공백이 남았다는 사실이 드러난다.": [
   "Only after a judgment that was never recorded has been passed does it come to light that a blank was left behind.",
   "記録されたことのない審判が下された後になって、ようやく空白が残されていたことが明らかになる。"
@@ -334,5 +330,9 @@
  "대성당": [
   "Cathedral",
   "大聖堂"
+ ],
+ "인간이 아닌 신을 심판하는 집행관으로 전해지나, 신들조차 그 자리와 이름을 알지 못한다.": [
+  "She is said to be an Executor who judges the gods, not humans, yet even the gods know neither her place nor her name.",
+  "人間ではなく神を裁く執行官と伝えられるが、神々でさえその座も名も知らない。"
  ]
 }
