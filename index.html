@@ -2596,7 +2596,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setTimeout(() => THEMES.forEach(ctPrep), 3000);
     new MutationObserver(() => { if(lb.hidden && svEl.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
     // 비하인드 이야기에도 노래: 그 이야기를 펼쳐 둔 동안만 나와요
-    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 127.5), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
+    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 127), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
     const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0], fall: TH_ORBEN };
     new MutationObserver(() => {
       const art = svEl.hidden ? null : svEl.querySelector(".story[data-sid]:not([hidden])");
