@@ -2536,7 +2536,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     // ▼ 유튜브 영상으로 재생하는 노래 (저작권 없는 곡): 오디오처럼 쓸 수 있게 감싸요. 정해진 초부터 시작하고, 끝나면 다시 그 초로 돌아가요
     const ytTheme = (divId, vid, start) => { let p = null, ready = false, want = false, vol = 0, at = 0;
       const make = () => { if(p) return; if(!(window.YT && window.YT.Player)){ const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); make(); }; if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc); } return; }
-        try { p = new YT.Player(divId, { width: 200, height: 120, videoId: vid, playerVars: { start, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        try { p = new YT.Player(divId, { width: 200, height: 120, videoId: vid, playerVars: { start: Math.floor(start), controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
           events: { onReady: () => { ready = true; try { p.mute(); p.setVolume(0); p.cueVideoById({ videoId: vid, startSeconds: start }); } catch(_){} if(want) el.play(); },
                     onStateChange: e => { if(e.data === 0 && want){ try { p.seekTo(start, true); p.playVideo(); } catch(_){} }
                       if(e.data === 1) try { if(p.getCurrentTime() < start - 1) p.seekTo(start, true); } catch(_){}
@@ -2596,7 +2596,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setTimeout(() => THEMES.forEach(ctPrep), 3000);
     new MutationObserver(() => { if(lb.hidden && svEl.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
     // 비하인드 이야기에도 노래: 그 이야기를 펼쳐 둔 동안만 나와요
-    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 126), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
+    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 127.5), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
     const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0], fall: TH_ORBEN };
     new MutationObserver(() => {
       const art = svEl.hidden ? null : svEl.querySelector(".story[data-sid]:not([hidden])");
