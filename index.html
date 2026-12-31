@@ -459,6 +459,14 @@ button.scard:hover .scard-img img{transform:scale(1.05)}
 .scard-n{font-size:17px;font-weight:700;color:#f6ecd0;word-break:keep-all}
 .scard-more{align-self:center;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(232,220,181,.45);font-size:12px;color:#efe3bd}
 button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(232,220,181,.35),0 0 22px rgba(232,220,181,.25);outline:none}
+.scard.c-green{border-color:transparent;box-shadow:0 0 18px rgba(77,255,160,.22)}
+.scard.c-green::after,.sv.sv-green .sv-box::after,.upd-item.upd-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media(prefers-reduced-motion:no-preference){.scard.c-green::after,.sv.sv-green .sv-box::after,.upd-item.upd-green::after{animation:rbSpin 6s linear infinite}}
+.sv.sv-green .sv-box{border-color:transparent;box-shadow:0 0 30px rgba(77,255,160,.18),0 30px 80px rgba(0,0,0,.7)}
+.upd-item.upd-green{position:relative;border-color:transparent;box-shadow:0 0 16px rgba(77,255,160,.2)}
+.upd-item.upd-green .upd-tx b{background:linear-gradient(100deg,#2fd47f,#d8ffe9 50%,#4dffa0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story-fig-wide{max-width:100%}
+.story-truth-green{color:#c8ffe0 !important;border-color:rgba(77,255,160,.4) !important;text-shadow:0 0 18px rgba(77,255,160,.45) !important}
 .scard-soon{border-style:dashed;align-items:center;justify-content:center;gap:8px}
 .scard-soon b{font-size:20px;color:#f1e7c9}
 .scard-soon small{font-size:13px;color:var(--mute)}
@@ -1071,6 +1079,21 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
+    <article class="story" data-sid="fall" hidden>
+      <figure class="story-fig story-fig-wide"><img src="img/behind-fall.jpg" alt="어두운 우주를 가로질러 사선으로 늘어선 푸른 별들과 부서진 별의 조각" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">오르벤서 1장 1~12절</h3>
+      <div class="story-body">
+        <p><span class="ph">태초에 하늘에 큰 별들이 있어 저마다 제 자리를 지키니,</span> <span class="ph">그들이 함께 빛날 때에 천체가 어그러짐이 없더라.</span></p>
+        <p><span class="ph">큰 별들이 세계를 빚고 또 그것을 부수며 즐거워하니,</span> <span class="ph">땅의 울부짖음이 그들에게는 노래와 같더라.</span></p>
+        <p><span class="ph">이에 가장 늦게 뜨는 별이 이르되,</span> <span class="ph">그치라, 너희가 지은 것을 어찌 너희 손으로 멸하느냐 하매</span></p>
+        <p><span class="ph">뭇 별이 노하여 힘을 합하고,</span> <span class="ph">그를 하늘 끝에서 땅으로 던지니라.</span></p>
+        <p><span class="ph">그가 떨어지던 밤에 온 땅에 눈이 내렸고,</span> <span class="ph">그 빛을 따르던 작은 별들이 슬피 울며 빛을 잃더라.</span></p>
+        <p><span class="ph">큰 별들이 이르되,</span> <span class="ph">이제 우리를 막을 자가 없도다 하였으나</span></p>
+        <p class="story-turn"><span class="ph">그 밤부터 하늘이 제 길을 잃고 흔들리니,</span> <span class="ph">이는 한 별이라도 없으면 천체가 바로 서지 못함이라.</span></p>
+      </div>
+      <p class="story-truth story-truth-green"><span class="ph">빈자리는 메워지지 아니하고,</span> <span class="ph">하늘은 스스로 무너지기 시작하더라.</span></p>
+    </article>
     <article class="story" data-sid="truth" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="사선을 사이에 두고 각자 뒤돌아보는 은발의 수녀와 흑발의 남자" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
@@ -1321,6 +1344,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
+      <button class="scard c-green" type="button" data-story="fall" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">오르벤서 1장 1~12절</span><span class="scard-more">이야기 보기</span></span>
+      </button>
       <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">진실은 없다.</span><span class="scard-more">이야기 보기</span></span>
@@ -2243,6 +2270,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"비하인드", title:"오르벤서 1장 1~12절", text:"가장 늦게 뜨는 별이 하늘에서 떨어진 밤의 이야기", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"플롯", title:"수녀님은 너무 힘들어", text:"'수녀님은 너무 힘들어' 플롯이 공개되었어요.", img:"img/plot-veronica.jpg", go:"plot:수녀님은 너무 힘들어"},
     {date:"2026-12-31", type:"비하인드", title:"진실은 없다.", text:"귀에 닿는 모든 말을 믿지 말라.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"비하인드", title:"경전(經典) 밖의 물음", text:"경전에 적힌 일곱 가지 죄, 그리고 지워진 하나", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
@@ -2297,7 +2325,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});
     list.innerHTML = items.length ? Object.keys(byDate).map(d => { const [, mo, da] = d.split("-").map(Number);
-      return `<section class="upd-day"><h3>${mo}월 ${da}일${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}${c.gold ? " upd-gold" : ""}${c.plat ? " upd-plat" : ""}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
+      return `<section class="upd-day"><h3>${mo}월 ${da}일${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}${c.gold ? " upd-gold" : ""}${c.plat ? " upd-plat" : ""}${c.green ? " upd-green" : ""}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
       : `<p class="upd-empty">최근 업데이트가 없어요.</p>`;
     if(items.some(c => isNew(c.date))) document.querySelector(".tab[data-tab=updates] .tk").insertAdjacentHTML("beforeend", '<span class="tab-new" aria-label="새 소식"></span>');
     // 누르면 탭을 옮기지 않고 이 자리에서 설명 창 / 이야기 / 플롯 미리보기를 띄워요. 닫으면 다시 업데이트 목록이에요.
@@ -2323,7 +2351,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setInterval(() => { if(!fig.closest("[hidden]") && fig.offsetParent) go(); }, 3500);
     fig.addEventListener("click", go);
   });
-    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
+    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.classList.toggle("sv-green", b.classList.contains("c-green")); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
     sv.addEventListener("click", e => { if(e.target === sv || e.target.closest(".sv-x")) close(); });
     addEventListener("keydown", e => { if(e.key === "Escape") close(); }); }
 

@@ -459,6 +459,14 @@ button.scard:hover .scard-img img{transform:scale(1.05)}
 .scard-n{font-size:17px;font-weight:700;color:#f6ecd0;word-break:keep-all}
 .scard-more{align-self:center;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(232,220,181,.45);font-size:12px;color:#efe3bd}
 button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(232,220,181,.35),0 0 22px rgba(232,220,181,.25);outline:none}
+.scard.c-green{border-color:transparent;box-shadow:0 0 18px rgba(77,255,160,.22)}
+.scard.c-green::after,.sv.sv-green .sv-box::after,.upd-item.upd-green::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e,#4dffa0,#d8ffe9,#2fd47f,#0f6b3e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media(prefers-reduced-motion:no-preference){.scard.c-green::after,.sv.sv-green .sv-box::after,.upd-item.upd-green::after{animation:rbSpin 6s linear infinite}}
+.sv.sv-green .sv-box{border-color:transparent;box-shadow:0 0 30px rgba(77,255,160,.18),0 30px 80px rgba(0,0,0,.7)}
+.upd-item.upd-green{position:relative;border-color:transparent;box-shadow:0 0 16px rgba(77,255,160,.2)}
+.upd-item.upd-green .upd-tx b{background:linear-gradient(100deg,#2fd47f,#d8ffe9 50%,#4dffa0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story-fig-wide{max-width:100%}
+.story-truth-green{color:#c8ffe0 !important;border-color:rgba(77,255,160,.4) !important;text-shadow:0 0 18px rgba(77,255,160,.45) !important}
 .scard-soon{border-style:dashed;align-items:center;justify-content:center;gap:8px}
 .scard-soon b{font-size:20px;color:#f1e7c9}
 .scard-soon small{font-size:13px;color:var(--mute)}
@@ -1071,6 +1079,21 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">The secret of the Revised Record can be traced only through her hidden epithet.</p>
     </article>
+    <article class="story" data-sid="fall" hidden>
+      <figure class="story-fig story-fig-wide"><img src="img/behind-fall.jpg" alt="Blue stars lined up diagonally across dark space, beside the fragments of a shattered star" loading="lazy"></figure>
+      <p class="story-kicker">Behind story</p>
+      <h3 class="story-title">The Book of Orven 1:1–12</h3>
+      <div class="story-body">
+        <p><span class="ph">In the beginning there were great stars in the heavens, each keeping its place;</span> <span class="ph">and when they shone together, the heavens were without disorder.</span></p>
+        <p><span class="ph">The great stars shaped worlds and broke them again, and took delight in it;</span> <span class="ph">the wailing of the earth was to them as a song.</span></p>
+        <p><span class="ph">Then the star that rises last spoke, saying:</span> <span class="ph">Cease. Why do you destroy with your own hands what you have made?</span></p>
+        <p><span class="ph">And all the stars were wroth, and joined their strength,</span> <span class="ph">and cast it down from the ends of heaven to the earth.</span></p>
+        <p><span class="ph">On the night it fell, snow came down upon all the earth,</span> <span class="ph">and the small stars that had followed its light wept bitterly and lost their light.</span></p>
+        <p><span class="ph">The great stars said,</span> <span class="ph">Now there is none to stop us.</span></p>
+        <p class="story-turn"><span class="ph">But from that night the heavens lost their way and began to tremble,</span> <span class="ph">for if even one star is missing, the heavens cannot stand aright.</span></p>
+      </div>
+      <p class="story-truth story-truth-green"><span class="ph">The empty place was never filled,</span> <span class="ph">and the heavens began to collapse upon themselves.</span></p>
+    </article>
     <article class="story" data-sid="truth" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="A silver-haired nun and a black-haired man, each looking back across a diagonal line" loading="lazy"></figure>
       <p class="story-kicker">Behind story</p>
@@ -1321,6 +1344,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">Behind story</h2>
     <div class="stories">
+      <button class="scard c-green" type="button" data-story="fall" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Book of Orven 1:1–12</span><span class="scard-more">Read story</span></span>
+      </button>
       <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">There Is No Truth.</span><span class="scard-more">Read story</span></span>
@@ -2243,6 +2270,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2026-12-31", type:"Behind", title:"The Book of Orven 1:1–12", text:"The tale of the night the last-rising star fell from the heavens", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"Plots", title:"Being a Nun Is So Exhausting", text:"The plot “Being a Nun Is So Exhausting” has been released.", img:"img/plot-veronica.jpg", go:"plot:Being a Nun Is So Exhausting"},
     {date:"2026-12-31", type:"Behind", title:"There Is No Truth.", text:"Believe no word that reaches your ears.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
     {date:"2026-12-29", type:"Behind", title:"A Question Beyond Scripture", text:"The seven sins written in scripture, and the one that was erased", img:"img/behind-scripture.jpg?v=2", go:'.scard[data-story="scripture"]', plat:1},
@@ -2297,7 +2325,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const items = CHANGELOG.filter(c => ago(c.date) < UPD_KEEP);
     const byDate = items.reduce((m, c) => { (m[c.date] = m[c.date] || []).push(c); return m; }, {});
     list.innerHTML = items.length ? Object.keys(byDate).map(d => { const [, mo, da] = d.split("-").map(Number);
-      return `<section class="upd-day"><h3>${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mo]} ${+da}${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}${c.gold ? " upd-gold" : ""}${c.plat ? " upd-plat" : ""}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
+      return `<section class="upd-day"><h3>${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+mo]} ${+da}${isNew(d) ? ' <span class="upd-new">NEW</span>' : ""}</h3>${byDate[d].map(c => `<button class="upd-item${c.go ? "" : " no-go"}${c.gold ? " upd-gold" : ""}${c.plat ? " upd-plat" : ""}${c.green ? " upd-green" : ""}" type="button" data-i="${CHANGELOG.indexOf(c)}"${c.go ? "" : " disabled"}><span class="upd-th">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<span class="upd-th-star" aria-hidden="true">✦</span>`}</span><span class="upd-tx"><span class="upd-ty ${TYPE_CLS[c.type] || ""}">${esc(c.type)}</span><b>${esc(c.title)}</b><small>${esc(c.text)}</small></span>${c.go ? '<span class="upd-ar" aria-hidden="true">›</span>' : ""}</button>`).join("")}</section>`; }).join("")
       : `<p class="upd-empty">No recent updates.</p>`;
     if(items.some(c => isNew(c.date))) document.querySelector(".tab[data-tab=updates] .tk").insertAdjacentHTML("beforeend", '<span class="tab-new" aria-label="New"></span>');
     // 누르면 탭을 옮기지 않고 이 자리에서 설명 창 / 이야기 / 플롯 미리보기를 띄워요. 닫으면 다시 업데이트 목록이에요.
@@ -2323,7 +2351,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setInterval(() => { if(!fig.closest("[hidden]") && fig.offsetParent) go(); }, 3500);
     fig.addEventListener("click", go);
   });
-    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
+    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.classList.toggle("sv-green", b.classList.contains("c-green")); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
     sv.addEventListener("click", e => { if(e.target === sv || e.target.closest(".sv-x")) close(); });
     addEventListener("keydown", e => { if(e.key === "Escape") close(); }); }
 
