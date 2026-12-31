@@ -1097,7 +1097,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn"><span class="ph">But from that night the heavens lost their way and began to tremble,</span> <span class="ph">for if even one star is missing, the heavens cannot stand aright.</span></p>
       </div>
       <p class="story-truth story-truth-green"><span class="ph">The empty place was never filled,</span> <span class="ph">and the heavens began to collapse upon themselves.</span></p>
-      <a class="lb-theme notranslate" href="https://youtu.be/fJRQM3W6u88" target="_blank" rel="noopener">♪ Apropos – SayMaxWell</a>
     </article>
     <article class="story" data-sid="truth" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="A silver-haired nun and a black-haired man, each looking back across a diagonal line" loading="lazy"></figure>
@@ -1207,7 +1206,6 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 </div>
 <!-- 유튜브 플레이어는 화면 안(오른쪽 아래)에 거의 투명하게 둬요: 화면 밖에 숨기면 크롬이 "안 보이는 영상"으로 보고 재생을 멈춰서 노래가 2초쯤 나오다 끊겼어요 -->
 <div id="ytAbyss" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:120px;opacity:0.01;pointer-events:none;z-index:-1"></div>
-<div id="ytOrben" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:120px;opacity:0.01;pointer-events:none;z-index:-1"></div>
 <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <audio id="themeLead" loop preload="none" playsinline></audio>
 <div class="signin" id="sig" role="button" tabindex="0" aria-label="Tap the screen to enter"><div class="sig-w"><canvas id="sigCv"></canvas></div><p class="sig-hint">Tap the screen</p></div>
@@ -2596,8 +2594,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setTimeout(() => THEMES.forEach(ctPrep), 3000);
     new MutationObserver(() => { if(lb.hidden && svEl.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
     // 비하인드 이야기에도 노래: 그 이야기를 펼쳐 둔 동안만 나와요
-    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 127.4), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
-    const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0], fall: TH_ORBEN };
+    const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0] };
     new MutationObserver(() => {
       const art = svEl.hidden ? null : svEl.querySelector(".story[data-sid]:not([hidden])");
       const th = art ? (STORY_TH[art.dataset.sid] || null) : null;
