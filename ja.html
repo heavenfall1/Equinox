@@ -2537,13 +2537,14 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const ytTheme = (divId, vid, start) => { let p = null, ready = false, want = false, vol = 0, at = 0;
       const make = () => { if(p) return; if(!(window.YT && window.YT.Player)){ const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); make(); }; if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc); } return; }
         try { p = new YT.Player(divId, { width: 200, height: 120, videoId: vid, playerVars: { start, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
-          events: { onReady: () => { ready = true; try { p.mute(); p.setVolume(0); } catch(_){} if(want) el.play(); },
+          events: { onReady: () => { ready = true; try { p.mute(); p.setVolume(0); p.cueVideoById({ videoId: vid, startSeconds: start }); } catch(_){} if(want) el.play(); },
                     onStateChange: e => { if(e.data === 0 && want){ try { p.seekTo(start, true); p.playVideo(); } catch(_){} }
+                      if(e.data === 1) try { if(p.getCurrentTime() < start - 1) p.seekTo(start, true); } catch(_){}
                       if((e.data === 2 || e.data === 5 || e.data === -1) && want && performance.now() > at) setTimeout(() => { try { if(want && p.getPlayerState() !== 1){ p.unMute(); p.playVideo(); } } catch(_){} }, 700); } } }); } catch(_){} };
       const el = { src: "yt",
         get volume(){ return vol; }, set volume(v){ vol = v; if(ready) try { p.setVolume(Math.round(v * 100)); if(v > 0) p.unMute(); } catch(_){} },
         set currentTime(t){ if(ready) try { p.seekTo(start + t, true); } catch(_){} },
-        play(){ want = true; at = performance.now() + 1500; make(); if(ready) try { p.setVolume(Math.round(vol * 100)); p.unMute(); p.playVideo(); } catch(_){} return Promise.resolve(); },
+        play(){ want = true; at = performance.now() + 1500; make(); if(ready) try { if(p.getCurrentTime() < start - 1) p.seekTo(start, true); p.setVolume(Math.round(vol * 100)); p.unMute(); p.playVideo(); } catch(_){} return Promise.resolve(); },
         pause(){ want = false; if(ready) try { p.pauseVideo(); } catch(_){} } };
       setTimeout(make, 4000);
       return el; };
