@@ -467,6 +467,10 @@ button.scard:hover,button.scard:focus-visible{transform:translateY(-3px);box-sha
 .upd-item.upd-green .upd-tx b{background:linear-gradient(100deg,#2fd47f,#d8ffe9 50%,#4dffa0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .story-fig-wide{max-width:100%}
 .story-truth-green{color:#c8ffe0 !important;border-color:rgba(77,255,160,.4) !important;text-shadow:0 0 18px rgba(77,255,160,.45) !important}
+.scard.c-red{border-color:transparent;box-shadow:0 0 18px rgba(255,60,70,.25)}
+.scard.c-red::after,.sv.sv-red .sv-box::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--rb),#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12,#ff3b4a,#ffd0d4,#e0202f,#6b0a12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media(prefers-reduced-motion:no-preference){.scard.c-red::after,.sv.sv-red .sv-box::after{animation:rbSpin 6s linear infinite}}
+.sv.sv-red .sv-box{border-color:transparent;box-shadow:0 0 30px rgba(255,60,70,.2),0 30px 80px rgba(0,0,0,.7)}
 .scard-soon{border-style:dashed;align-items:center;justify-content:center;gap:8px}
 .scard-soon b{font-size:20px;color:#f1e7c9}
 .scard-soon small{font-size:13px;color:var(--mute)}
@@ -1348,15 +1352,15 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Book of Orven 1:1–12</span><span class="scard-more">Read story</span></span>
       </button>
-      <button class="scard" type="button" data-story="truth" aria-haspopup="dialog">
+      <button class="scard c-red" type="button" data-story="truth" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-truth-cover.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">There Is No Truth.</span><span class="scard-more">Read story</span></span>
       </button>
-      <button class="scard" type="button" data-story="scripture" aria-haspopup="dialog">
+      <button class="scard c-red" type="button" data-story="scripture" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-scripture.jpg?v=2" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">A Question Beyond Scripture</span><span class="scard-more">Read story</span></span>
       </button>
-      <button class="scard" type="button" data-story="judgment" aria-haspopup="dialog">
+      <button class="scard c-red" type="button" data-story="judgment" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-judgment-1.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Judgment That Cleaves the Divine Throne</span><span class="scard-more">Read story</span></span>
       </button>
@@ -2351,7 +2355,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setInterval(() => { if(!fig.closest("[hidden]") && fig.offsetParent) go(); }, 3500);
     fig.addEventListener("click", go);
   });
-    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.classList.toggle("sv-green", b.classList.contains("c-green")); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
+    document.querySelectorAll(".scard[data-story]").forEach(b => b.addEventListener("click", () => { from = b; sv.querySelectorAll(".story[data-sid]").forEach(x => x.hidden = x.dataset.sid !== b.dataset.story); sv.classList.toggle("sv-green", b.classList.contains("c-green")); sv.classList.toggle("sv-red", b.classList.contains("c-red")); sv.hidden = false; sv.scrollTop = 0; document.documentElement.classList.add("locked-lb"); sv.querySelector(".sv-x").focus({preventScroll:true}); }));
     sv.addEventListener("click", e => { if(e.target === sv || e.target.closest(".sv-x")) close(); });
     addEventListener("keydown", e => { if(e.key === "Escape") close(); }); }
 
