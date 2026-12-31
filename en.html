@@ -1097,6 +1097,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
         <p class="story-turn"><span class="ph">But from that night the heavens lost their way and began to tremble,</span> <span class="ph">for if even one star is missing, the heavens cannot stand aright.</span></p>
       </div>
       <p class="story-truth story-truth-green"><span class="ph">The empty place was never filled,</span> <span class="ph">and the heavens began to collapse upon themselves.</span></p>
+      <a class="lb-theme notranslate" href="https://youtu.be/fJRQM3W6u88" target="_blank" rel="noopener">♪ Apropos – SayMaxWell</a>
     </article>
     <article class="story" data-sid="truth" hidden>
       <figure class="story-fig story-fig1"><img src="img/behind-truth-cover.jpg" alt="A silver-haired nun and a black-haired man, each looking back across a diagonal line" loading="lazy"></figure>
@@ -1206,6 +1207,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 </div>
 <!-- 유튜브 플레이어는 화면 안(오른쪽 아래)에 거의 투명하게 둬요: 화면 밖에 숨기면 크롬이 "안 보이는 영상"으로 보고 재생을 멈춰서 노래가 2초쯤 나오다 끊겼어요 -->
 <div id="ytAbyss" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:120px;opacity:0.01;pointer-events:none;z-index:-1"></div>
+<div id="ytOrben" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:120px;opacity:0.01;pointer-events:none;z-index:-1"></div>
 <audio id="bgmAudio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <audio id="themeLead" loop preload="none" playsinline></audio>
 <div class="signin" id="sig" role="button" tabindex="0" aria-label="Tap the screen to enter"><div class="sig-w"><canvas id="sigCv"></canvas></div><p class="sig-hint">Tap the screen</p></div>
@@ -2531,10 +2533,25 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     const THEMES = [
       { match: b => b && b.closest && b.closest("#leadCard, #leadCard2"), el: document.getElementById("themeLead"), src: "fonts/gb-sub-k7q2.woff2", title: "Break", artist: "L-79", link: "https://youtu.be/RwiKfBPSiAM" }
     ];
+    // ▼ 유튜브 영상으로 재생하는 노래 (저작권 없는 곡): 오디오처럼 쓸 수 있게 감싸요. 정해진 초부터 시작하고, 끝나면 다시 그 초로 돌아가요
+    const ytTheme = (divId, vid, start) => { let p = null, ready = false, want = false, vol = 0, at = 0;
+      const make = () => { if(p) return; if(!(window.YT && window.YT.Player)){ const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if(prev) prev(); make(); }; if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc); } return; }
+        try { p = new YT.Player(divId, { width: 200, height: 120, videoId: vid, playerVars: { start, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+          events: { onReady: () => { ready = true; try { p.mute(); p.setVolume(0); } catch(_){} if(want) el.play(); },
+                    onStateChange: e => { if(e.data === 0 && want){ try { p.seekTo(start, true); p.playVideo(); } catch(_){} }
+                      if((e.data === 2 || e.data === 5 || e.data === -1) && want && performance.now() > at) setTimeout(() => { try { if(want && p.getPlayerState() !== 1){ p.unMute(); p.playVideo(); } } catch(_){} }, 700); } } }); } catch(_){} };
+      const el = { src: "yt",
+        get volume(){ return vol; }, set volume(v){ vol = v; if(ready) try { p.setVolume(Math.round(v * 100)); if(v > 0) p.unMute(); } catch(_){} },
+        set currentTime(t){ if(ready) try { p.seekTo(start + t, true); } catch(_){} },
+        play(){ want = true; at = performance.now() + 1500; make(); if(ready) try { p.setVolume(Math.round(vol * 100)); p.unMute(); p.playVideo(); } catch(_){} return Promise.resolve(); },
+        pause(){ want = false; if(ready) try { p.pauseVideo(); } catch(_){} } };
+      setTimeout(make, 4000);
+      return el; };
     let ctOn = null, ctBgm = false, ctMuted = false, ctRaf = 0, ctCtx = null;
     const ctLevel = () => ((window.EQM ? window.EQM.vol() : 50) / 100) ** 1.6;
     const ctGain = th => { // 아이폰은 audio.volume을 못 바꿔서 Web Audio로 볼륨을 조절해요
       if(th.g !== undefined) return th.g;
+      if(th.yt){ th.g = null; return null; }
       try { const AC = window.AudioContext || window.webkitAudioContext; ctCtx = ctCtx || new AC(); const src = ctCtx.createMediaElementSource(th.el); th.g = ctCtx.createGain(); src.connect(th.g).connect(ctCtx.destination); }
       catch(_){ th.g = null; }
       return th.g;
@@ -2570,7 +2587,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       if(th.el.src) go(); else ctPrep(th).then(ok => ok && go());
     };
     // 리소스 준비: 서버의 파일은 평범한 음원이 아닌 데이터라, 불러온 뒤 풀어서 재생해요
-    const ctPrep = th => { if(th.ready) return th.ready;
+    const ctPrep = th => { if(th.yt) return (th.ready = Promise.resolve(true)); if(th.ready) return th.ready;
       th.ready = fetch(th.src).then(r => r.arrayBuffer()).then(buf => { const u = new Uint8Array(buf); let x = 0x9E3779B1 >>> 0;
         for(let i = 0; i < u.length; i++){ x ^= (x << 13) >>> 0; x >>>= 0; x ^= x >>> 17; x ^= (x << 5) >>> 0; x >>>= 0; u[i] ^= x & 255; }
         th.el.src = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" })); th.el.load(); return true; }).catch(() => { th.ready = null; return false; });
@@ -2578,7 +2595,8 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     setTimeout(() => THEMES.forEach(ctPrep), 3000);
     new MutationObserver(() => { if(lb.hidden && svEl.hidden && (ctOn || ctMuted)) ctStop(true); }).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
     // 비하인드 이야기에도 노래: 그 이야기를 펼쳐 둔 동안만 나와요
-    const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0] };
+    const TH_ORBEN = { yt: true, match: () => false, el: ytTheme("ytOrben", "fJRQM3W6u88", 125), title: "Apropos", artist: "SayMaxWell", link: "https://youtu.be/fJRQM3W6u88" };
+    const STORY_TH = { judgment: THEMES[0], scripture: THEMES[0], fall: TH_ORBEN };
     new MutationObserver(() => {
       const art = svEl.hidden ? null : svEl.querySelector(".story[data-sid]:not([hidden])");
       const th = art ? (STORY_TH[art.dataset.sid] || null) : null;
