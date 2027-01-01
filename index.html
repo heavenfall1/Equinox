@@ -1363,7 +1363,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
-      <button class="scard" type="button" data-story="melete" aria-haspopup="dialog">
+      <button class="scard c-green" type="button" data-story="melete" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-melete.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">멜레테서 2장 8~15절</span><span class="scard-more">이야기 보기</span></span>
       </button>
@@ -2293,7 +2293,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2027-01-01", type:"비하인드", title:"멜레테서 2장 8~15절", text:"죄는 지워져도 잃은 얼굴은 돌아오지 않는다", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]'},
+    {date:"2027-01-01", type:"비하인드", title:"멜레테서 2장 8~15절", text:"죄는 지워져도 잃은 얼굴은 돌아오지 않는다", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]', green:1},
     {date:"2026-12-31", type:"비하인드", title:"오르벤서 1장 1~12절", text:"가장 늦게 뜨는 별이 하늘에서 떨어진 밤의 이야기", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"플롯", title:"수녀님은 너무 힘들어", text:"'수녀님은 너무 힘들어' 플롯이 공개되었어요.", img:"img/plot-veronica.jpg", go:"plot:수녀님은 너무 힘들어"},
     {date:"2026-12-31", type:"비하인드", title:"진실은 없다.", text:"귀에 닿는 모든 말을 믿지 말라.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},

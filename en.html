@@ -1363,7 +1363,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">Behind story</h2>
     <div class="stories">
-      <button class="scard" type="button" data-story="melete" aria-haspopup="dialog">
+      <button class="scard c-green" type="button" data-story="melete" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-melete.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Book of Melete 2:8–15</span><span class="scard-more">Read story</span></span>
       </button>
@@ -2293,7 +2293,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
-    {date:"2027-01-01", type:"Behind", title:"The Book of Melete 2:8–15", text:"A sin may be erased, but a lost face does not return", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]'},
+    {date:"2027-01-01", type:"Behind", title:"The Book of Melete 2:8–15", text:"A sin may be erased, but a lost face does not return", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]', green:1},
     {date:"2026-12-31", type:"Behind", title:"The Book of Orven 1:1–12", text:"The tale of the night the last-rising star fell from the heavens", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"Plots", title:"Being a Nun Is So Exhausting", text:"The plot “Being a Nun Is So Exhausting” has been released.", img:"img/plot-veronica.jpg", go:"plot:Being a Nun Is So Exhausting"},
     {date:"2026-12-31", type:"Behind", title:"There Is No Truth.", text:"Believe no word that reaches your ears.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
