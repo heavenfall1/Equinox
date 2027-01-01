@@ -382,5 +382,53 @@
  "<span class=\"scard-t\"><span class=\"scard-k\">비하인드 스토리</span><span class=\"scard-n\">오르벤서 1장 1~12절</span><span class=\"scard-more\">이야기 보기</span></span>": [
   "<span class=\"scard-t\"><span class=\"scard-k\">Behind story</span><span class=\"scard-n\">The Book of Orven 1:1–12</span><span class=\"scard-more\">Read story</span></span>",
   "<span class=\"scard-t\"><span class=\"scard-k\">ビハインドストーリー</span><span class=\"scard-n\">オルベン書 1章1〜12節</span><span class=\"scard-more\">物語を見る</span></span>"
+ ],
+ "멜레테서 2장 8~15절": [
+  "The Book of Melete 2:8–15",
+  "メレテ書 2章8〜15節"
+ ],
+ "빛나는 탑을 등지고 두 팔을 든 얼굴 없는 존재와 물에 비친 그림자": [
+  "A faceless being raising both arms before a shining tower, and its reflection in the water",
+  "輝く塔を背に両腕を掲げる顔なき存在と、水に映る影"
+ ],
+ "죄는 지워져도 잃은 얼굴은 돌아오지 않는다": [
+  "A sin may be erased, but a lost face does not return",
+  "罪は消えても、失われた顔は戻らない"
+ ],
+ "<span class=\"ph\">태초에 모든 산 것이 저마다 제 얼굴을 받았으니,</span> <span class=\"ph\">그 얼굴이 곧 그의 이름이요 그의 증거더라.</span>": [
+  "<span class=\"ph\">In the beginning every living thing received a face of its own;</span> <span class=\"ph\">that face was its name and its witness.</span>",
+  "<span class=\"ph\">太初、すべての生けるものはそれぞれ己の顔を授かった。</span> <span class=\"ph\">その顔こそがその者の名であり、その証であった。</span>"
+ ],
+ "<span class=\"ph\">땅에서는 죄가 살갗 아래 숨으나</span> <span class=\"ph\">하늘에서는 숨을 곳이 없으니,</span> <span class=\"ph\">높은 곳에 거하는 자가 죄를 지을 때마다</span> <span class=\"ph\">그 얼굴이 흐려져 마침내 아무것도 남지 아니하더라.</span>": [
+  "<span class=\"ph\">On the earth, sin hides beneath the skin,</span> <span class=\"ph\">but in the heavens there is nowhere to hide;</span> <span class=\"ph\">each time one who dwells on high committed a sin,</span> <span class=\"ph\">their face grew dim, until at last nothing remained.</span>",
+  "<span class=\"ph\">地においては罪は肌の下に隠れるが、</span> <span class=\"ph\">天においては隠れる所がない。</span> <span class=\"ph\">高き所に住む者が罪を犯すたびに、</span> <span class=\"ph\">その顔はかすみ、ついには何も残らなかった。</span>"
+ ],
+ "<span class=\"ph\">그러므로 얼굴 없는 자를 가엾이 여기지 말라.</span> <span class=\"ph\">그들 가운데 선한 자가 하나도 없었느니라.</span>": [
+  "<span class=\"ph\">Therefore, have no pity for the faceless.</span> <span class=\"ph\">Not one among them was good.</span>",
+  "<span class=\"ph\">ゆえに、顔なき者を憐れむな。</span> <span class=\"ph\">彼らのうちに善き者は一人もいなかった。</span>"
+ ],
+ "<span class=\"ph\">그들이 물에 제 모습을 비추어 보고 두려워하여 이르되,</span> <span class=\"ph\">죄가 우리 얼굴을 앗아갔으니 죄를 지우면 얼굴이 돌아오리라 하고</span>": [
+  "<span class=\"ph\">They looked upon their reflections in the water, and were afraid, and said,</span> <span class=\"ph\">Sin has taken our faces; if we erase sin, our faces will return.</span>",
+  "<span class=\"ph\">彼らは水に己の姿を映して見て恐れ、言った。</span> <span class=\"ph\">罪が我らの顔を奪ったのだから、罪を消せば顔は戻るだろう、と。</span>"
+ ],
+ "<span class=\"ph\">죄를 하나씩 지우기로 뜻을 모으니,</span> <span class=\"ph\">그 값으로 땅이 뒤집히고 바다가 제자리를 잃더라.</span>": [
+  "<span class=\"ph\">So they resolved to erase the sins one by one,</span> <span class=\"ph\">and for that price the earth was overturned and the seas lost their place.</span>",
+  "<span class=\"ph\">そして罪を一つずつ消すことに心を合わせたが、</span> <span class=\"ph\">その代償として地は覆り、海はその場所を失った。</span>"
+ ],
+ "<span class=\"ph\">마침내 하나를 지웠으매,</span> <span class=\"ph\">그들이 기뻐하며 다시 물가로 달려갔으나</span>": [
+  "<span class=\"ph\">At last they erased one,</span> <span class=\"ph\">and they rejoiced and ran back to the water’s edge;</span>",
+  "<span class=\"ph\">ついに一つを消したとき、</span> <span class=\"ph\">彼らは喜び、再び水辺へと駆けていった。</span>"
+ ],
+ "<span class=\"ph\">물에 비친 것은 여전히 비어 있었으니,</span> <span class=\"ph\">죄는 지워져도 잃은 얼굴은 돌아오지 아니함이라.</span>": [
+  "<span class=\"ph\">but what the water showed was empty still,</span> <span class=\"ph\">for though a sin may be erased, a lost face does not return.</span>",
+  "<span class=\"ph\">しかし水に映ったものは、なおも空であった。</span> <span class=\"ph\">罪は消えても、失われた顔は戻らないからである。</span>"
+ ],
+ "<span class=\"ph\">그 날 이후로 그들이 다시는 죄를 지우려 하지 아니하더라.</span>": [
+  "<span class=\"ph\">From that day on, they never again tried to erase a sin.</span>",
+  "<span class=\"ph\">その日から、彼らは二度と罪を消そうとはしなかった。</span>"
+ ],
+ "<span class=\"scard-t\"><span class=\"scard-k\">비하인드 스토리</span><span class=\"scard-n\">멜레테서 2장 8~15절</span><span class=\"scard-more\">이야기 보기</span></span>": [
+  "<span class=\"scard-t\"><span class=\"scard-k\">Behind story</span><span class=\"scard-n\">The Book of Melete 2:8–15</span><span class=\"scard-more\">Read story</span></span>",
+  "<span class=\"scard-t\"><span class=\"scard-k\">ビハインドストーリー</span><span class=\"scard-n\">メレテ書 2章8〜15節</span><span class=\"scard-more\">物語を見る</span></span>"
  ]
 }

@@ -1083,6 +1083,21 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold"><span class="ph">개찬록의 비밀은 오직 그녀의 숨겨진 이명에서</span> <span class="ph">그 실마리를 찾을 수 있다.</span></p>
     </article>
+    <article class="story" data-sid="melete" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-melete.jpg" alt="빛나는 탑을 등지고 두 팔을 든 얼굴 없는 존재와 물에 비친 그림자" loading="lazy"></figure>
+      <p class="story-kicker">비하인드 스토리</p>
+      <h3 class="story-title">멜레테서 2장 8~15절</h3>
+      <div class="story-body">
+        <p><span class="ph">태초에 모든 산 것이 저마다 제 얼굴을 받았으니,</span> <span class="ph">그 얼굴이 곧 그의 이름이요 그의 증거더라.</span></p>
+        <p><span class="ph">땅에서는 죄가 살갗 아래 숨으나</span> <span class="ph">하늘에서는 숨을 곳이 없으니,</span> <span class="ph">높은 곳에 거하는 자가 죄를 지을 때마다</span> <span class="ph">그 얼굴이 흐려져 마침내 아무것도 남지 아니하더라.</span></p>
+        <p class="story-turn"><span class="ph">그러므로 얼굴 없는 자를 가엾이 여기지 말라.</span> <span class="ph">그들 가운데 선한 자가 하나도 없었느니라.</span></p>
+        <p><span class="ph">그들이 물에 제 모습을 비추어 보고 두려워하여 이르되,</span> <span class="ph">죄가 우리 얼굴을 앗아갔으니 죄를 지우면 얼굴이 돌아오리라 하고</span></p>
+        <p><span class="ph">죄를 하나씩 지우기로 뜻을 모으니,</span> <span class="ph">그 값으로 땅이 뒤집히고 바다가 제자리를 잃더라.</span></p>
+        <p><span class="ph">마침내 하나를 지웠으매,</span> <span class="ph">그들이 기뻐하며 다시 물가로 달려갔으나</span></p>
+        <p><span class="ph">물에 비친 것은 여전히 비어 있었으니,</span> <span class="ph">죄는 지워져도 잃은 얼굴은 돌아오지 아니함이라.</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">그 날 이후로 그들이 다시는 죄를 지우려 하지 아니하더라.</span></p>
+    </article>
     <article class="story" data-sid="fall" hidden>
       <figure class="story-fig story-fig-wide"><img src="img/behind-fall.jpg" alt="어두운 우주를 가로질러 사선으로 늘어선 푸른 별들과 부서진 별의 조각" loading="lazy"></figure>
       <p class="story-kicker">비하인드 스토리</p>
@@ -1348,6 +1363,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">비하인드 스토리</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="melete" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-melete.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">멜레테서 2장 8~15절</span><span class="scard-more">이야기 보기</span></span>
+      </button>
       <button class="scard c-green" type="button" data-story="fall" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">비하인드 스토리</span><span class="scard-n">오르벤서 1장 1~12절</span><span class="scard-more">이야기 보기</span></span>
@@ -2274,6 +2293,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2027-01-01", type:"비하인드", title:"멜레테서 2장 8~15절", text:"죄는 지워져도 잃은 얼굴은 돌아오지 않는다", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]'},
     {date:"2026-12-31", type:"비하인드", title:"오르벤서 1장 1~12절", text:"가장 늦게 뜨는 별이 하늘에서 떨어진 밤의 이야기", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"플롯", title:"수녀님은 너무 힘들어", text:"'수녀님은 너무 힘들어' 플롯이 공개되었어요.", img:"img/plot-veronica.jpg", go:"plot:수녀님은 너무 힘들어"},
     {date:"2026-12-31", type:"비하인드", title:"진실은 없다.", text:"귀에 닿는 모든 말을 믿지 말라.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},

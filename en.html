@@ -1083,6 +1083,21 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">The secret of the Revised Record can be traced only through her hidden epithet.</p>
     </article>
+    <article class="story" data-sid="melete" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-melete.jpg" alt="A faceless being raising both arms before a shining tower, and its reflection in the water" loading="lazy"></figure>
+      <p class="story-kicker">Behind story</p>
+      <h3 class="story-title">The Book of Melete 2:8–15</h3>
+      <div class="story-body">
+        <p><span class="ph">In the beginning every living thing received a face of its own;</span> <span class="ph">that face was its name and its witness.</span></p>
+        <p><span class="ph">On the earth, sin hides beneath the skin,</span> <span class="ph">but in the heavens there is nowhere to hide;</span> <span class="ph">each time one who dwells on high committed a sin,</span> <span class="ph">their face grew dim, until at last nothing remained.</span></p>
+        <p class="story-turn"><span class="ph">Therefore, have no pity for the faceless.</span> <span class="ph">Not one among them was good.</span></p>
+        <p><span class="ph">They looked upon their reflections in the water, and were afraid, and said,</span> <span class="ph">Sin has taken our faces; if we erase sin, our faces will return.</span></p>
+        <p><span class="ph">So they resolved to erase the sins one by one,</span> <span class="ph">and for that price the earth was overturned and the seas lost their place.</span></p>
+        <p><span class="ph">At last they erased one,</span> <span class="ph">and they rejoiced and ran back to the water’s edge;</span></p>
+        <p><span class="ph">but what the water showed was empty still,</span> <span class="ph">for though a sin may be erased, a lost face does not return.</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">From that day on, they never again tried to erase a sin.</span></p>
+    </article>
     <article class="story" data-sid="fall" hidden>
       <figure class="story-fig story-fig-wide"><img src="img/behind-fall.jpg" alt="Blue stars lined up diagonally across dark space, beside the fragments of a shattered star" loading="lazy"></figure>
       <p class="story-kicker">Behind story</p>
@@ -1348,6 +1363,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">Behind story</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="melete" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-melete.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Book of Melete 2:8–15</span><span class="scard-more">Read story</span></span>
+      </button>
       <button class="scard c-green" type="button" data-story="fall" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">Behind story</span><span class="scard-n">The Book of Orven 1:1–12</span><span class="scard-more">Read story</span></span>
@@ -2274,6 +2293,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2027-01-01", type:"Behind", title:"The Book of Melete 2:8–15", text:"A sin may be erased, but a lost face does not return", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]'},
     {date:"2026-12-31", type:"Behind", title:"The Book of Orven 1:1–12", text:"The tale of the night the last-rising star fell from the heavens", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"Plots", title:"Being a Nun Is So Exhausting", text:"The plot “Being a Nun Is So Exhausting” has been released.", img:"img/plot-veronica.jpg", go:"plot:Being a Nun Is So Exhausting"},
     {date:"2026-12-31", type:"Behind", title:"There Is No Truth.", text:"Believe no word that reaches your ears.", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},

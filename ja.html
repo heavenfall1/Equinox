@@ -1083,6 +1083,21 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
       </div>
       <p class="story-truth story-gold">改纂録の秘密は、ただ彼女の隠された異名の中にのみ、その手がかりを見出すことができる。</p>
     </article>
+    <article class="story" data-sid="melete" hidden>
+      <figure class="story-fig story-fig1"><img src="img/behind-melete.jpg" alt="輝く塔を背に両腕を掲げる顔なき存在と、水に映る影" loading="lazy"></figure>
+      <p class="story-kicker">ビハインドストーリー</p>
+      <h3 class="story-title">メレテ書 2章8〜15節</h3>
+      <div class="story-body">
+        <p><span class="ph">太初、すべての生けるものはそれぞれ己の顔を授かった。</span> <span class="ph">その顔こそがその者の名であり、その証であった。</span></p>
+        <p><span class="ph">地においては罪は肌の下に隠れるが、</span> <span class="ph">天においては隠れる所がない。</span> <span class="ph">高き所に住む者が罪を犯すたびに、</span> <span class="ph">その顔はかすみ、ついには何も残らなかった。</span></p>
+        <p class="story-turn"><span class="ph">ゆえに、顔なき者を憐れむな。</span> <span class="ph">彼らのうちに善き者は一人もいなかった。</span></p>
+        <p><span class="ph">彼らは水に己の姿を映して見て恐れ、言った。</span> <span class="ph">罪が我らの顔を奪ったのだから、罪を消せば顔は戻るだろう、と。</span></p>
+        <p><span class="ph">そして罪を一つずつ消すことに心を合わせたが、</span> <span class="ph">その代償として地は覆り、海はその場所を失った。</span></p>
+        <p><span class="ph">ついに一つを消したとき、</span> <span class="ph">彼らは喜び、再び水辺へと駆けていった。</span></p>
+        <p><span class="ph">しかし水に映ったものは、なおも空であった。</span> <span class="ph">罪は消えても、失われた顔は戻らないからである。</span></p>
+      </div>
+      <p class="story-truth"><span class="ph">その日から、彼らは二度と罪を消そうとはしなかった。</span></p>
+    </article>
     <article class="story" data-sid="fall" hidden>
       <figure class="story-fig story-fig-wide"><img src="img/behind-fall.jpg" alt="暗い宇宙を斜めに横切って並ぶ青い星々と、砕けた星のかけら" loading="lazy"></figure>
       <p class="story-kicker">ビハインドストーリー</p>
@@ -1348,6 +1363,10 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
     <div class="divider" aria-hidden="true"></div>
     <h2 class="world-h">ビハインドストーリー</h2>
     <div class="stories">
+      <button class="scard" type="button" data-story="melete" aria-haspopup="dialog">
+        <span class="scard-img"><img src="img/behind-melete.jpg" alt="" loading="lazy"></span>
+        <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">メレテ書 2章8〜15節</span><span class="scard-more">物語を見る</span></span>
+      </button>
       <button class="scard c-green" type="button" data-story="fall" aria-haspopup="dialog">
         <span class="scard-img"><img src="img/behind-fall.jpg" alt="" loading="lazy"></span>
         <span class="scard-t"><span class="scard-k">ビハインドストーリー</span><span class="scard-n">オルベン書 1章1〜12節</span><span class="scard-more">物語を見る</span></span>
@@ -2274,6 +2293,7 @@ footer .sig{font:28px/1 "Pinyon Script",cursive;color:var(--ink);display:block;m
 
   // ▼ 업데이트 소식: 위에서부터 최신순. date / type(이미지·설명·비하인드·플롯·공개 예정·기능) / title / text / img / go(누를 대상: CSS 선택자 또는 "plot:플롯 제목")
   const CHANGELOG = [
+    {date:"2027-01-01", type:"裏話", title:"メレテ書 2章8〜15節", text:"罪は消えても、失われた顔は戻らない", img:"img/behind-melete.jpg", go:'.scard[data-story="melete"]'},
     {date:"2026-12-31", type:"裏話", title:"オルベン書 1章1〜12節", text:"最も遅く昇る星が天から落ちた夜の物語", img:"img/behind-fall.jpg", go:'.scard[data-story="fall"]', green:1},
     {date:"2026-12-31", type:"プロット", title:"シスターはとても大変", text:"プロット「シスターはとても大変」が公開されました。", img:"img/plot-veronica.jpg", go:"plot:シスターはとても大変"},
     {date:"2026-12-31", type:"裏話", title:"真実はない。", text:"耳に届くすべての言葉を信じるな。", img:"img/behind-truth-cover.jpg", go:'.scard[data-story="truth"]'},
